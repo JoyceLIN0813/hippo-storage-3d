@@ -823,16 +823,17 @@ const aroom=it((()=>{const g=new THREE.Group();g.userData.label='New storage roo
  iwall('z',RZ0,RX0,RX1,1,0.12,2.7,[],RB,M.wall,'Storage room',g,0.8);iwall('z',RZ1,RX0,RX1,-1,0.12,2.7,[],RB,IM.ply,'Storage room · saddle wall',g,1.0);
  for(const [x,z] of[[RX0,RZ0],[RX1,RZ0],[RX0,RZ1],[RX1,RZ1]])bb(x-0.06,0,z-0.06,x+0.06,2.75,z+0.06,IM.clad,g);
  for(const [x0,z0,x1,z1] of[[RX0-0.08,RZ0-0.08,RX1+0.08,RZ0+0.02],[RX0-0.08,RZ1-0.02,RX1+0.08,RZ1+0.08],[RX0-0.08,RZ0,RX0+0.02,RZ1],[RX1-0.02,RZ0,RX1+0.08,RZ1]])bb(x0,2.7,z0,x1,2.82,z1,IM.clad,g);
- const dr=new THREE.Group();dr.position.set(RX0,0.12,12.3);dr.rotation.y=-1.25;g.add(dr);box(0.05,2.06,1.0,IM.clad,0,1.03,-0.5,dr);box(0.06,0.03,0.12,M.chrome,-0.04,1.0,-0.88,dr);
+ const dr=new THREE.Group();dr.position.set(RX0,0.12,12.3);dr.rotation.y=1.25;g.add(dr);box(0.05,2.06,1.0,IM.clad,0,1.03,-0.5,dr);box(0.06,0.03,0.12,M.chrome,-0.04,1.0,-0.88,dr);
  bb(RX0-0.03,0.12,11.3,RX0+0.03,0.16,12.3,M.black,g);
  // saddle wall: six bays with saddle racks, brass name plates, clear boxes below
  ST.forEach(([n,c],i)=>{const x0=RX0+0.12+i*0.6,b=grp(`${n}'s saddle bay`,g);
   bb(x0,0.12,RZ1-0.5,x0+0.025,2.2,RZ1,IM.ply,b);if(i===5)bb(x0+0.575,0.12,RZ1-0.5,x0+0.6,2.2,RZ1,IM.ply,b);
   bb(x0,0.68,RZ1-0.5,x0+0.6,0.7,RZ1,IM.ply,b);bb(x0,0.12,RZ1-0.5,x0+0.6,0.14,RZ1,IM.ply,b);
-  const tree=mk(new THREE.CylinderGeometry(0.1,0.1,0.42,3),IM.ply,x0+0.3,1.12,RZ1-0.21,b);tree.rotation.x=Math.PI/2;tree.rotation.y=Math.PI/2;
+  bb(x0+0.27,1.0,RZ1-0.42,x0+0.33,1.14,RZ1,IM.ply,b);
   const sd=new THREE.Group();sd.position.set(x0+0.3,1.2,RZ1-0.22);b.add(sd);const lm=S({map:T.leather,roughness:.45});
-  const seat=mk(new THREE.SphereGeometry(1,24,12,0,Math.PI*2,0,Math.PI/2),lm,0,0,0,sd);seat.scale.set(0.16,0.09,0.24);
-  for(const s of[-1,1]){const f=bb(-0.006,-0.36,-0.16,0.006,0.02,0.16,lm,sd);f.position.x=s*0.17;f.rotation.z=-s*0.15}
+  const seat=mk(new THREE.SphereGeometry(1,24,12,0,Math.PI*2,0,Math.PI/2),lm,0,-0.04,0,sd);seat.scale.set(0.2,0.11,0.26);
+  for(const s of[-1,1]){const f=bb(-0.006,-0.42,-0.19,0.006,-0.02,0.19,lm,sd);f.position.x=s*0.19;f.rotation.z=-s*0.12}
+  bb(-0.21,-0.06,-0.24,0.21,-0.04,0.24,S({map:quilt(c),roughness:.9}),sd);
   mk(new THREE.SphereGeometry(0.05,12,8),lm,0,0.05,0.2,sd).scale.set(1.5,1.2,1);
   const pl=new THREE.Mesh(new THREE.PlaneGeometry(0.4,0.14),new THREE.MeshStandardMaterial({map:signTex(n==='New horse'?'New':n,c,i),roughness:.5}));pl.position.set(x0+0.3,1.85,RZ1-0.012);pl.rotation.y=Math.PI;b.add(pl);
   bb(x0+0.04,1.76,RZ1-0.012,x0+0.56,1.78,RZ1-0.005,IM.brass,b);bb(x0+0.04,1.92,RZ1-0.012,x0+0.56,1.94,RZ1-0.005,IM.brass,b);
