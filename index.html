@@ -147,7 +147,7 @@ const IINFO={today:{title:'Ideal · today',lead:'How it works now: saddles, rack
   ['new','New storage room in the arena\'s east strip, right against the training corner: saddle bays with name plates, lunge lines and training gear for the trainers',{p:[-3.2,5.2,11.5],t:[2.85,0.9,16.7]}],
   ['new','Every horse gets its own station: name and symbol, bridle hook, rug hook, basket for hoof boots, saddle pad shelf',{p:[0.5,1.6,2.0],t:[W,1.2,1.8]}],
   ['removed','Rolling racks, the tall cabinet and the saddle rack leave the tackroom to make room for the stations',{p:[0.8,1.7,3.9],t:[1.6,0.8,1.6]}],
-  ['new','A wooden wall closes the stable yard off from the brick paving, with a door in its west corner',{p:[5.5,4.5,-9.5],t:[1.8,0.8,-4.0]}],
+  ['new','A wooden wall closes the stable yard off from the brick paving, with a door at the east end, next to the tackroom',{p:[6.2,4.2,-4.8],t:[2.0,0.9,-1.0]}],
   ['moved','Washing machine moves to the hall, next to the sink',{p:[-0.5,1.6,4.5],t:[-1.56,0.5,2.45]}],
   ['removed','Worktop cut in half: the washer end goes; the small fridge and the labelled shelving stay',{p:[1.8,1.6,2.6],t:[0.3,0.9,1.2]}],
   ['new','Seasonal blankets in labelled bags: a low wire shelf in the tackroom, a full rack in the new room',{p:[3.0,1.8,17.6],t:[1.9,0.9,15.2]}],
@@ -754,6 +754,13 @@ ifloor(EX0,AX0,EZ0,AZ1,S({map:T3.sand,roughness:1}),1.4,'Riding arena (sand), ea
  run(AX0,AZ0,AX0,EZ0);run(AX1,AZ0,AX1,AZ1);run(AX0,AZ0,AX1,AZ0);run(EX0,AZ1,AX1,AZ1);run(EX0,EZ0,AX0,EZ0);run(EX0,EZ0,EX0,AZ1)}
 {const tz=grp('Training area (north-east corner of the arena)',idealG);const ln=S({color:0xffffff,roughness:.8});
  for(const [x0,z0,x1,z1] of[[4.9,14.95,8.08,15.0],[4.9,18.4,8.08,18.45],[4.9,14.95,4.95,18.45],[8.03,14.95,8.08,18.45]])bb(x0,0.006,z0,x1,0.012,z1,ln,tz)}
+// the building seen from outside: solid white walls towards the paving and the stable yard (not see-through)
+{const ex=grp('Outside wall of the building',idealG);const wm=(w,h)=>{const m=wallMat(w,h);m.color=new THREE.Color(0xf4f2ee);return m};
+ const xo=W+0.1,DA=L-1.28,DB=L-0.38;
+ for(const [z0,z1,y0,y1] of[[-0.1,DA,0,H+0.15],[DB,L+0.1,0,H+0.15],[DA,DB,2.05,H+0.15]]){const p=plane(z1-z0,y1-y0,wm(z1-z0,y1-y0),xo,(y0+y1)/2,(z0+z1)/2,Math.PI/2,0,ex);p.userData.label='Outside wall of the tackroom'}
+ bb(xo,0,DA,xo+0.03,2.04,DB,S({color:0xd9d6cf,roughness:.5}),ex);bb(xo+0.03,1.0,DA+0.08,xo+0.07,1.03,DA+0.2,M.chrome,ex);
+ const pw=plane(W+0.2,H+0.15,wm(W+0.2,H+0.15),W/2,(H+0.15)/2,-0.1,Math.PI,0,ex);pw.userData.label='Outside wall of the tackroom (stable side)';
+ const cp=S({color:0x6b6e72,roughness:.6});bb(W,H+0.15,-0.15,xo+0.04,H+0.22,L+0.1,cp,ex);bb(-0.1,H+0.15,-0.15,xo+0.04,H+0.22,-0.02,cp,ex);}
 const SB=[[-2.96,0.61,-4.16,-0.2]],HB=[[-2.96,0.61,-7.33,-4.26]];
 ifloor(-2.96,0.61,-4.16,-0.2,S({map:T3.straw,roughness:1}),1.0,'Stable (stal)');
 ifloor(-2.96,0.61,-7.33,-4.26,S({map:T3.straw,roughness:1}),1.0,'Hay store (hooi)');
@@ -816,12 +823,12 @@ function station(name,col,motif){const g=new THREE.Group();g.userData.label=`${n
 ST.forEach(([n,c,m],i)=>{const g=station(n,c,m);idealG.add(g);if(i<5){g.position.set(W,0,0.5+i*0.66)}else{g.position.set(0,0,2.73);g.rotation.y=Math.PI}
  it(g,Q(g.position.x,0,g.position.z,g.rotation.y,0),Q(g.position.x,0,g.position.z,g.rotation.y,1),{d:1500+i*170,grow:'y'})});
 // new wooden wall between the brick paving and the stable yard, with a door in its west corner
-it((()=>{const g=new THREE.Group();g.userData.label='New wooden wall between the brick paving and the stable, door in the west corner';idealG.add(g);
+it((()=>{const g=new THREE.Group();g.userData.label='New wooden wall between the brick paving and the stable, door at the east end by the tackroom';idealG.add(g);
  ifloor(0.61,BRX0,-7.6,-0.2,IM.concrete,1,'Stable yard, closed off from the paving',g);
- const xw=BRX0,D0=-7.45,D1=-6.25;
- bb(xw-0.05,0,D1,xw+0.05,2.4,-0.2,IM.plank,g);bb(xw-0.05,0,-7.6,xw+0.05,2.4,D0,IM.plank,g);
+ const xw=BRX0,D0=-1.6,D1=-0.4;
+ bb(xw-0.05,0,D1,xw+0.05,2.4,-0.1,IM.plank,g);bb(xw-0.05,0,-7.6,xw+0.05,2.4,D0,IM.plank,g);
  for(const z of[D0,D1])bb(xw-0.08,0,z-0.06,xw+0.08,2.5,z+0.06,M.black,g);bb(xw-0.08,2.4,D0,xw+0.08,2.5,D1,M.black,g);
- for(let z=-0.5;z>D1;z-=1.5)bb(xw-0.07,0,z-0.05,xw+0.07,2.42,z+0.05,S({color:0x5a3c24,roughness:.8}),g);
+ for(let z=D0-1.5;z>-7.6;z-=1.5)bb(xw-0.07,0,z-0.05,xw+0.07,2.42,z+0.05,S({color:0x5a3c24,roughness:.8}),g);
  const lf=new THREE.Group();lf.position.set(xw,0,D1);lf.rotation.y=1.2;g.add(lf);
  box(0.05,2.2,1.18,IM.plank,0,1.12,-0.59,lf);box(0.07,0.06,1.18,M.black,0,0.4,-0.59,lf);box(0.07,0.06,1.18,M.black,0,1.9,-0.59,lf);box(0.08,0.04,0.12,M.chrome,-0.05,1.1,-1.05,lf);
  return g})(),Q(0,0,0,0,0),Q(0,0,0,0,1),{d:3200,grow:'y'});
