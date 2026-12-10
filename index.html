@@ -29,7 +29,9 @@ button,input{font:inherit;color:inherit}
 .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .mini{flex:none;width:36px;height:36px;border:1px solid var(--line);background:transparent;border-radius:9px;cursor:pointer;font-size:18px;line-height:1}
 .mini:hover{border-color:var(--ink)}.mini:focus-visible{outline:2px solid var(--oak);outline-offset:2px}
-.card.min{width:auto;padding:8px 8px 8px 14px}.card.min .body{display:none}.card.min h1,.card.min h2{font-size:15px;margin:8px 0 0}
+.card.min{width:auto;padding:8px 8px 8px 14px}
+#info.min{padding:6px;border-radius:50%}#info.min h2{display:none}#info.min .hd{gap:0}
+.mini.ibtn{border-radius:50%;font:italic 700 18px/1 Georgia,serif;background:#2f856a;color:#fff;border-color:#2f856a}.card.min .body{display:none}.card.min h1,.card.min h2{font-size:15px;margin:8px 0 0}
 h1{font-size:22px;line-height:1.1;margin:0 0 2px;font-weight:700}
 .sub{color:var(--mute);font-size:13px;margin:0 0 12px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:light-dark(#e6e0d6,#2c2823);border-radius:10px;padding:4px;gap:4px}
@@ -1019,7 +1021,7 @@ const VIEWS={over:{p:[-3.6,5.0,6.6],t:[1.27,0.6,2.2]},entry:{p:[1.27,1.6,L-0.2],
  bplan:{p:[(XS+W)/2-0.01,15,4.98],t:[(XS+W)/2,0,4.98]},bover:{p:[-7.5,8.5,-2.5],t:[-0.2,0.3,4.9]},
  iover:{p:[-12,20,-14],t:[6.5,0,6.0]},ichange:{p:[2.3,1.7,4.4],t:[0.6,1.0,0.8]},icol:{p:[9.8,11.5,12.2],t:[10.0,0,17.2]},itack:{p:[10.0,1.7,15.9],t:[8.6,1.0,18.4]},iarena:{p:[3.0,3.2,-6.5],t:[10,0.5,5]},istab:{p:[4.0,6.0,-9.5],t:[-2.8,0.6,-3.6]},
  iplan:{p:[6.2-0.01,46,5.4],t:[6.2,0,5.4]}};
-const VLIST={bld:[['bover','Overview'],['bplan','Floor plan']],
+const VLIST={bld:[['bover','Overview'],['over','Tackroom'],['oover','Office'],['bplan','Floor plan']],
  ideal:[['iover','Overview'],['iplan','Floor plan']]};
 let fl=null;
 function fly(p,t){fl={p0:camera.position.clone(),t0:controls.target.clone(),p1:new THREE.Vector3(...p),t1:new THREE.Vector3(...t),s:performance.now()}}
@@ -1038,7 +1040,7 @@ $('pIdeal').onclick=()=>{setArea('ideal');setIdeal(bState==='now'?'today':'ideal
 $('nowT').onchange=e=>{bState=e.target.checked?'design':'now';if(area==='ideal'){setIdeal(bState==='now'?'today':'ideal');syncModeButtons()}else applyPlan()};
 ceiling.visible=false;
 syncModeButtons();
-document.querySelectorAll('.mini').forEach(b=>b.onclick=()=>{const c=document.getElementById(b.dataset.card);const m=c.classList.toggle('min');b.textContent=m?'+':'−';b.title=m?'Expand':'Minimise'});
+document.querySelectorAll('.mini').forEach(b=>b.onclick=()=>{const c=document.getElementById(b.dataset.card),inf=b.dataset.card==='info';const m=c.classList.toggle('min');b.textContent=m?(inf?'i':'+'):'−';b.classList.toggle('ibtn',m&&inf);b.title=m?(inf?'Show the list of changes':'Expand'):'Minimise';b.setAttribute('aria-label',b.title)});
 if(innerWidth<760){const b=document.querySelector('.mini[data-card=info]');b.click()}
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='d'||e.key==='D')$('nowT').click()});
 
