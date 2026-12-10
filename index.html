@@ -150,7 +150,7 @@ const IINFO={today:{title:'Ideal · today',lead:'How it works now: saddles, rack
   ['new','Grooming spot (poetsplek) with tie rail and rubber floor, next to the WC',{p:[9.0,1.7,16.2],t:[10.7,0.8,18.4]}],
   ['new','WC with toilet and hand basin, door from the tackroom',{p:[10.9,6.0,17.85],t:[12.0,0,17.88]}],
   ['new','Horse training room (SEO lokaal) at the end: rubber floor, horse solarium and dryer to dry the horses, tie rings; a large square door (250 × 250 cm) from the brick path',{p:[14.4,2.6,9.8],t:[14.4,1.2,16.4]}],
-  ['new','Fenced indoor arena with the mounting platform (opstapperron) at the brick path and windows (raam) on the long side',{p:[3.0,3.2,-6.5],t:[10,0.5,5]}],
+  ['new','Fenced indoor arena with the mounting platform (opstapperron) at the brick path; new windows (raam) on the long side (today there are none)',{p:[3.0,3.2,-6.5],t:[10,0.5,5]}],
   ['moved','The old tackroom becomes the changing room (kleedruimte): benches, coat hooks, lockers and a sink',{p:[2.3,1.7,4.4],t:[0.6,1.0,0.8]}],
   ['moved','The old changing room becomes shower and WC (douche / WC)',{p:[-0.5,1.7,3.2],t:[-2.3,0.9,0.6]}],
   ['moved','Washing machine moves to the hall, next to the sink',{p:[-0.5,1.6,4.5],t:[-1.56,0.5,2.45]}],
@@ -762,11 +762,13 @@ ifloor(AX0,HX1,HZ0,AZ1,S({map:T3.sand,roughness:1}),1.4,'Fenced indoor arena (om
  for(const z of[6.0,8.0])bb(AX0-0.06,0,z-0.06,AX0+0.06,1.3,z+0.06,M.black,fe)}
 // hall walls (cut away like the rooms), windows on the far side
 const hw=S({map:T3.clad,roughness:.6});
-iwall('x',HX1,HZ0,HZ1,-1,0,HH,[[-4.39,0.61,1.3,2.8],[0.84,5.82,1.3,2.8],[6.02,11.0,1.3,2.8]],[[HX0,HX1,HZ0,HZ1]],hw,'Riding hall · windows (raam)',idealG,1.6);
+const winIdeal=grp('',idealG),winToday=grp('',idealG);   // windows (raam) only in the ideal; today the long wall is closed
+iwall('x',HX1,HZ0,HZ1,-1,0,HH,[[-4.39,0.61,1.3,2.8],[0.84,5.82,1.3,2.8],[6.02,11.0,1.3,2.8]],[[HX0,HX1,HZ0,HZ1]],hw,'Riding hall · windows (raam)',winIdeal,1.6);
+iwall('x',HX1,HZ0,HZ1,-1,0,HH,[],[[HX0,HX1,HZ0,HZ1]],hw,'Riding hall · long wall, no windows today',winToday,1.6);
 iwall('z',HZ0,HX0,HX1,1,0,HH,[[3.2,6.2,0,3.6]],[[HX0,HX1,HZ0,HZ1]],hw,'Riding hall · big door',idealG,1.6);
 iwall('z',HZ1,HX0,HX1,-1,0,HH,[],[[HX0,HX1,HZ0,HZ1]],hw,'Riding hall',idealG,1.6);
 iwall('x',HX0,10.17,HZ1,1,0,HH,[[15.55,16.45,0,2.2]],[[HX0,HX1,HZ0,HZ1]],hw,'Riding hall',idealG,1.6);
-for(const [a,b] of[[-4.39,0.61],[0.84,5.82],[6.02,11.0]]){const wg=grp('Window (raam)',idealG);bb(HX1-0.05,1.25,a,HX1+0.03,1.3,b,fr2,wg);bb(HX1-0.05,2.8,a,HX1+0.03,2.85,b,fr2,wg);
+for(const [a,b] of[[-4.39,0.61],[0.84,5.82],[6.02,11.0]]){const wg=grp('Window (raam)',winIdeal);bb(HX1-0.05,1.25,a,HX1+0.03,1.3,b,fr2,wg);bb(HX1-0.05,2.8,a,HX1+0.03,2.85,b,fr2,wg);
  const gp=plane(b-a,1.5,glassM,HX1-0.01,2.05,(a+b)/2,-Math.PI/2,0,wg);for(let z=a;z<=b+0.01;z+=(b-a)/4)bb(HX1-0.05,1.3,z-0.03,HX1+0.03,2.8,z+0.03,fr2,wg)}
 // stable, extra stables and the store (old hay store), west of the building
 const SGAP=-1.2;   // stable and store stand free from the main building (gap about 1.2 m, not measured)
@@ -958,7 +960,7 @@ function iTick(now){for(const o of IT){const t=o.userData.itw;if(!t||now-t.t0<t.
   for(let i=0;i<3;i++)o.position.setComponent(i,t.p0[i]+(t.p1[i]-t.p0[i])*e);o.position.y+=Math.sin(Math.PI*k)*t.arc;o.rotation.y=t.r0+(t.r1-t.r0)*e;
   const s=Math.max(0.001,t.s0+(t.s1-t.s0)*e);if(t.grow==='y'){o.scale.set(1,s,1)}else if(t.s0!==t.s1)o.scale.setScalar(s);
   if(k>=1){o.userData.itw=null;if(t.s1===0)o.visible=false}}
- ilabels.visible=area==='ideal'&&camera.position.y>5.5;{const iv=area==='ideal'&&iState==='ideal';tkLbl.visible=crLbl.visible=!iv;icrLbl.visible=ishLbl.visible=iexLbl.visible=iv}}
+ ilabels.visible=area==='ideal'&&camera.position.y>5.5;{const iv=area==='ideal'&&iState==='ideal';tkLbl.visible=crLbl.visible=!iv;icrLbl.visible=ishLbl.visible=iexLbl.visible=iv;winIdeal.visible=iv;winToday.visible=!iv}}
 
 /* ---------- lights ---------- */
 scene.add(new THREE.HemisphereLight(0xfffaf0,0x8a8478,0.36));
