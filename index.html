@@ -754,13 +754,6 @@ ifloor(EX0,AX0,EZ0,AZ1,S({map:T3.sand,roughness:1}),1.4,'Riding arena (sand), ea
  run(AX0,AZ0,AX0,EZ0);run(AX1,AZ0,AX1,AZ1);run(AX0,AZ0,AX1,AZ0);run(EX0,AZ1,AX1,AZ1);run(EX0,EZ0,AX0,EZ0);run(EX0,EZ0,EX0,AZ1)}
 {const tz=grp('Training area (north-east corner of the arena)',idealG);const ln=S({color:0xffffff,roughness:.8});
  for(const [x0,z0,x1,z1] of[[4.9,14.95,8.08,15.0],[4.9,18.4,8.08,18.45],[4.9,14.95,4.95,18.45],[8.03,14.95,8.08,18.45]])bb(x0,0.006,z0,x1,0.012,z1,ln,tz)}
-// the building seen from outside: solid white walls towards the paving and the stable yard (not see-through)
-{const ex=grp('Outside wall of the building',idealG);const wm=(w,h)=>{const m=wallMat(w,h);m.color=new THREE.Color(0xf4f2ee);return m};
- const xo=W+0.1,DA=L-1.28,DB=L-0.38;
- for(const [z0,z1,y0,y1] of[[-0.1,DA,0,H+0.15],[DB,L+0.1,0,H+0.15],[DA,DB,2.05,H+0.15]]){const p=plane(z1-z0,y1-y0,wm(z1-z0,y1-y0),xo,(y0+y1)/2,(z0+z1)/2,Math.PI/2,0,ex);p.userData.label='Outside wall of the tackroom'}
- bb(xo,0,DA,xo+0.03,2.04,DB,S({color:0xd9d6cf,roughness:.5}),ex);bb(xo+0.03,1.0,DA+0.08,xo+0.07,1.03,DA+0.2,M.chrome,ex);
- const pw=plane(W+0.2,H+0.15,wm(W+0.2,H+0.15),W/2,(H+0.15)/2,-0.1,Math.PI,0,ex);pw.userData.label='Outside wall of the tackroom (stable side)';
- const cp=S({color:0x6b6e72,roughness:.6});bb(W,H+0.15,-0.15,xo+0.04,H+0.22,L+0.1,cp,ex);bb(-0.1,H+0.15,-0.15,xo+0.04,H+0.22,-0.02,cp,ex);}
 const SB=[[-2.96,0.61,-4.16,-0.2]],HB=[[-2.96,0.61,-7.33,-4.26]];
 ifloor(-2.96,0.61,-4.16,-0.2,S({map:T3.straw,roughness:1}),1.0,'Stable (stal)');
 ifloor(-2.96,0.61,-7.33,-4.26,S({map:T3.straw,roughness:1}),1.0,'Hay store (hooi)');
