@@ -16,14 +16,14 @@
 :root,:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:linear-gradient(#f3f1e8,#eef0e6 55%,#e2ebe2);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:#e4ede7;color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,sans-serif;overflow:hidden}
 button,input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-#stage{position:fixed;inset:0}#stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(60,70,50,.10))}#stage canvas{display:block;width:100%;height:100%;outline:none}
+#stage{position:fixed;inset:0}#stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(30,70,50,.14))}#stage canvas{display:block;width:100%;height:100%;outline:none}
 .card{position:fixed;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.12);backdrop-filter:blur(8px)}
 #ctl{top:14px;left:14px;width:min(420px,calc(100vw - 28px));padding:16px}
 .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
@@ -214,7 +214,7 @@ const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(48,1,0.03,60);
 const controls=new THREE.OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;controls.dampingFactor=0.08;controls.maxDistance=60;controls.minDistance=0.3;
-function bgColor(){const d=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);const c=document.createElement('canvas');c.width=4;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#f3f1e8');g.addColorStop(0.55,'#eef0e6');g.addColorStop(1,'#e2ebe2');x.fillStyle=g;x.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;scene.background=t}
+function bgColor(){const d=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);scene.background=new THREE.Color(0xe4ede7)}
 bgColor();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',bgColor);
 new MutationObserver(bgColor).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
