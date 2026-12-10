@@ -144,15 +144,15 @@ const OINFO={before:{title:'Office · before',lead:'Today: files in a tall shelf
 const IINFO={today:{title:'Ideal · today',lead:'How it works now: saddles, racks, a tall cabinet, the washing machine and the worktop share one small tackroom, so no horse has a fixed place.'},
  ideal:{title:'Ideal · concept',lead:'Build new storage instead of rebuilding: a small room in the arena corner takes the saddles and training gear, so the tackroom can give every horse its own station.'},
  items:[
-  ['new','New storage room in the arena\'s north-east corner, next to the lunging ring: saddle bays with name plates, lunge lines and training gear for the trainers',{p:[17.2,4.2,7.6],t:[21.8,0.9,11.8]}],
+  ['new','New storage room in the arena\'s east strip, right against the training corner: saddle bays with name plates, lunge lines and training gear for the trainers',{p:[-3.2,5.2,11.5],t:[2.85,0.9,16.7]}],
   ['new','Every horse gets its own station: name and symbol, bridle hook, rug hook, basket for hoof boots, saddle pad shelf',{p:[0.5,1.6,2.0],t:[W,1.2,1.8]}],
   ['removed','Rolling racks, the tall cabinet and the saddle rack leave the tackroom to make room for the stations',{p:[0.8,1.7,3.9],t:[1.6,0.8,1.6]}],
   ['moved','Washing machine moves to the hall, next to the sink',{p:[-0.5,1.6,4.5],t:[-1.56,0.5,2.45]}],
   ['removed','Worktop cut in half: the washer end goes; the small fridge and the labelled shelving stay',{p:[1.8,1.6,2.6],t:[0.3,0.9,1.2]}],
-  ['new','Seasonal blankets in labelled bags: a low wire shelf in the tackroom, a full rack in the new room',{p:[21.5,1.8,12.6],t:[20.85,0.9,9.9]}],
-  ['new','Activity equipment for the children: mat holder with cubbies in the new room',{p:[21.2,1.7,12.4],t:[22.65,0.8,9.8]}]]};
+  ['new','Seasonal blankets in labelled bags: a low wire shelf in the tackroom, a full rack in the new room',{p:[3.0,1.8,17.6],t:[1.9,0.9,15.2]}],
+  ['new','Activity equipment for the children: mat holder with cubbies in the new room',{p:[2.2,1.7,17.6],t:[3.7,0.8,15.2]}]]};
 const DIMS={tack:'Tackroom from the floor plan: 254.5 × 483.5 cm · 227 cm high (scan) · door 90 × 205 cm. Fixed: heating, washing machine, electrical panel. Click a line to fly the camera there.',
- ideal:'Concept: the building stays as it is. The storage room (380 × 430 cm), arena and lunging ring are placed by estimate, not measured; the room needs checking with the organisation and the local permit rules. Click a line to fly the camera there.',
+ ideal:'Concept: the building stays as it is. Stable, hay store, brick paving and arena are measured from the 2009 floor plan (scale from its 1017 cm dimension); that plan is marked as a preliminary design, so check on site. The storage room (380 × 340 cm) is a proposal and needs checking with the organisation and the local permit rules. Click a line to fly the camera there.',
  off:'Office and waiting area: about 560 × 510 cm (building 1017 cm long, floor plan 2009). Reached from the tackroom through the hall. Layout follows the before/after photos. Click a line to fly the camera there.'};
 const stage=document.getElementById('stage');
 const renderer=new THREE.WebGLRenderer({antialias:true});
@@ -738,26 +738,29 @@ function signTex(name,col,motif){const c=document.createElement('canvas');c.widt
  g.fillStyle='#2a2824';g.font='700 76px "Instrument Sans",system-ui,sans-serif';g.textBaseline='middle';g.fillText(name.toUpperCase(),190,96);
  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t}
 
-/* context: brick paving, arena, lunging ring, stable and hay (Ideal area only) */
-const AX0=3.8,AX1=23.8,AZ0=-3.2,AZ1=14.0;
-ifloor(W+0.1,AX0,AZ0,AZ1,S({map:T3.brick,roughness:.9}),0.9,'Brick paving between the building and the arena');
+/* context, measured from the 2009 floor plan (1017 cm building length sets the scale):
+   brick paving 220 cm wide along the north side; sand arena 330 cm deep along the whole site, plus a 360 cm wide strip
+   that runs down the east side past the waiting area; the north-east corner is the training area */
+const BRX0=W+0.1,BRX1=4.84,BRZ0=-7.6,BRZ1=14.9;
+const AX0=4.84,AX1=8.14,AZ0=-7.74,AZ1=18.5;
+const EX0=0.78,EZ0=14.9;
+ifloor(BRX0,BRX1,BRZ0,BRZ1,S({map:T3.brick,roughness:.9}),0.9,'Brick paving (klinkerverharding)');
 ifloor(AX0,AX1,AZ0,AZ1,S({map:T3.sand,roughness:1}),1.4,'Riding arena (sand)');
+ifloor(EX0,AX0,EZ0,AZ1,S({map:T3.sand,roughness:1}),1.4,'Riding arena (sand), east strip');
 {const fe=grp('Arena fence',idealG);const wood=S({color:0xe8e4da,roughness:.6});
- for(let z=AZ0;z<=AZ1+0.01;z+=1.6){bb(AX0-0.04,0,z-0.04,AX0+0.04,1.15,z+0.04,IM.plank,fe);bb(AX1-0.04,0,z-0.04,AX1+0.04,1.15,z+0.04,IM.plank,fe)}
- for(let x=AX0;x<=AX1+0.01;x+=1.6){bb(x-0.04,0,AZ0-0.04,x+0.04,1.15,AZ0+0.04,IM.plank,fe);bb(x-0.04,0,AZ1-0.04,x+0.04,1.15,AZ1+0.04,IM.plank,fe)}
- for(const y of[0.55,1.05]){bb(AX0-0.03,y,AZ0,AX0+0.03,y+0.08,AZ1,wood,fe);bb(AX1-0.03,y,AZ0,AX1+0.03,y+0.08,AZ1,wood,fe);bb(AX0,y,AZ0-0.03,AX1,y+0.08,AZ0+0.03,wood,fe);bb(AX0,y,AZ1-0.03,AX1,y+0.08,AZ1+0.03,wood,fe)}}
-{const rp=grp('Lunging ring (training space beside the arena)',idealG);const cx=20.5,cz=19.0,r=4.6;
- const sm=S({map:T3.sand,roughness:1});const disc=new THREE.Mesh(new THREE.CircleGeometry(r,48),sm);disc.rotation.x=-Math.PI/2;disc.position.set(cx,0.006,cz);disc.receiveShadow=true;rp.add(disc);
- for(let i=0;i<24;i++){const a=i/24*Math.PI*2;bb(cx+Math.cos(a)*r-0.05,0,cz+Math.sin(a)*r-0.05,cx+Math.cos(a)*r+0.05,1.5,cz+Math.sin(a)*r+0.05,IM.plank,rp)}
- for(const y of[0.7,1.4]){const t=mk(new THREE.TorusGeometry(r,0.04,8,96),S({color:0xe8e4da,roughness:.6}),cx,y,cz,rp);t.rotation.x=Math.PI/2}}
-const SB=[[XS,1.27,-1.55,-0.15]],HB=[[XS,1.27,-3.0,-1.65]];
-ifloor(XS,1.27,-1.55,-0.15,S({map:T3.straw,roughness:1}),1.0,'Stable');
-ifloor(XS,1.27,-3.0,-1.65,S({map:T3.straw,roughness:1}),1.0,'Hay store');
-iwall('x',XS,-1.55,-0.15,1,0,2.6,[[-1.2,-0.5,0,2.1]],SB,IM.plank,'Stable');iwall('z',-1.55,XS,1.27,1,0,2.6,[],SB,IM.plank,'Stable');
-iwall('z',-0.15,XS,1.27,-1,0,2.6,[],SB,IM.plank,'Stable');iwall('x',1.27,-1.55,-0.15,-1,0,2.6,[],SB,IM.plank,'Stable');
-iwall('x',XS,-3.0,-1.65,1,0,2.6,[],HB,IM.plank,'Hay store');iwall('z',-3.0,XS,1.27,1,0,2.6,[],HB,IM.plank,'Hay store');
-iwall('z',-1.65,XS,1.27,-1,0,2.6,[],HB,IM.plank,'Hay store');iwall('x',1.27,-3.0,-1.65,-1,0,2.6,[[-2.6,-1.9,0,2.1]],HB,IM.plank,'Hay store');
-for(let i=0;i<6;i++){const hb=grp('Hay bale',idealG);bb(XS+0.1+(i%3)*0.9,Math.floor(i/3)*0.4,-2.9,XS+0.95+(i%3)*0.9,0.4+Math.floor(i/3)*0.4,-2.4,S({color:0xd4b25a,roughness:1}),hb)}
+ const run=(x0,z0,x1,z1)=>{const n=Math.max(1,Math.round(Math.hypot(x1-x0,z1-z0)/1.6));for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,z=z0+(z1-z0)*i/n;bb(x-0.04,0,z-0.04,x+0.04,1.15,z+0.04,IM.plank,fe)}
+  for(const y of[0.55,1.05])bb(Math.min(x0,x1)-0.03,y,Math.min(z0,z1)-0.03,Math.max(x0,x1)+0.03,y+0.08,Math.max(z0,z1)+0.03,wood,fe)};
+ run(AX0,AZ0,AX0,EZ0);run(AX1,AZ0,AX1,AZ1);run(AX0,AZ0,AX1,AZ0);run(EX0,AZ1,AX1,AZ1);run(EX0,EZ0,AX0,EZ0);run(EX0,EZ0,EX0,AZ1)}
+{const tz=grp('Training area (north-east corner of the arena)',idealG);const ln=S({color:0xffffff,roughness:.8});
+ for(const [x0,z0,x1,z1] of[[4.9,14.95,8.08,15.0],[4.9,18.4,8.08,18.45],[4.9,14.95,4.95,18.45],[8.03,14.95,8.08,18.45]])bb(x0,0.006,z0,x1,0.012,z1,ln,tz)}
+const SB=[[-2.96,0.61,-4.16,-0.2]],HB=[[-2.96,0.61,-7.33,-4.26]];
+ifloor(-2.96,0.61,-4.16,-0.2,S({map:T3.straw,roughness:1}),1.0,'Stable (stal)');
+ifloor(-2.96,0.61,-7.33,-4.26,S({map:T3.straw,roughness:1}),1.0,'Hay store (hooi)');
+iwall('x',-2.96,-4.16,-0.2,1,0,2.6,[],SB,IM.plank,'Stable');iwall('z',-4.16,-2.96,0.61,1,0,2.6,[],SB,IM.plank,'Stable');
+iwall('z',-0.2,-2.96,0.61,-1,0,2.6,[],SB,IM.plank,'Stable · against the building');iwall('x',0.61,-4.16,-0.2,-1,0,2.6,[[-2.6,-1.4,0,2.3]],SB,IM.plank,'Stable · door to the paving');
+iwall('x',-2.96,-7.33,-4.26,1,0,2.6,[],HB,IM.plank,'Hay store');iwall('z',-7.33,-2.96,0.61,1,0,2.6,[],HB,IM.plank,'Hay store');
+iwall('z',-4.26,-2.96,0.61,-1,0,2.6,[],HB,IM.plank,'Hay store');iwall('x',0.61,-7.33,-4.26,-1,0,2.6,[[-6.4,-5.2,0,2.3]],HB,IM.plank,'Hay store');
+for(let i=0;i<6;i++){const hb=grp('Hay bale',idealG);bb(-2.85+(i%3)*0.95,Math.floor(i/3)*0.4,-7.2,-1.95+(i%3)*0.95,0.4+Math.floor(i/3)*0.4,-6.6,S({color:0xd4b25a,roughness:1}),hb)}
 
 /* Today ↔ Ideal machinery */
 const IT=[];let iState='today';
@@ -814,17 +817,17 @@ ST.forEach(([n,c,m],i)=>{const g=station(n,c,m);idealG.add(g);if(i<5){g.position
 // 3 · washing machine to the hall, next to the sink
 it(washer,Q(0,0,0,0),Q(-1.21,0,HL0,-Math.PI/2),{d:900,arc:0.5,keep:true,dur:1500});
 // 4 · new storage room in the arena's north-east corner, next to the lunging ring
-const RX0=19.9,RX1=23.7,RZ0=9.6,RZ1=13.9,RB=[[RX0,RX1,RZ0,RZ1]];
+const RX0=0.95,RX1=4.75,RZ0=15.0,RZ1=18.4,RB=[[RX0,RX1,RZ0,RZ1]];
 const aroom=it((()=>{const g=new THREE.Group();g.userData.label='New storage room for the trainers: saddles, lunge lines, training gear';idealG.add(g);
  bb(RX0-0.1,0,RZ0-0.1,RX1+0.1,0.12,RZ1+0.1,IM.concrete,g);
  ifloor(RX0,RX1,RZ0,RZ1,S({map:T3.epoxy,roughness:.35}),1.0,'Sealed, washable floor',g,0.122);
- iwall('x',RX0,RZ0,RZ1,1,0.12,2.7,[[11.3,12.3,0.12,2.2]],RB,M.wall,'Storage room · door to the arena',g,0.8);
- iwall('x',RX1,RZ0,RZ1,-1,0.12,2.7,[[12.5,13.5,1.9,2.4]],RB,IM.ply,'Storage room · high window for air',g,1.0);
+ iwall('x',RX0,RZ0,RZ1,1,0.12,2.7,[[RZ0+1.7,RZ0+2.7,0.12,2.2]],RB,M.wall,'Storage room · door to the arena',g,0.8);
+ iwall('x',RX1,RZ0,RZ1,-1,0.12,2.7,[[RZ0+1.6,RZ0+2.6,1.9,2.4]],RB,IM.ply,'Storage room · high window for air',g,1.0);
  iwall('z',RZ0,RX0,RX1,1,0.12,2.7,[],RB,M.wall,'Storage room',g,0.8);iwall('z',RZ1,RX0,RX1,-1,0.12,2.7,[],RB,IM.ply,'Storage room · saddle wall',g,1.0);
  for(const [x,z] of[[RX0,RZ0],[RX1,RZ0],[RX0,RZ1],[RX1,RZ1]])bb(x-0.06,0,z-0.06,x+0.06,2.75,z+0.06,IM.clad,g);
  for(const [x0,z0,x1,z1] of[[RX0-0.08,RZ0-0.08,RX1+0.08,RZ0+0.02],[RX0-0.08,RZ1-0.02,RX1+0.08,RZ1+0.08],[RX0-0.08,RZ0,RX0+0.02,RZ1],[RX1-0.02,RZ0,RX1+0.08,RZ1]])bb(x0,2.7,z0,x1,2.82,z1,IM.clad,g);
- const dr=new THREE.Group();dr.position.set(RX0,0.12,12.3);dr.rotation.y=1.25;g.add(dr);box(0.05,2.06,1.0,IM.clad,0,1.03,-0.5,dr);box(0.06,0.03,0.12,M.chrome,-0.04,1.0,-0.88,dr);
- bb(RX0-0.03,0.12,11.3,RX0+0.03,0.16,12.3,M.black,g);
+ const dr=new THREE.Group();dr.position.set(RX0,0.12,RZ0+2.7);dr.rotation.y=1.25;g.add(dr);box(0.05,2.06,1.0,IM.clad,0,1.03,-0.5,dr);box(0.06,0.03,0.12,M.chrome,-0.04,1.0,-0.88,dr);
+ bb(RX0-0.03,0.12,RZ0+1.7,RX0+0.03,0.16,RZ0+2.7,M.black,g);
  // saddle wall: six bays with saddle racks, brass name plates, clear boxes below
  ST.forEach(([n,c],i)=>{const x0=RX0+0.12+i*0.6,b=grp(`${n}'s saddle bay`,g);
   bb(x0,0.12,RZ1-0.5,x0+0.025,2.2,RZ1,IM.ply,b);if(i===5)bb(x0+0.575,0.12,RZ1-0.5,x0+0.6,2.2,RZ1,IM.ply,b);
@@ -839,23 +842,23 @@ const aroom=it((()=>{const g=new THREE.Group();g.userData.label='New storage roo
   bb(x0+0.04,1.76,RZ1-0.012,x0+0.56,1.78,RZ1-0.005,IM.brass,b);bb(x0+0.04,1.92,RZ1-0.012,x0+0.56,1.94,RZ1-0.005,IM.brass,b);
   bb(x0+0.07,0.15,RZ1-0.46,x0+0.53,0.42,RZ1-0.06,S({color:0xe6eef2,transparent:true,opacity:.45,roughness:.1}),b);bb(x0+0.12,0.16,RZ1-0.4,x0+0.48,0.3,RZ1-0.12,S({color:c,roughness:.6}),b)});
  // lunge lines and training gear on the north wall
- const tr=grp('Lunge lines, long reins and training whips',g);bb(RX1-0.05,1.75,9.9,RX1-0.01,1.8,11.9,IM.ply,tr);
- [0xc4322a,0x2b8a6e,0xf0ece3,0x2d6fd6,0x2b2b2e].forEach((c,i)=>{const z=10.1+i*0.38;bb(RX1-0.14,1.7,z-0.015,RX1-0.05,1.78,z+0.015,M.chrome,tr);
+ const tr=grp('Lunge lines, long reins and training whips',g);bb(RX1-0.05,1.75,RZ0+0.3,RX1-0.01,1.8,RZ0+2.3,IM.ply,tr);
+ [0xc4322a,0x2b8a6e,0xf0ece3,0x2d6fd6,0x2b2b2e].forEach((c,i)=>{const z=RZ0+0.5+i*0.38;bb(RX1-0.14,1.7,z-0.015,RX1-0.05,1.78,z+0.015,M.chrome,tr);
   for(let k=0;k<5;k++){const t=mk(new THREE.TorusGeometry(0.1+k*0.006,0.012,8,30),ropeMat('#'+c.toString(16).padStart(6,'0')),RX1-0.12,1.52-k*0.012,z,tr);t.rotation.y=Math.PI/2;t.scale.y=1.8}});
- for(let k=0;k<4;k++){const wh=mk(new THREE.CylinderGeometry(0.008,0.012,1.6,8),M.black,RX1-0.1,0.95,12.2+k*0.08,tr)}bb(RX1-0.14,0.15,12.12,RX1-0.04,0.3,12.5,M.black,tr);
+ for(let k=0;k<4;k++){const wh=mk(new THREE.CylinderGeometry(0.008,0.012,1.6,8),M.black,RX1-0.1,0.95,RZ0+2.6+k*0.08,tr)}bb(RX1-0.14,0.15,RZ0+2.52,RX1-0.04,0.3,RZ0+2.9,M.black,tr);
  // seasonal blankets in labelled bags on a wire rack
- const bs=grp('Seasonal blankets in labelled bags',g);const wr=wireShelf(1.5,0.45,1.9,4,bs);wr.position.set(20.85,0.12,RZ0+0.26);
- [['#25324d','JIM'],['#c28a2a','COCO'],['#2a5c4f','SILKE'],['#5a3d63','LUNA'],['#8d2e29','THOR'],['#3a4552','NEW'],['#34363b','SPARE'],['#4b5a3a','SPARE']].forEach(([c,n],i)=>{const b=blanketBag(c,n);b.position.set(20.5+(i%2)*0.7,0.215+Math.floor(i/2)*0.6,RZ0+0.26);b.rotation.y=Math.PI;bs.add(b)});
+ const bs=grp('Seasonal blankets in labelled bags',g);const wr=wireShelf(1.5,0.45,1.9,4,bs);wr.position.set(RX0+0.95,0.12,RZ0+0.26);
+ [['#25324d','JIM'],['#c28a2a','COCO'],['#2a5c4f','SILKE'],['#5a3d63','LUNA'],['#8d2e29','THOR'],['#3a4552','NEW'],['#34363b','SPARE'],['#4b5a3a','SPARE']].forEach(([c,n],i)=>{const b=blanketBag(c,n);b.position.set(RX0+0.6+(i%2)*0.7,0.215+Math.floor(i/2)*0.6,RZ0+0.26);b.rotation.y=Math.PI;bs.add(b)});
  // activity equipment for the children: mat holder on cubbies
- const am=grp('Activity equipment for the children: mat holder with cubbies',g);const ax=22.65;
+ const am=grp('Activity equipment for the children: mat holder with cubbies',g);const ax=RX0+2.75;
  bb(ax-0.55,0.16,RZ0+0.05,ax+0.55,0.66,RZ0+0.5,IM.ply,am);for(let k=0;k<4;k++)for(let r=0;r<2;r++){bb(ax-0.52+k*0.27,0.19+r*0.24,RZ0+0.05,ax-0.28+k*0.27,0.4+r*0.24,RZ0+0.06,S({color:0x2f2a24}),am);bb(ax-0.5+k*0.27,0.2+r*0.24,RZ0+0.07,ax-0.3+k*0.27,0.36+r*0.24,RZ0+0.42,S({color:[0xe0413a,0x2d6fd6,0xf2a516,0x3aa84b][(k+r)%4],roughness:.5}),am)}
  bb(ax-0.55,0.66,RZ0+0.05,ax+0.55,1.75,RZ0+0.07,IM.ply,am);
  [[0.9,0.42],[1.05,0.2],[1.15,-0.02],[1.25,-0.24]].forEach(([h,dx])=>bb(ax+dx-0.05,0.66,RZ0+0.1,ax+dx+0.05,0.66+h,RZ0+0.45,S({color:0x4a8fd8,roughness:.5}),am));
  for(const dx of[-0.5,0.5])bb(ax+dx-0.015,0.66,RZ0+0.45,ax+dx+0.015,1.5,RZ0+0.48,IM.galv,am);
  for(const dx of[-0.45,0.45])mk(new THREE.SphereGeometry(0.035,10,8),M.black,ax+dx,0.15,RZ0+0.27,am);
- const dh=grp('Dehumidifier keeps the room dry',g);bb(23.25,0.12,10.3,23.6,0.72,10.6,M.white,dh);bb(23.249,0.58,10.33,23.25,0.68,10.57,S({color:0x2a3a4a}),dh);
+ const dh=grp('Dehumidifier keeps the room dry',g);bb(RX1-0.45,0.12,RZ0+0.7,RX1-0.1,0.72,RZ0+1.0,M.white,dh);bb(RX1-0.451,0.58,RZ0+0.73,RX1-0.45,0.68,RZ0+0.97,S({color:0x2a3a4a}),dh);
  return g})(),Q(0,0,0,0,0),Q(0,0,0,0,1),{d:2600,grow:'y'});
-ilabel('Stable',(XS+1.27)/2,-0.85,0.9);ilabel('Hay',(XS+1.27)/2,-2.3,0.8);ilabel('Arena',13,3,2.6);ilabel('Lunging ring',20.5,19,1.6);ilabel('New storage room',21.8,11.2,1.0);
+ilabel('Stable',-1.17,-2.2,0.9);ilabel('Hay',-1.17,-5.8,0.8);ilabel('Brick paving',3.75,-4.0,1.2);ilabel('Arena',6.5,3.0,2.2);ilabel('Training area',6.5,16.7,1.1);ilabel('New storage room',2.85,16.7,0.9);
 
 function iApply(st,instant){iState=st;const now=performance.now();
  IT.forEach(o=>{const {a,b,opt}=o.userData.is;const t=st==='ideal'?b:a;
@@ -882,8 +885,8 @@ scene.add(new THREE.AmbientLight(0xffffff,0.04));
  const win=new THREE.Mesh(new THREE.PlaneGeometry(10,4),new THREE.MeshBasicMaterial({color:0xfff7ea,side:THREE.DoubleSide}));win.position.set(0,1.5,-11.8);es.add(win);
  scene.environment=pm.fromScene(es,0.035).texture;pm.dispose()}
 // sun for the outdoor part of the Ideal site
-const sun=new THREE.DirectionalLight(0xfff2dc,0.6);sun.position.set(-14,22,-6);sun.target.position.set(9,0,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
-Object.assign(sun.shadow.camera,{left:-20,right:20,top:20,bottom:-20,near:1,far:70});sun.shadow.bias=-0.0006;sun.visible=false;scene.add(sun,sun.target);
+const sun=new THREE.DirectionalLight(0xfff2dc,0.6);sun.position.set(-16,24,-4);sun.target.position.set(2,0,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-18,right:18,top:18,bottom:-18,near:1,far:80});sun.shadow.bias=-0.0006;sun.visible=false;scene.add(sun,sun.target);
 for(const z of[1.7,3.4]){const s=new THREE.SpotLight(0xfff1de,0.8,0,1.25,0.9,1.2);s.position.set(W/2,H-0.05,z);s.target.position.set(W/2,0,z);s.castShadow=true;s.shadow.radius=4;s.shadow.mapSize.set(2048,2048);s.shadow.bias=-0.0004;s.shadow.camera.near=0.1;scene.add(s,s.target)}
 for(const [x,z] of[[-1.5,6.6],[0.8,8.6]]){const s=new THREE.SpotLight(0xfff4e6,0.75,0,1.3,0.9,1.2);s.position.set(x,OH-0.05,z);s.target.position.set(x,0,z);scene.add(s,s.target)}
 const fill=new THREE.DirectionalLight(0xffffff,0.25);fill.position.set(-3,6,8);scene.add(fill);
@@ -910,8 +913,8 @@ function renderInfo(){const d=area==='tack'?INFO[mode]:area==='off'?{title:OINFO
 const VIEWS={over:{p:[-3.6,5.0,6.6],t:[1.27,0.6,2.2]},entry:{p:[1.27,1.6,L-0.2],t:[1.27,1.05,0]},rack:{p:[0.35,1.5,2.2],t:[W,1.15,2.1]},counter:{p:[2.3,1.55,3.6],t:[0,1.1,1.2]},end:{p:[1.0,1.55,2.0],t:[1.3,1.1,L]},
  oover:{p:[-6.2,6.2,13.0],t:[-0.3,0.4,7.4]},opano:{p:[-0.3,1.55,ZE-0.3],t:[-0.3,1.1,ZW]},odesk:{p:[-0.6,1.6,9.6],t:[-3.0,0.9,6.8]},oglass:{p:[-2.4,1.6,5.8],t:[2.5,0.9,8.6]},
  bplan:{p:[(XS+W)/2-0.01,15,4.98],t:[(XS+W)/2,0,4.98]},
- iover:{p:[-9.5,15,27],t:[9.5,0,6.5]},istat:{p:[0.2,1.75,3.35],t:[W,1.05,1.45]},ihall:{p:[-0.5,1.6,4.55],t:[-2.3,1.0,2.6]},iroom:{p:[17.4,4.6,8.0],t:[21.8,0.9,11.8]},iroomin:{p:[20.4,1.7,10.2],t:[22.4,1.1,13.9]},
- iplan:{p:[9.5-0.01,42,8],t:[9.5,0,8]}};
+ iover:{p:[-14,17,22],t:[2.5,0,5.4]},istat:{p:[0.2,1.75,3.35],t:[W,1.05,1.45]},ihall:{p:[-0.5,1.6,4.55],t:[-2.3,1.0,2.6]},iroom:{p:[-3.2,5.2,11.5],t:[2.85,0.9,16.7]},iroomin:{p:[1.3,1.7,15.3],t:[3.2,1.1,18.4]},
+ iplan:{p:[1.6-0.01,36,5.4],t:[1.6,0,5.4]}};
 const VLIST={tack:[['over','Overview'],['entry','Entrance'],['rack','Tack wall'],['counter','Counter side'],['end','Panel wall'],['bplan','Building plan']],
  off:[['oover','Overview'],['opano','Photo spot'],['odesk','Desks'],['oglass','Glass wall'],['bplan','Building plan']],
  ideal:[['iover','Overview'],['istat','Horse stations'],['ihall','Hall'],['iroom','New room'],['iroomin','Inside the room'],['iplan','Site plan']]};
