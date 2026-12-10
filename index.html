@@ -67,9 +67,9 @@ h1{font-size:22px;line-height:1.1;margin:0 0 2px;font-weight:700}
 .ticks button[aria-pressed=true]{color:#2f856a}.ticks button:hover{color:var(--ink)}
 #hots{position:fixed;inset:0;pointer-events:none;z-index:1}
 #ctl,#info{z-index:4}
-.hs{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;padding:0;background:rgba(255,253,248,.45);color:rgba(29,26,22,.8);box-shadow:0 0 0 2px rgba(201,154,91,.6),0 2px 8px #0002;backdrop-filter:blur(2px);opacity:.8;transition:opacity .15s,background .15s;cursor:pointer;pointer-events:auto;font:700 13px/30px system-ui,sans-serif;text-align:center}
-.hs::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(201,154,91,.5);opacity:0;animation:hsp 2.4s ease-out infinite}
-.hs:hover,.hs:focus-visible{background:#c99a5b;color:#1d1a16;opacity:1;outline:none}
+.hs{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;padding:0;background:rgba(255,253,248,.45);color:rgba(29,26,22,.8);box-shadow:0 0 0 2px rgba(47,133,106,.75),0 2px 8px #0002;backdrop-filter:blur(2px);opacity:.8;transition:opacity .15s,background .15s;cursor:pointer;pointer-events:auto;font:700 13px/30px system-ui,sans-serif;text-align:center}
+.hs::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(47,133,106,.5);opacity:0;animation:hsp 2.4s ease-out infinite}
+.hs:hover,.hs:focus-visible{background:#2f856a;color:#fff;opacity:1;outline:none}
 @keyframes hsp{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){.hs::after{animation:none}}
 .sub2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
@@ -169,9 +169,11 @@ const INFO={
   ['keep','A small trolley replaces the big trolley',{p:[0.4,1.5,4.4],t:[1.35,0.6,3.25]}],
   ['open','Feed storage: find an indoor place, so mice cannot get to it',{p:[-3.6,5.0,6.6],t:[1.27,0.6,2.2]},0]]},
  mid:{title:'Middle cost',lead:'A wall system on the tack wall: everything open and visible at once, and better drying against mould. Everything from low cost stays.',items:[
-  ['keep','The wooden rack is replaced by a thin Lasani board fixed to the wall, with hooks at different heights',{p:[0.5,1.5,2.4],t:[2.5,1.4,2.1]}],
-  ['change','Blanket rack: the movable rack they had broke under the weight, so this is a fixed, strong rack in the planned place',{p:[0.6,1.2,2.6],t:[2.2,0.8,2.1]}],
-  ['keep','From low cost: small shelf, saddles in the right corner, pegboard and small trolley',{p:[1.6,1.5,4.3],t:[0.6,1.1,2.0]}],
+  ['keep','From low cost: small shelf in the left corner, above the washing machine, for things they rarely use',{p:[1.4,1.55,1.9],t:[0.55,1.5,0]},'own'],
+  ['keep','The wooden rack is replaced by a thin Lasani board fixed to the wall, with hooks at different heights',{p:[0.45,2.45,2.15],t:[2.5,1.3,2.05]},'own'],
+  ['adjust','From low cost: pegboard with hooks for ropes',{p:[1.3,1.3,2.45],t:[1.3,1.15,0]},'own'],
+  ['change','Blanket rack: the movable rack they had broke under the weight, so this is a fixed, strong rack in the planned place',{p:[0.95,2.3,1.6],t:[2.45,0.65,2.2]},'own'],
+  ['keep','From low cost: saddles in the right corner and the small trolley',{p:[1.6,1.5,4.3],t:[0.6,1.1,2.0]},0],
   ['open','Feed storage: find an indoor place, so mice cannot get to it',{p:[-3.6,5.0,6.6],t:[1.27,0.6,2.2]},0]]}
 };
 
@@ -179,10 +181,10 @@ const OINFO={before:{title:'Office · before',lead:'Today: files in a tall shelf
  after:{title:'Office · after',lead:'Same room and furniture: the unused desk becomes a shelf, files move under the desks, the floor is clear and the waiting area feels calmer.'},
  items:[
   ['keep','Blue boxes removed: what is in them moves to the new six-cube shelf',{p:[-0.4,1.7,8.0],t:[0.0,0.5,9.6]},0],
-  ['keep','The unused office table is upcycled into a six-cube shelf; its top is used as storage, like the table',{p:[-1.05,1.55,7.0],t:[-1.15,0.7,9.9]},'own'],
-  ['keep','The small drawer cabinet next to the table moves to where the blue boxes stood',{p:[0.9,1.15,7.6],t:[0.9,0.75,9.9]},'own'],
+  ['keep','The unused office table is upcycled into a six-cube shelf; its top is used as storage, like the table',{p:[-1.05,1.55,7.0],t:[-1.15,0.7,9.9]},'own',{p:[-0.15,2.1,7.45],t:[-1.4,0.8,9.8]}],
+  ['keep','The small drawer cabinet next to the table moves to where the blue boxes stood',{p:[0.9,1.15,7.6],t:[0.9,0.75,9.9]},'own',{p:[1.05,2.7,6.3],t:[-0.2,0.85,9.7]}],
   ['adjust','Tall white shelf with files removed. First clear out what they do not use, then find a way to keep folders in the trolleys',{p:[0.2,1.6,8.2],t:[1.75,0.9,5.2]},0],
-  ['adjust','A three-tier rolling cart under the desks, one per therapist. Measure the files and folders and pick a size that holds them and fits under the desks (70.5 cm high, 52 cm wide)',{p:[-0.85,0.95,7.3],t:[-2.6,0.6,7.3]},'own'],
+  ['adjust','A three-tier rolling cart under the desks, one per therapist. Measure the files and folders and pick a size that holds them and fits under the desks (70.5 cm high, 52 cm wide)',{p:[-0.85,0.95,7.3],t:[-2.6,0.6,7.3]},'own',{p:[-0.15,1.5,8.2],t:[-2.6,0.85,7.05]}],
   ['new','Wall-hung cabinet high on the photo wall: closed storage that takes no floor space',{p:[0.7,3.9,9.2],t:[0.7,1.3,5.0]},'own']]};
 const IINFO={today:{title:'Ideal · today',lead:'How it works now: saddles, racks, a tall cabinet, the washing machine and the worktop share one small tackroom, and part of the space is used by the technical staff.'},
  ideal:{title:'Ideal · option A',lead:'Option A from the riding centre (Rijhal plan): stables, storage, tackroom, grooming spot, WC and a horse training room move into a column at the end of the riding hall. The old rooms become changing room, shower and WC, and space goes back to the technical staff.'},
@@ -1042,11 +1044,11 @@ function setIdeal(st){if(st===iState)return;iApply(st,false);syncModeButtons();r
 function setOffice(st){if(st===oState)return;oApply(st,false);syncModeButtons();renderInfo()}
 function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low':'Middle';const d=area==='ideal'?{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items}:bState==='now'?{title:'Now',lead:'',items:T.items.concat(OINFO.items)}:{title:pn,lead:T.lead+' Office: '+OINFO.after.lead+' Tags show the status from the team feedback. All changes were checked with the repair man: all OK.',items:T.items.concat(OINFO.items)};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;document.getElementById('iLead').style.display=d.lead?'':'none';
  const L=document.getElementById('iList');let k=0;L.innerHTML=d.items.map((it,i)=>`<li tabindex="0" data-i="${i}"><span class="tag t-${it[0]}">${it[0]}</span><span>${it[0]==='kept'||it[3]===0||bState==='now'?'':'<b>'+(++k)+'.</b> '}${it[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></li>`).join('');
- L.querySelectorAll('li').forEach(li=>{const go=()=>{const f=d.items[+li.dataset.i][2];fly(f.p,f.t)};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+ L.querySelectorAll('li').forEach(li=>{const go=()=>{const q=d.items[+li.dataset.i],f=(plan==='mid'&&q[4])||q[2];fly(f.p,f.t)};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
  // hotspots: one per main change (not the things that stay); click to zoom in
  const H=$('hots');H.innerHTML='';HOTS.length=0;let n=0;if(bState==='now')return;
  d.items.forEach(it=>{if(it[0]==='kept'||it[3]===0)return;const b=document.createElement('button');b.className='hs';b.textContent=++n;b.title=it[1];b.setAttribute('aria-label','Zoom in: '+it[1]);
-  b.onclick=()=>{if(it[3]==='own'){fly(it[2].p,it[2].t);return}const T=new THREE.Vector3(...it[2].t),dv=camera.position.clone().sub(T);dv.y=0;if(dv.lengthSq()<1e-4)dv.set(-1,0,0);dv.normalize().multiplyScalar(1.5);const P=T.clone().add(dv);P.y=Math.max(T.y+2.3,2.85);fly(P.toArray(),it[2].t)};H.appendChild(b);HOTS.push({b,v:new THREE.Vector3(...it[2].t)})})}
+  b.onclick=()=>{if(it[3]==='own'){const f=(plan==='mid'&&it[4])||it[2];fly(f.p,f.t);return}const T=new THREE.Vector3(...it[2].t),dv=camera.position.clone().sub(T);dv.y=0;if(dv.lengthSq()<1e-4)dv.set(-1,0,0);dv.normalize().multiplyScalar(1.5);const P=T.clone().add(dv);P.y=Math.max(T.y+2.3,2.85);fly(P.toArray(),it[2].t)};H.appendChild(b);HOTS.push({b,v:new THREE.Vector3(...it[2].t)})})}
 const HOTS=[],_hv=new THREE.Vector3();
 function hotTick(){const w=innerWidth,h=innerHeight;for(const o of HOTS){_hv.copy(o.v).project(camera);const vis=_hv.z<1&&Math.abs(_hv.x)<1.05&&Math.abs(_hv.y)<1.05;o.b.style.display=vis?'':'none';if(vis){o.b.style.left=((_hv.x+1)/2*w)+'px';o.b.style.top=((1-_hv.y)/2*h)+'px'}}}
 
