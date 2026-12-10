@@ -229,7 +229,7 @@ const T={
  oakDark:tex(512,512,woodDraw('#b98a52')),
  floor:tex(256,256,(g,w,h)=>{g.fillStyle='#bdb9b2';g.fillRect(0,0,w,h);noise(g,w,h,5000,0.18,'80,75,70');noise(g,w,h,2000,0.2,'255,255,255');g.fillStyle='#9d988f';g.fillRect(0,0,w,3);g.fillRect(0,0,3,h)},W/0.3,L/0.3),
  ceil:tex(256,256,(g,w,h)=>{g.fillStyle='#efede8';g.fillRect(0,0,w,h);noise(g,w,h,6000,0.25,'150,145,135');g.fillStyle='#c4c0b7';g.fillRect(0,0,w,4);g.fillRect(0,0,4,h)},W/0.6,L/0.6),
- wall:tex(256,256,(g,w,h)=>{g.fillStyle='#e7e2d9';g.fillRect(0,0,w,h);noise(g,w,h,9000,0.07,'90,80,70')},4,2),
+ wall:tex(256,256,(g,w,h)=>{g.fillStyle='#fbf7ee';g.fillRect(0,0,w,h);noise(g,w,h,9000,0.035,'120,100,70')},4,2),
  peg:tex(512,512,(g,w,h)=>{g.fillStyle='#f3f2ef';g.fillRect(0,0,w,h);noise(g,w,h,2000,0.05,'0,0,0');g.fillStyle='#7f7d78';for(let r=0;r<12;r++)for(let c=0;c<12;c++){const x=c*42+(r%2?21:0)+10,y=r*42+8;g.beginPath();g.roundRect?g.roundRect(x,y,7,26,3.5):g.rect(x,y,7,26);g.fill()}},2,1.6),
  leather:tex(256,256,(g,w,h)=>{g.fillStyle='#6d3f22';g.fillRect(0,0,w,h);noise(g,w,h,9000,0.25,'30,15,5');noise(g,w,h,3000,0.12,'200,140,90')}),
  rope:tex(64,64,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=5;for(let i=-64;i<128;i+=12){g.beginPath();g.moveTo(i,0);g.lineTo(i+40,h);g.stroke()}},8,1),
@@ -240,7 +240,7 @@ function quilt(col){return tex(256,256,(g,w,h)=>{g.fillStyle=col;g.fillRect(0,0,
 /* ---------- materials ---------- */
 const S=(o)=>new THREE.MeshStandardMaterial(Object.assign({roughness:.8,metalness:0},o));
 const M={
- floor:S({map:T.floor,roughness:.55}),ceil:S({map:T.ceil,roughness:.95}),wall:S({map:T.wall,roughness:.95}),skirt:S({map:T.tile,roughness:.5}),
+ floor:S({map:T.floor,roughness:.55}),ceil:S({map:T.ceil,roughness:.95}),wall:S({map:T.wall,roughness:.95,emissive:0xf4ecdc,emissiveIntensity:.14}),skirt:S({map:T.tile,roughness:.5}),
  oak:S({map:T.oak,roughness:.6}),oakV:S({map:T.oakV,roughness:.6}),oakDS:S({map:T.oak,roughness:.6,side:THREE.DoubleSide}),oakDark:S({map:T.oakDark,roughness:.55}),
  white:S({color:0xf4f3ef,roughness:.45}),offwhite:S({color:0xe9e7e1,roughness:.5}),grey:S({color:0x9a9893,roughness:.4,metalness:.3}),
  black:S({color:0x1d1c1b,roughness:.45}),chrome:S({color:0xc9ccd0,roughness:.25,metalness:.9}),glass:S({color:0x2a3138,roughness:.1,metalness:.2}),
