@@ -12,18 +12,18 @@
    PICTURE the 3D room fills the screen; controls float on it
    COLOUR warm oak + stone grey; each horse has its own colour as the only accents
    TYPE Instrument Sans; LAYOUT canvas full-bleed, control card top-left, change list right (bottom sheet on phones) */
-:root{color-scheme:light dark;--bg:light-dark(#e9e5de,#1c1a17);--card:light-dark(rgba(255,253,249,.94),rgba(36,33,29,.94));--ink:light-dark(#22201c,#f1ece4);--mute:light-dark(#6b655c,#aaa298);--line:light-dark(#d8d1c5,#3d3831);--oak:#c99a5b;--acc:light-dark(#22201c,#f1ece4)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#e9e5de,#1c1a17);--card:light-dark(rgba(255,253,249,.94),rgba(36,33,29,.94));--ink:light-dark(#22201c,#f1ece4);--mute:light-dark(#6b655c,#aaa298);--line:light-dark(#d8d1c5,#3d3831);--oak:#c99a5b;--acc:light-dark(#22201c,#f1ece4)}
+:root,:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:#e4ede7;color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,sans-serif;overflow:hidden}
 button,input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-#stage{position:fixed;inset:0}#stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(40,30,20,.16))}#stage canvas{display:block;width:100%;height:100%;outline:none}
+#stage{position:fixed;inset:0}#stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(30,70,50,.14))}#stage canvas{display:block;width:100%;height:100%;outline:none}
 .card{position:fixed;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.12);backdrop-filter:blur(8px)}
 #ctl{top:14px;left:14px;width:min(420px,calc(100vw - 28px));padding:16px}
 .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
@@ -35,8 +35,8 @@ button,input{font:inherit;color:inherit}
 #hint{display:none!important}
 #brand{position:fixed;top:12px;left:12px;display:flex;align-items:center;gap:12px;z-index:4;pointer-events:none}
 #avatar{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.18);background:#f6f6eb}
-.bubble{position:relative;background:rgba(255,253,249,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:8px 14px;border-radius:16px;font-weight:700;font-size:17px;box-shadow:0 4px 14px rgba(0,0,0,.12);color:var(--ink)}
-.bubble::before{content:'';position:absolute;left:-8px;top:50%;margin-top:-7px;border-style:solid;border-width:7px 8px 7px 0;border-color:transparent rgba(255,253,249,.78) transparent transparent}
+.bubble{position:relative;background:rgba(255,255,255,.38);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.7);padding:8px 14px;border-radius:16px;font-weight:700;font-size:17px;box-shadow:0 4px 14px rgba(0,0,0,.12);color:var(--ink)}
+.bubble::before{content:'';position:absolute;left:-8px;top:50%;margin-top:-7px;border-style:solid;border-width:7px 8px 7px 0;border-color:transparent rgba(255,255,255,.55) transparent transparent}
 #views.float{position:fixed;top:78px;left:12px;margin:0;display:flex;flex-wrap:wrap;gap:8px;z-index:4;max-width:calc(100vw - 24px)}
 #views.float button{background:rgba(255,253,249,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:999px;min-height:36px;padding:0 14px;font-size:13px;font-weight:600;color:var(--ink)}
 #views.float button:hover{background:rgba(47,133,106,.9);color:#fff;border-color:transparent}
@@ -56,8 +56,10 @@ h1{font-size:22px;line-height:1.1;margin:0 0 2px;font-weight:700}
 .plan input{width:100%;margin:6px 0 2px;height:28px;accent-color:#2f856a;cursor:grab;-webkit-appearance:none;appearance:none;background:transparent}
 .plan input::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:light-dark(#e2dbcf,#3a352f)}
 .plan input::-moz-range-track{height:8px;border-radius:99px;background:light-dark(#e2dbcf,#3a352f)}
-.plan input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#2f856a;border:3px solid #fff;box-shadow:0 1px 4px #0004}
-.plan input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#2f856a;border:3px solid #fff;box-shadow:0 1px 4px #0004}
+.plan input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#2f856a;border:3px solid #fff;box-shadow:0 2px 6px rgba(47,133,106,.45);transition:box-shadow .15s}
+.plan input:active::-webkit-slider-thumb{box-shadow:0 0 0 8px rgba(47,133,106,.22),0 2px 6px rgba(47,133,106,.45)}
+.plan input{-webkit-tap-highlight-color:transparent}
+.plan input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#2f856a;border:3px solid #fff;box-shadow:0 2px 6px rgba(47,133,106,.45)}
 .plan input:focus-visible{outline:2px solid #2f856a;outline-offset:3px;border-radius:99px}
 .ticks{position:relative;height:32px}
 .ticks button{border:0;background:transparent;color:var(--mute);font-weight:600;font-size:14px;min-height:32px;cursor:pointer;padding:0}
@@ -113,19 +115,20 @@ h3{font-size:13px;margin:0 0 6px;color:var(--mute);font-weight:600}
  #hint{display:none}
 }
 @media (orientation:landscape) and (max-height:500px){
- #info{top:10px;bottom:auto;right:10px;left:auto;width:min(320px,45vw);max-height:calc(100vh - 20px)}
+ #info{display:none!important}#hots{display:none}
  #avatar{pointer-events:auto;cursor:pointer}
  #views.float{display:none;top:72px}body.pills #views.float{display:flex}
- #planBar{left:auto;right:10px;top:66px;bottom:10px;transform:none;width:84px;padding:10px 6px}
+ #planBar{left:auto;right:10px;top:10px;bottom:10px;transform:none;width:84px;padding:10px 6px}
  #planBar .plan{display:flex;height:100%;gap:2px}
- #planBar .plan input{writing-mode:vertical-lr;direction:ltr;width:26px;height:100%;margin:0}
+ #planBar .plan input{writing-mode:vertical-lr;direction:rtl;width:26px;height:100%;margin:0}
  #planBar .plan input::-webkit-slider-runnable-track{width:8px;height:100%}
  #planBar .plan input::-webkit-slider-thumb{margin-top:0;margin-left:-9px}
  #planBar .plan input::-moz-range-track{width:8px;height:100%}
  #planBar .ticks{position:relative;height:auto;flex:1}
  #planBar .ticks button{left:2px;transform:translateY(-50%);text-align:left;padding:0}
- #planBar .ticks button:nth-child(1){top:13px;left:2px}#planBar .ticks button:nth-child(2){top:calc(13px + (100% - 26px)/3);left:2px}
- #planBar .ticks button:nth-child(3){top:calc(13px + (100% - 26px)*2/3);left:2px}#planBar .ticks button:nth-child(4){top:calc(100% - 13px);left:2px}
+ #planBar .ticks button{left:4px!important;line-height:1;min-height:0;height:auto}
+ #planBar .ticks button:nth-child(1){top:calc(100% - 13px)}#planBar .ticks button:nth-child(2){top:calc(13px + (100% - 26px)*2/3)}
+ #planBar .ticks button:nth-child(3){top:calc(13px + (100% - 26px)/3)}#planBar .ticks button:nth-child(4){top:13px}
 }
 </style>
 <div id="stage"></div>
@@ -211,7 +214,7 @@ const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(48,1,0.03,60);
 const controls=new THREE.OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;controls.dampingFactor=0.08;controls.maxDistance=60;controls.minDistance=0.3;
-function bgColor(){const d=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);scene.background=new THREE.Color(d?0x1c1a17:0xe9e5de)}
+function bgColor(){const d=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);scene.background=new THREE.Color(0xe4ede7)}
 bgColor();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',bgColor);
 new MutationObserver(bgColor).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
