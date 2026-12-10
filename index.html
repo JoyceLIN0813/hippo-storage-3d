@@ -1066,7 +1066,8 @@ function loop(now){requestAnimationFrame(loop);
 // everything inside the tackroom except its shell (walls, floor, doors) moves into one group, so the scan can take its place
 const designTack=new THREE.Group();designTack.userData.label='';scene.add(designTack);
 {const keep=new Set([room,ceiling,bld,labelsG,idealG,designTack]);const bx=new THREE.Box3();
- [...scene.children].forEach(o=>{if(keep.has(o)||o.isLight||o.isCamera)return;if(/^Door/.test(o.userData.label||''))return;
+ const offAnim=new Set(OI);const hasOff=o=>{let f=false;o.traverse(c=>{if(offAnim.has(c))f=true});return f};
+ [...scene.children].forEach(o=>{if(keep.has(o)||o.isLight||o.isCamera||hasOff(o))return;if(/^Door/.test(o.userData.label||''))return;
   bx.setFromObject(o);if(bx.isEmpty())return;const c=bx.getCenter(new THREE.Vector3());
   if(c.x>-0.05&&c.x<W+0.05&&c.z>-0.05&&c.z<L+0.05&&bx.max.y-bx.min.y>0.03)designTack.attach(o)})}
 const SCAN=[{"m": "Material_0", "nv": 8415, "ni": 41529}, {"m": "Material_1", "nv": 9551, "ni": 47154}, {"m": "Material_2", "nv": 12083, "ni": 58743}, {"m": "Material_3", "nv": 14106, "ni": 62904}, {"m": "Material_4", "nv": 6760, "ni": 28086}, {"m": "Material_5", "nv": 3069, "ni": 11382}, {"m": "Material_6", "nv": 3921, "ni": 11673}, {"m": "Material_7", "nv": 2361, "ni": 3453}];
