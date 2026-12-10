@@ -38,7 +38,8 @@ h1{font-size:22px;line-height:1.1;margin:0 0 2px;font-weight:700}
 .seg.area button[aria-pressed=true]{background:#c99a5b;color:#1d1a16}
 .seg.area{grid-template-columns:1fr 1fr 1fr}
 .tk.off{display:none}
-#hots{position:fixed;inset:0;pointer-events:none;z-index:3}
+#hots{position:fixed;inset:0;pointer-events:none;z-index:1}
+#ctl,#info{z-index:4}
 .hs{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;padding:0;background:#fffdf8;color:#1d1a16;box-shadow:0 0 0 2px #c99a5b,0 2px 8px #0004;cursor:pointer;pointer-events:auto;font:700 13px/30px system-ui,sans-serif;text-align:center}
 .hs::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid #c99a5b;opacity:0;animation:hsp 2.4s ease-out infinite}
 .hs:hover,.hs:focus-visible{background:#c99a5b;outline:none}
