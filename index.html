@@ -95,7 +95,7 @@ h3{font-size:13px;margin:0 0 6px;color:var(--mute);font-weight:600}
   <div class="hd"><h1>Hippo Storage</h1><button class="mini" data-card="ctl" aria-label="Minimise controls" title="Minimise">−</button></div>
   <div class="body">
   <div class="seg area" role="group" aria-label="Plan"><button id="pLow" aria-pressed="true">Low cost</button><button id="pMid" aria-pressed="false">Middle cost</button><button id="pIdeal" aria-pressed="false">Ideal</button></div>
-  <label class="sw" id="nowRow"><input type="checkbox" id="nowT" role="switch"><span class="trk" aria-hidden="true"></span><span class="swl">Now <small id="nowHint">show today instead of the design</small></span></label>
+  <label class="sw" id="nowRow"><input type="checkbox" id="nowT" role="switch"><span class="trk" aria-hidden="true"></span><span class="swl">Show design <small id="nowHint">off: before, as it is today</small></span></label>
   <div class="views" id="views" aria-label="Camera views"></div>
 
   </div>
@@ -994,20 +994,20 @@ function applyVis(instant){const ghostOn=true;
  modal.forEach(g=>{const m=g.userData.mode;const on=m===mode||(m==='midGhost'&&mode==='mid'&&ghostOn);if(instant){g.visible=on}else showGroup(g,on)});
  tags.forEach(t=>t.visible=true)}
 // bState: the Now switch, shared by low cost, middle cost and ideal
-let area='bld',plan='low',bState='design';let scanG=null,scanLoading=false;const $=id=>document.getElementById(id);
+let area='bld',plan='low',bState='now';let scanG=null,scanLoading=false;const $=id=>document.getElementById(id);
 function syncModeButtons(){const p=area==='ideal'?'ideal':plan;
  $('pLow').setAttribute('aria-pressed',p==='low');$('pMid').setAttribute('aria-pressed',p==='mid');$('pIdeal').setAttribute('aria-pressed',p==='ideal');
- $('nowT').checked=bState==='now';$('nowHint').textContent=bState==='now'?(area==='bld'&&scanLoading?'loading the 3D scan…':'showing today'):'show today instead of the '+(area==='ideal'?'ideal':'design')}
+ $('nowT').checked=bState!=='now';$('nowHint').textContent=bState==='now'?(area==='bld'&&scanLoading?'loading the 3D scan…':'off: before, as it is today'):'on: after, the '+(area==='ideal'?'ideal':(plan==='low'?'low cost':'middle cost')+' design')}
 // low / middle cost: the tackroom and the office together. Now = the office today, the tackroom as in low cost (no separate model of today yet)
 function applyPlan(){updateNow();const m=bState==='now'?'low':plan;if(m!==mode){mode=m;applyVis(false)}const o=bState==='now'?'before':'after';if(o!==oState)oApply(o,false);syncModeButtons();renderInfo()}
 function setMode(m){mode=m;syncModeButtons();applyVis(false);renderInfo()}
 function setIdeal(st){if(st===iState)return;iApply(st,false);syncModeButtons();renderInfo()}
 function setOffice(st){if(st===oState)return;oApply(st,false);syncModeButtons();renderInfo()}
-function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low cost':'Middle cost';const d=area==='ideal'?{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items}:bState==='now'?{title:pn+' · now',lead:'The tackroom and office today. '+OINFO.before.lead+' The tackroom is the 3D scan of the room today.',items:T.items.concat(OINFO.items)}:{title:pn+' · design',lead:T.lead+' Office: '+OINFO.after.lead+' Tags show the status from the team feedback. All changes were checked with the repair man: all OK.',items:T.items.concat(OINFO.items)};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;
- const L=document.getElementById('iList');let k=0;L.innerHTML=d.items.map((it,i)=>`<li tabindex="0" data-i="${i}"><span class="tag t-${it[0]}">${it[0]}</span><span>${it[0]==='kept'||it[3]===0?'':'<b>'+(++k)+'.</b> '}${it[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></li>`).join('');
+function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low cost':'Middle cost';const d=area==='ideal'?{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items}:bState==='now'?{title:pn+' · before',lead:'The tackroom and office today. '+OINFO.before.lead+' The tackroom is the 3D scan of the room today.',items:T.items.concat(OINFO.items)}:{title:pn+' · design',lead:T.lead+' Office: '+OINFO.after.lead+' Tags show the status from the team feedback. All changes were checked with the repair man: all OK.',items:T.items.concat(OINFO.items)};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;
+ const L=document.getElementById('iList');let k=0;L.innerHTML=d.items.map((it,i)=>`<li tabindex="0" data-i="${i}"><span class="tag t-${it[0]}">${it[0]}</span><span>${it[0]==='kept'||it[3]===0||bState==='now'?'':'<b>'+(++k)+'.</b> '}${it[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></li>`).join('');
  L.querySelectorAll('li').forEach(li=>{const go=()=>{const f=d.items[+li.dataset.i][2];fly(f.p,f.t)};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
  // hotspots: one per main change (not the things that stay); click to zoom in
- const H=$('hots');H.innerHTML='';HOTS.length=0;let n=0;
+ const H=$('hots');H.innerHTML='';HOTS.length=0;let n=0;if(bState==='now')return;
  d.items.forEach(it=>{if(it[0]==='kept'||it[3]===0)return;const b=document.createElement('button');b.className='hs';b.textContent=++n;b.title=it[1];b.setAttribute('aria-label','Zoom in: '+it[1]);
   b.onclick=()=>{if(it[3]==='own'){fly(it[2].p,it[2].t);return}const T=new THREE.Vector3(...it[2].t),dv=camera.position.clone().sub(T);dv.y=0;if(dv.lengthSq()<1e-4)dv.set(-1,0,0);dv.normalize().multiplyScalar(1.5);const P=T.clone().add(dv);P.y=Math.max(T.y+2.3,2.85);fly(P.toArray(),it[2].t)};H.appendChild(b);HOTS.push({b,v:new THREE.Vector3(...it[2].t)})})}
 const HOTS=[],_hv=new THREE.Vector3();
@@ -1035,12 +1035,12 @@ camera.position.set(...VIEWS.bover.p);controls.target.set(...VIEWS.bover.t);
 $('pLow').onclick=()=>{plan='low';setArea('bld');applyPlan()};
 $('pMid').onclick=()=>{plan='mid';setArea('bld');applyPlan()};
 $('pIdeal').onclick=()=>{setArea('ideal');setIdeal(bState==='now'?'today':'ideal');syncModeButtons()};
-$('nowT').onchange=e=>{bState=e.target.checked?'now':'design';if(area==='ideal'){setIdeal(bState==='now'?'today':'ideal');syncModeButtons()}else applyPlan()};
+$('nowT').onchange=e=>{bState=e.target.checked?'design':'now';if(area==='ideal'){setIdeal(bState==='now'?'today':'ideal');syncModeButtons()}else applyPlan()};
 ceiling.visible=false;
 syncModeButtons();
 document.querySelectorAll('.mini').forEach(b=>b.onclick=()=>{const c=document.getElementById(b.dataset.card);const m=c.classList.toggle('min');b.textContent=m?'+':'−';b.title=m?'Expand':'Minimise'});
 if(innerWidth<760){const b=document.querySelector('.mini[data-card=info]');b.click()}
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='n'||e.key==='N')$('nowT').click()});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='d'||e.key==='D')$('nowT').click()});
 
 /* ---------- hover labels ---------- */
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),tip=document.getElementById('tip');let lastMove=0;
@@ -1084,7 +1084,7 @@ function loadScan(){if(scanG||scanLoading)return;scanLoading=true;syncModeButton
    const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tx,side:THREE.DoubleSide,toneMapped:false}));m.userData.label='Tackroom today · 3D scan';g.add(m)});
   scene.add(g);scanG=g;scanLoading=false;updateNow();syncModeButtons()}).catch(e=>{scanLoading=false;console.warn('scan',e);syncModeButtons()})}
 function updateNow(){const on=area==='bld'&&bState==='now';if(on)loadScan();designTack.visible=!(on&&scanG);if(scanG)scanG.visible=on}
-applyVis(true);oApply('after',true);iApply('today',true);renderInfo();
+applyVis(true);oApply('before',true);iApply('today',true);renderInfo();updateNow();
 document.getElementById('load').remove();
 requestAnimationFrame(loop);
 }
