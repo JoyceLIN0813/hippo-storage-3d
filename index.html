@@ -38,6 +38,13 @@ h1{font-size:22px;line-height:1.1;margin:0 0 2px;font-weight:700}
 .seg.area button[aria-pressed=true]{background:#c99a5b;color:#1d1a16}
 .seg.area{grid-template-columns:1fr 1fr 1fr}
 .tk.off{display:none}
+.sub2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.sub2 button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;min-height:40px;font-weight:600;cursor:pointer;font-size:14px}
+.sub2 button:hover{border-color:var(--ink)}
+.sub2 button[aria-pressed=true]{border:2px solid var(--ink)}
+.sub2 button:focus-visible{outline:2px solid var(--oak);outline-offset:2px}
+.nowrow{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--mute)}
+.seg.small{flex:1}.seg.small button{min-height:34px;font-size:13px}
 .seg button:focus-visible,.views button:focus-visible,.chg li:focus-visible{outline:2px solid var(--oak);outline-offset:2px}
 .views{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
 .views button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:0 12px;min-height:36px;cursor:pointer;font-size:13px}
@@ -73,12 +80,10 @@ h3{font-size:13px;margin:0 0 6px;color:var(--mute);font-weight:600}
 <div id="ctl" class="card">
   <div class="hd"><h1>Hippo Storage</h1><button class="mini" data-card="ctl" aria-label="Minimise controls" title="Minimise">−</button></div>
   <div class="body">
-  <p class="sub">Sint Gerardus, Diepenbeek · tackroom and office</p>
-  <div class="seg area" role="group" aria-label="Area"><button id="aTack" aria-pressed="true">Tackroom</button><button id="aOff" aria-pressed="false">Office</button><button id="aIdeal" aria-pressed="false">Ideal</button></div>
-  <div class="seg" role="group" aria-label="Option" style="margin-top:8px">
-    <button id="bLow" aria-pressed="true">Low cost</button>
-    <button id="bMid" aria-pressed="false">Middle cost</button>
-  </div>
+  <p class="sub">Sint Gerardus, Diepenbeek · tackroom, office and site</p>
+  <div class="seg area" role="group" aria-label="Plan"><button id="pLow" aria-pressed="true">Low cost</button><button id="pMid" aria-pressed="false">Middle cost</button><button id="pIdeal" aria-pressed="false">Ideal</button></div>
+  <div class="sub2" id="subRow" role="group" aria-label="Room"><button id="sTack" aria-pressed="true">Tackroom</button><button id="sOff" aria-pressed="false">Office</button></div>
+  <div class="nowrow" id="nowRow"><span>Show</span><div class="seg small" role="group" aria-label="Now or design"><button id="nNow" aria-pressed="true">Now</button><button id="nDes" aria-pressed="false">Design</button></div></div>
   <div class="views" id="views" aria-label="Camera views"></div>
 
   </div>
@@ -989,7 +994,12 @@ function applyVis(instant){const ghostOn=true;
  modal.forEach(g=>{const m=g.userData.mode;const on=m===mode||(m==='midGhost'&&mode==='mid'&&ghostOn);if(instant){g.visible=on}else showGroup(g,on)});
  tags.forEach(t=>t.visible=true)}
 let area='tack';
-function syncModeButtons(){const first=area==='tack'?mode==='low':area==='off'?oState==='before':iState==='today';document.getElementById('bLow').setAttribute('aria-pressed',first);document.getElementById('bMid').setAttribute('aria-pressed',!first)}
+let lastRoom='tack';const $=id=>document.getElementById(id);
+function syncModeButtons(){const plan=area==='ideal'?'ideal':mode;
+ $('pLow').setAttribute('aria-pressed',plan==='low');$('pMid').setAttribute('aria-pressed',plan==='mid');$('pIdeal').setAttribute('aria-pressed',plan==='ideal');
+ $('subRow').style.display=plan==='ideal'?'none':'';$('sTack').setAttribute('aria-pressed',area==='tack');$('sOff').setAttribute('aria-pressed',area==='off');
+ $('nowRow').style.display=area==='tack'?'none':'';$('nDes').textContent=area==='off'?'Design':'Ideal';
+ const now=area==='off'?oState==='before':iState==='today';$('nNow').setAttribute('aria-pressed',now);$('nDes').setAttribute('aria-pressed',!now)}
 function setMode(m){mode=m;syncModeButtons();applyVis(false);renderInfo()}
 function setIdeal(st){if(st===iState)return;iApply(st,false);syncModeButtons();renderInfo()}
 function setOffice(st){if(st===oState)return;oApply(st,false);syncModeButtons();renderInfo()}
@@ -1010,21 +1020,24 @@ let fl=null;
 function fly(p,t){fl={p0:camera.position.clone(),t0:controls.target.clone(),p1:new THREE.Vector3(...p),t1:new THREE.Vector3(...t),s:performance.now()}}
 function renderViews(){const v=document.getElementById('views');v.innerHTML=VLIST[area].map(([k,t])=>`<button data-v="${k}">${t}</button>`).join('');
  v.querySelectorAll('button').forEach(b=>b.onclick=()=>{const w=VIEWS[b.dataset.v];fly(w.p,w.t);})}
-function setArea(a){area=a;document.getElementById('aTack').setAttribute('aria-pressed',a==='tack');document.getElementById('aOff').setAttribute('aria-pressed',a==='off');document.getElementById('aIdeal').setAttribute('aria-pressed',a==='ideal');
+function setArea(a){if(a===area)return;if(a!=='ideal')lastRoom=a;area=a;
  idealG.visible=a==='ideal';sun.visible=a==='ideal';if(a!=='ideal'&&iState!=='today')iApply('today',true);
- document.getElementById('bLow').textContent={tack:'Low cost',off:'Before',ideal:'Today'}[a];document.getElementById('bMid').textContent={tack:'Middle cost',off:'After',ideal:'Ideal'}[a];
  document.querySelectorAll('.tk').forEach(l=>l.classList.toggle('off',a!=='tack'));syncModeButtons();renderViews();renderInfo();const w=VIEWS[{tack:'over',off:'oover',ideal:'iover'}[a]];fly(w.p,w.t)}
 renderViews();
 camera.position.set(...VIEWS.over.p);controls.target.set(...VIEWS.over.t);
 
 /* ---------- UI wiring ---------- */
-document.getElementById('bLow').onclick=()=>area==='tack'?setMode('low'):area==='off'?setOffice('before'):setIdeal('today');
-document.getElementById('bMid').onclick=()=>area==='tack'?setMode('mid'):area==='off'?setOffice('after'):setIdeal('ideal');
-document.getElementById('aTack').onclick=()=>setArea('tack');document.getElementById('aIdeal').onclick=()=>setArea('ideal');document.getElementById('aOff').onclick=()=>setArea('off');
+$('pLow').onclick=()=>{setMode('low');if(area==='ideal')setArea(lastRoom)};
+$('pMid').onclick=()=>{setMode('mid');if(area==='ideal')setArea(lastRoom)};
+$('pIdeal').onclick=()=>setArea('ideal');
+$('sTack').onclick=()=>setArea('tack');$('sOff').onclick=()=>setArea('off');
+$('nNow').onclick=()=>area==='off'?setOffice('before'):area==='ideal'&&setIdeal('today');
+$('nDes').onclick=()=>area==='off'?setOffice('after'):area==='ideal'&&setIdeal('ideal');
 ceiling.visible=false;
+syncModeButtons();
 document.querySelectorAll('.mini').forEach(b=>b.onclick=()=>{const c=document.getElementById(b.dataset.card);const m=c.classList.toggle('min');b.textContent=m?'+':'−';b.title=m?'Expand':'Minimise'});
 if(innerWidth<760){const b=document.querySelector('.mini[data-card=info]');b.click()}
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='1')document.getElementById('bLow').click();if(e.key==='2')document.getElementById('bMid').click()});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='1')$('nNow').click();if(e.key==='2')$('nDes').click()});
 
 /* ---------- hover labels ---------- */
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),tip=document.getElementById('tip');let lastMove=0;
