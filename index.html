@@ -50,9 +50,9 @@ h1{font-size:22px;line-height:1.1;margin:0 0 2px;font-weight:700}
 .plan input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#2f856a;border:3px solid #fff;box-shadow:0 1px 4px #0004}
 .plan input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#2f856a;border:3px solid #fff;box-shadow:0 1px 4px #0004}
 .plan input:focus-visible{outline:2px solid #2f856a;outline-offset:3px;border-radius:99px}
-.ticks{display:grid;grid-template-columns:1fr 1fr 1fr}
+.ticks{position:relative;height:32px}
 .ticks button{border:0;background:transparent;color:var(--mute);font-weight:600;font-size:14px;min-height:32px;cursor:pointer;padding:0}
-.ticks button:nth-child(1){text-align:left}.ticks button:nth-child(2){text-align:center}.ticks button:nth-child(3){text-align:right}
+.ticks button{position:absolute;top:0;transform:translateX(-50%);padding:0 6px;white-space:nowrap}.ticks button:nth-child(1){left:13px}.ticks button:nth-child(2){left:calc(13px + (100% - 26px)/3)}.ticks button:nth-child(3){left:calc(13px + (100% - 26px)*2/3)}.ticks button:nth-child(4){left:calc(100% - 13px)}
 .ticks button[aria-pressed=true]{color:#2f856a}.ticks button:hover{color:var(--ink)}
 #hots{position:fixed;inset:0;pointer-events:none;z-index:1}
 #ctl,#info{z-index:4}
@@ -108,13 +108,13 @@ h3{font-size:13px;margin:0 0 6px;color:var(--mute);font-weight:600}
 <div id="load">Loading the building…</div>
 
 <div id="ctl" class="card">
-  <div class="hd"><h1>Hippo Storage</h1><label class="sw" id="nowRow"><input type="checkbox" id="nowT" role="switch"><span class="trk" aria-hidden="true"></span><span class="swl">Show design</span></label><button class="mini" data-card="ctl" aria-label="Minimise controls" title="Minimise">−</button></div>
+  <div class="hd"><h1>Hippo Storage</h1><button class="mini" data-card="ctl" aria-label="Minimise controls" title="Minimise">−</button></div>
   <div class="body">
   <div class="views" id="views" aria-label="Camera views"></div>
   </div>
 </div>
 
-<div id="planBar" class="card"><div class="plan"><input type="range" id="planR" min="0" max="2" step="0.01" value="0" aria-label="Plan: low, middle or ideal"><div class="ticks" role="group" aria-label="Plan"><button id="pLow" aria-pressed="true">Low</button><button id="pMid" aria-pressed="false">Middle</button><button id="pIdeal" aria-pressed="false">Ideal</button></div></div></div>
+<div id="planBar" class="card"><div class="plan"><input type="range" id="planR" min="0" max="3" step="0.01" value="0" aria-label="Now, low, middle or ideal"><div class="ticks" role="group" aria-label="Plan"><button id="pNow" aria-pressed="true">Now</button><button id="pLow" aria-pressed="false">Low</button><button id="pMid" aria-pressed="false">Middle</button><button id="pIdeal" aria-pressed="false">Ideal</button></div></div></div>
 
 <div id="info" class="card">
   <div class="hd"><h2 id="iTitle">Low cost</h2><button class="mini" data-card="info" aria-label="Minimise change list" title="Minimise">−</button></div>
@@ -1011,14 +1011,13 @@ function applyVis(instant){const ghostOn=true;
 // bState: the Now switch, shared by low cost, middle cost and ideal
 let area='bld',plan='low',bState='now';let scanG=null,scanLoading=false,planDrag=false;const $=id=>document.getElementById(id);
 function syncModeButtons(){const p=area==='ideal'?'ideal':plan;
- if(!planDrag)$('planR').value={low:0,mid:1,ideal:2}[p];$('pLow').setAttribute('aria-pressed',p==='low');$('pMid').setAttribute('aria-pressed',p==='mid');$('pIdeal').setAttribute('aria-pressed',p==='ideal');
- $('nowT').checked=bState!=='now';}
+ const st=area==='ideal'?3:bState==='now'?0:plan==='low'?1:2;if(!planDrag)$('planR').value=st;['pNow','pLow','pMid','pIdeal'].forEach((id,i)=>$(id).setAttribute('aria-pressed',i===st))}
 // low / middle cost: the tackroom and the office together. Now = the office today, the tackroom as in low cost (no separate model of today yet)
 function applyPlan(){updateNow();const m=bState==='now'?'low':plan;if(m!==mode){mode=m;applyVis(false)}const o=bState==='now'?'before':'after';if(o!==oState)oApply(o,false);syncModeButtons();renderInfo()}
 function setMode(m){mode=m;syncModeButtons();applyVis(false);renderInfo()}
 function setIdeal(st){if(st===iState)return;iApply(st,false);syncModeButtons();renderInfo()}
 function setOffice(st){if(st===oState)return;oApply(st,false);syncModeButtons();renderInfo()}
-function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low':'Middle';const d=area==='ideal'?{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items}:bState==='now'?{title:pn+' · before',lead:'',items:T.items.concat(OINFO.items)}:{title:pn+' · design',lead:T.lead+' Office: '+OINFO.after.lead+' Tags show the status from the team feedback. All changes were checked with the repair man: all OK.',items:T.items.concat(OINFO.items)};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;document.getElementById('iLead').style.display=d.lead?'':'none';
+function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low':'Middle';const d=area==='ideal'?{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items}:bState==='now'?{title:'Now',lead:'',items:T.items.concat(OINFO.items)}:{title:pn,lead:T.lead+' Office: '+OINFO.after.lead+' Tags show the status from the team feedback. All changes were checked with the repair man: all OK.',items:T.items.concat(OINFO.items)};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;document.getElementById('iLead').style.display=d.lead?'':'none';
  const L=document.getElementById('iList');let k=0;L.innerHTML=d.items.map((it,i)=>`<li tabindex="0" data-i="${i}"><span class="tag t-${it[0]}">${it[0]}</span><span>${it[0]==='kept'||it[3]===0||bState==='now'?'':'<b>'+(++k)+'.</b> '}${it[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></li>`).join('');
  L.querySelectorAll('li').forEach(li=>{const go=()=>{const f=d.items[+li.dataset.i][2];fly(f.p,f.t)};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
  // hotspots: one per main change (not the things that stay); click to zoom in
@@ -1047,17 +1046,17 @@ renderViews();
 camera.position.set(...VIEWS.bover.p);controls.target.set(...VIEWS.bover.t);
 
 /* ---------- UI wiring ---------- */
-$('pLow').onclick=()=>{plan='low';setArea('bld');applyPlan()};
-$('pMid').onclick=()=>{plan='mid';setArea('bld');applyPlan()};
-$('planR').oninput=e=>{planDrag=true;const i=Math.round(+e.target.value),cur=area==='ideal'?2:plan==='low'?0:1;if(i!==cur)$(['pLow','pMid','pIdeal'][i]).click()};
+function setStop(i){if(i===3){bState='design';setArea('ideal');setIdeal('ideal');syncModeButtons();renderInfo();return}
+ bState=i===0?'now':'design';if(i===1)plan='low';if(i===2)plan='mid';setArea('bld');applyPlan()}
+['pNow','pLow','pMid','pIdeal'].forEach((id,i)=>$(id).onclick=()=>setStop(i));
+const curStop=()=>area==='ideal'?3:bState==='now'?0:plan==='low'?1:2;
+$('planR').oninput=e=>{planDrag=true;const i=Math.round(+e.target.value);if(i!==curStop())setStop(i)};
 $('planR').onchange=e=>{planDrag=false;e.target.value=Math.round(+e.target.value)};
-$('pIdeal').onclick=()=>{setArea('ideal');setIdeal(bState==='now'?'today':'ideal');syncModeButtons()};
-$('nowT').onchange=e=>{bState=e.target.checked?'design':'now';if(area==='ideal'){setIdeal(bState==='now'?'today':'ideal');syncModeButtons()}else applyPlan()};
 ceiling.visible=false;
 syncModeButtons();
 document.querySelectorAll('.mini').forEach(b=>b.onclick=()=>{const c=document.getElementById(b.dataset.card),inf=b.dataset.card==='info';const m=c.classList.toggle('min');b.textContent=m?(inf?'i':'+'):'−';b.classList.toggle('ibtn',m&&inf);b.title=m?(inf?'Show the list of changes':'Expand'):'Minimise';b.setAttribute('aria-label',b.title)});
 if(innerWidth<760){const b=document.querySelector('.mini[data-card=info]');b.click()}
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='d'||e.key==='D')$('nowT').click()});
+
 
 /* ---------- hover labels ---------- */
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),tip=document.getElementById('tip');let lastMove=0;
