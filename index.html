@@ -95,7 +95,7 @@ h3{font-size:13px;margin:0 0 6px;color:var(--mute);font-weight:600}
   <div class="hd"><h1>Hippo Storage</h1><button class="mini" data-card="ctl" aria-label="Minimise controls" title="Minimise">−</button></div>
   <div class="body">
   <div class="seg area" role="group" aria-label="Plan"><button id="pLow" aria-pressed="true">Low cost</button><button id="pMid" aria-pressed="false">Middle cost</button><button id="pIdeal" aria-pressed="false">Ideal</button></div>
-  <label class="sw" id="nowRow"><input type="checkbox" id="nowT" role="switch"><span class="trk" aria-hidden="true"></span><span class="swl">Show design <small id="nowHint">off: before, as it is today</small></span></label>
+  <label class="sw" id="nowRow"><input type="checkbox" id="nowT" role="switch"><span class="trk" aria-hidden="true"></span><span class="swl">Show design</span></label>
   <div class="views" id="views" aria-label="Camera views"></div>
 
   </div>
@@ -997,7 +997,7 @@ function applyVis(instant){const ghostOn=true;
 let area='bld',plan='low',bState='now';let scanG=null,scanLoading=false;const $=id=>document.getElementById(id);
 function syncModeButtons(){const p=area==='ideal'?'ideal':plan;
  $('pLow').setAttribute('aria-pressed',p==='low');$('pMid').setAttribute('aria-pressed',p==='mid');$('pIdeal').setAttribute('aria-pressed',p==='ideal');
- $('nowT').checked=bState!=='now';$('nowHint').textContent=bState==='now'?(area==='bld'&&scanLoading?'loading the 3D scan…':'off: before, as it is today'):'on: after, the '+(area==='ideal'?'ideal':(plan==='low'?'low cost':'middle cost')+' design')}
+ $('nowT').checked=bState!=='now';}
 // low / middle cost: the tackroom and the office together. Now = the office today, the tackroom as in low cost (no separate model of today yet)
 function applyPlan(){updateNow();const m=bState==='now'?'low':plan;if(m!==mode){mode=m;applyVis(false)}const o=bState==='now'?'before':'after';if(o!==oState)oApply(o,false);syncModeButtons();renderInfo()}
 function setMode(m){mode=m;syncModeButtons();applyVis(false);renderInfo()}
