@@ -148,6 +148,7 @@ const IINFO={today:{title:'Ideal · today',lead:'How it works now: saddles, rack
   ['new','Tackroom in the column: every horse gets its own station (name and symbol, bridle hook, rug hook, basket, pad shelf)',{p:[10.0,1.7,15.9],t:[8.6,1.0,18.4]}],
   ['new','Storage (opbergruimte) next to it: labelled bags on a wire rack and saddles hanging on a wall rack',{p:[9.9,1.7,17.6],t:[8.3,1.1,15.5]}],
   ['new','Grooming spot (poetsplek) with tie rail and rubber floor, next to the WC',{p:[9.0,1.7,16.2],t:[10.7,0.8,18.4]}],
+  ['new','WC with toilet and hand basin, door from the tackroom',{p:[10.3,1.75,16.5],t:[12.3,0.6,17.9]}],
   ['new','Horse training room (SEO lokaal) at the end: rubber floor, horse solarium and dryer to dry the horses, tie rings; a large square door (250 × 250 cm) from the brick path',{p:[14.4,2.6,9.8],t:[14.4,1.2,16.4]}],
   ['new','Fenced indoor arena with the mounting platform (opstapperron) at the brick path and windows (raam) on the long side',{p:[3.0,3.2,-6.5],t:[10,0.5,5]}],
   ['moved','The old tackroom becomes the changing room (kleedruimte): benches, coat hooks, lockers and a sink',{p:[2.3,1.7,4.4],t:[0.6,1.0,0.8]}],
@@ -887,7 +888,23 @@ const colG=it((()=>{const g=new THREE.Group();g.userData.label='Stable column in
  const gp=grp('Grooming spot (poetsplek): tie rail and rubber floor',g);bb(10.1,1.15,HZ1-0.06,11.25,1.2,HZ1-0.01,M.black,gp);for(let x=10.3;x<11.2;x+=0.4)mk(new THREE.TorusGeometry(0.05,0.008,6,16),M.chrome,x,1.12,HZ1-0.07,gp);
  bb(9.9,0.008,16.6,11.3,0.02,HZ1-0.05,S({color:0x3a3d40,roughness:.8}),gp);bb(11.0,0.02,16.0,11.35,0.32,16.3,S({color:0x2d6fd6,roughness:.4}),gp);
  // WC
- const wc=grp('WC',g);bb(11.35,0,17.26,11.38,2.4,HZ1,M.white,wc);bb(11.35,0,17.26,12.68,2.4,17.29,M.white,wc);bb(12.2,0,17.9,12.6,0.42,18.25,M.white,wc);bb(12.45,0.42,17.9,12.62,0.85,18.25,M.white,wc);
+ const wc=grp('WC · door from the tackroom',g);
+ bb(11.35,0,17.26,11.38,2.4,17.36,M.white,wc);bb(11.35,0,18.16,11.38,2.4,HZ1,M.white,wc);bb(11.35,2.1,17.36,11.38,2.4,18.16,M.white,wc);
+ bb(11.33,0,17.33,11.4,2.12,17.36,M.grey,wc);bb(11.33,0,18.16,11.4,2.12,18.19,M.grey,wc);bb(11.33,2.09,17.33,11.4,2.12,18.19,M.grey,wc);
+ bb(11.35,0,17.26,12.68,2.4,17.29,M.white,wc);
+ {const dl=new THREE.Group();dl.position.set(11.37,0,17.37);dl.rotation.y=1.15;wc.add(dl);box(0.04,2.06,0.78,S({color:0xf4f3ef,roughness:.45}),0.02,1.04,0.39,dl);
+  mk(new THREE.CylinderGeometry(0.012,0.012,0.12,8),M.chrome,0.06,1.02,0.68,dl).rotation.x=Math.PI/2;
+  const sg=new THREE.Mesh(new THREE.PlaneGeometry(0.24,0.085),S({map:signTex("WC","#3b3e42"),roughness:.5}));sg.position.set(-0.002,1.55,0.39);sg.rotation.y=-Math.PI/2;dl.add(sg)}
+ // toilet against the training-room wall
+ const tl=grp('Toilet',wc);const por=S({color:0xf7f7f4,roughness:.18});
+ bb(12.5,0.4,17.68,12.68,0.82,18.12,por,tl);bb(12.49,0.82,17.66,12.68,0.85,18.14,por,tl);mk(new THREE.CylinderGeometry(0.03,0.03,0.015,12),M.chrome,12.6,0.86,17.9,tl);
+ const bowl=mk(new THREE.CylinderGeometry(0.19,0.14,0.4,20),por,12.29,0.2,17.9,tl);bowl.scale.set(1.25,1,0.95);
+ const seat=mk(new THREE.TorusGeometry(0.15,0.035,8,24),S({color:0xffffff,roughness:.3}),12.27,0.415,17.9,tl);seat.rotation.x=Math.PI/2;seat.scale.set(1.3,1,1);
+ const lid=mk(new THREE.CylinderGeometry(0.17,0.17,0.02,20),S({color:0xffffff,roughness:.3}),12.46,0.6,17.9,tl);lid.rotation.z=Math.PI/2-0.2;lid.scale.set(1,1,0.95);
+ bb(12.66,0.7,17.4,12.68,0.75,17.52,M.chrome,tl);mk(new THREE.CylinderGeometry(0.06,0.06,0.11,16),S({color:0xffffff,roughness:.3}),12.6,0.72,17.46,tl).rotation.z=Math.PI/2;
+ // hand basin on the wall to the grooming spot
+ const hb=grp('Hand basin',wc);bb(11.95,0.78,17.29,12.4,0.9,17.6,por,hb);bb(12.15,0.9,17.3,12.19,1.05,17.34,M.chrome,hb);bb(12.15,1.03,17.33,12.19,1.05,17.42,M.chrome,hb);
+ bb(11.97,1.2,17.29,12.38,1.7,17.3,S({color:0xe4ecf0,roughness:.04,metalness:.3}),hb);
  // horse training room (SEO lokaal): rubber floor, horse solarium, dryer, tie rings
  const tr=grp('Horse training room (SEO lokaal): space to work a horse, with drying equipment',g);
  const sol=grp('Horse solarium: infrared lamps to dry and warm the horse after work',tr);
@@ -910,7 +927,7 @@ it((()=>{const g=new THREE.Group();g.userData.label='Mounting platform (opstappe
  bb(AX0+0.05,0.7,8.4,AX0+0.85,1.6,8.44,M.grey,g);
  return g})(),Q(0,0,0,0,0),Q(0,0,0,0,1),{d:2800,grow:'y'});
 ilabel('Stable',-1.17,-2.2,0.9);ilabel('Store',-1.17,-5.8,0.8);ilabel('Extra stables',-4.0,-2.2,0.8);ilabel('Riding hall',10.5,3.0,2.4);ilabel('Brick path',3.75,-4.0,1.0);
-ilabel('Tackroom',8.6,17.0,0.8);ilabel('Horse training',14.4,16.9,0.8);ilabel('Changing room',1.27,2.0,0.9);ilabel('Warehouse',1.45,16.9,0.7);
+ilabel('Tackroom',8.6,17.0,0.8);ilabel('WC',11.9,18.05,0.5);ilabel('Horse training',14.4,16.9,0.8);ilabel('Changing room',1.27,2.0,0.9);ilabel('Warehouse',1.45,16.9,0.7);
 
 
 function iApply(st,instant){iState=st;const now=performance.now();
