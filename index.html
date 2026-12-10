@@ -994,16 +994,16 @@ function applyVis(instant){const ghostOn=true;
  modal.forEach(g=>{const m=g.userData.mode;const on=m===mode||(m==='midGhost'&&mode==='mid'&&ghostOn);if(instant){g.visible=on}else showGroup(g,on)});
  tags.forEach(t=>t.visible=true)}
 // bState: the Now switch, shared by low cost, middle cost and ideal
-let area='bld',plan='low',bState='design';const $=id=>document.getElementById(id);
+let area='bld',plan='low',bState='design';let scanG=null,scanLoading=false;const $=id=>document.getElementById(id);
 function syncModeButtons(){const p=area==='ideal'?'ideal':plan;
  $('pLow').setAttribute('aria-pressed',p==='low');$('pMid').setAttribute('aria-pressed',p==='mid');$('pIdeal').setAttribute('aria-pressed',p==='ideal');
- $('nowT').checked=bState==='now';$('nowHint').textContent=bState==='now'?'showing today':'show today instead of the '+(area==='ideal'?'ideal':'design')}
+ $('nowT').checked=bState==='now';$('nowHint').textContent=bState==='now'?(area==='bld'&&scanLoading?'loading the 3D scan…':'showing today'):'show today instead of the '+(area==='ideal'?'ideal':'design')}
 // low / middle cost: the tackroom and the office together. Now = the office today, the tackroom as in low cost (no separate model of today yet)
-function applyPlan(){const m=bState==='now'?'low':plan;if(m!==mode){mode=m;applyVis(false)}const o=bState==='now'?'before':'after';if(o!==oState)oApply(o,false);syncModeButtons();renderInfo()}
+function applyPlan(){updateNow();const m=bState==='now'?'low':plan;if(m!==mode){mode=m;applyVis(false)}const o=bState==='now'?'before':'after';if(o!==oState)oApply(o,false);syncModeButtons();renderInfo()}
 function setMode(m){mode=m;syncModeButtons();applyVis(false);renderInfo()}
 function setIdeal(st){if(st===iState)return;iApply(st,false);syncModeButtons();renderInfo()}
 function setOffice(st){if(st===oState)return;oApply(st,false);syncModeButtons();renderInfo()}
-function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low cost':'Middle cost';const d=area==='ideal'?{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items}:bState==='now'?{title:pn+' · now',lead:'The tackroom and office today. '+OINFO.before.lead+' The tackroom has no separate model of today yet; Low cost is the closest.',items:T.items.concat(OINFO.items)}:{title:pn+' · design',lead:T.lead+' Office: '+OINFO.after.lead+' Tags show the status from the team feedback. All changes were checked with the repair man: all OK.',items:T.items.concat(OINFO.items)};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;
+function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low cost':'Middle cost';const d=area==='ideal'?{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items}:bState==='now'?{title:pn+' · now',lead:'The tackroom and office today. '+OINFO.before.lead+' The tackroom is the 3D scan of the room today.',items:T.items.concat(OINFO.items)}:{title:pn+' · design',lead:T.lead+' Office: '+OINFO.after.lead+' Tags show the status from the team feedback. All changes were checked with the repair man: all OK.',items:T.items.concat(OINFO.items)};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;
  const L=document.getElementById('iList');let k=0;L.innerHTML=d.items.map((it,i)=>`<li tabindex="0" data-i="${i}"><span class="tag t-${it[0]}">${it[0]}</span><span>${it[0]==='kept'||it[3]===0?'':'<b>'+(++k)+'.</b> '}${it[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></li>`).join('');
  L.querySelectorAll('li').forEach(li=>{const go=()=>{const f=d.items[+li.dataset.i][2];fly(f.p,f.t)};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
  // hotspots: one per main change (not the things that stay); click to zoom in
@@ -1025,7 +1025,7 @@ let fl=null;
 function fly(p,t){fl={p0:camera.position.clone(),t0:controls.target.clone(),p1:new THREE.Vector3(...p),t1:new THREE.Vector3(...t),s:performance.now()}}
 function renderViews(){const v=document.getElementById('views');v.innerHTML=VLIST[area].map(([k,t])=>`<button data-v="${k}">${t}</button>`).join('');
  v.querySelectorAll('button').forEach(b=>b.onclick=()=>{const w=VIEWS[b.dataset.v];fly(w.p,w.t);})}
-function setArea(a){if(a===area)return;area=a;
+function setArea(a){if(a===area)return;area=a;if(typeof updateNow==='function')updateNow();
  idealG.visible=a==='ideal';sun.visible=a==='ideal';if(a!=='ideal'&&iState!=='today')iApply('today',true);
  document.querySelectorAll('.tk').forEach(l=>l.classList.toggle('off',a!=='bld'));syncModeButtons();renderViews();renderInfo();const w=VIEWS[{bld:'bover',ideal:'iover'}[a]];fly(w.p,w.t)}
 renderViews();
@@ -1062,6 +1062,26 @@ function loop(now){requestAnimationFrame(loop);
   if(k>=1){anims.splice(i,1);if(a.hide){a.g.visible=false;a.g.userData.leaving=false}a.g.scale.set(1,1,1)}}
  if(fl){const k=reduce?1:Math.min(1,(now-fl.s)/900),e=ease(k);camera.position.lerpVectors(fl.p0,fl.p1,e);controls.target.lerpVectors(fl.t0,fl.t1,e);if(k>=1)fl=null}
  oTick(now);iTick(now);controls.update();wallTick();hotTick();renderer.render(scene,camera)}
+/* ---------- tackroom today: the 3D scan (Now) ---------- */
+// everything inside the tackroom except its shell (walls, floor, doors) moves into one group, so the scan can take its place
+const designTack=new THREE.Group();designTack.userData.label='';scene.add(designTack);
+{const keep=new Set([room,ceiling,bld,labelsG,idealG,designTack]);const bx=new THREE.Box3();
+ [...scene.children].forEach(o=>{if(keep.has(o)||o.isLight||o.isCamera)return;if(/^Door/.test(o.userData.label||''))return;
+  bx.setFromObject(o);if(bx.isEmpty())return;const c=bx.getCenter(new THREE.Vector3());
+  if(c.x>-0.05&&c.x<W+0.05&&c.z>-0.05&&c.z<L+0.05&&bx.max.y-bx.min.y>0.03)designTack.attach(o)})}
+const SCAN=[{"m": "Material_0", "nv": 8415, "ni": 41529}, {"m": "Material_1", "nv": 9551, "ni": 47154}, {"m": "Material_2", "nv": 12083, "ni": 58743}, {"m": "Material_3", "nv": 14106, "ni": 62904}, {"m": "Material_4", "nv": 6760, "ni": 28086}, {"m": "Material_5", "nv": 3069, "ni": 11382}, {"m": "Material_6", "nv": 3921, "ni": 11673}, {"m": "Material_7", "nv": 2361, "ni": 3453}];
+function loadScan(){if(scanG||scanLoading)return;scanLoading=true;syncModeButtons();
+ fetch('scan/tackroom_now.bin').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(buf=>{
+  const g=new THREE.Group();g.userData.label='Tackroom today · 3D scan';const tl=new THREE.TextureLoader();let off=0;
+  SCAN.forEach(s=>{const pq=new Uint16Array(buf,off,s.nv*3);off+=s.nv*6;const uq=new Uint16Array(buf,off,s.nv*2);off+=s.nv*4;
+   const ix=new Uint16Array(buf,off,s.ni);off+=s.ni*2+(s.ni%2?2:0);
+   const pos=new Float32Array(s.nv*3);for(let i=0;i<pos.length;i++)pos[i]=pq[i]/65535*7-0.5;
+   const uv=new Float32Array(s.nv*2);for(let i=0;i<uv.length;i++)uv[i]=uq[i]/65535;
+   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(new THREE.BufferAttribute(ix,1));geo.computeBoundingSphere();
+   const tx=tl.load('scan/'+s.m+'.jpg',()=>{});tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;
+   const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tx,side:THREE.DoubleSide,toneMapped:false}));m.userData.label='Tackroom today · 3D scan';g.add(m)});
+  scene.add(g);scanG=g;scanLoading=false;updateNow();syncModeButtons()}).catch(e=>{scanLoading=false;console.warn('scan',e);syncModeButtons()})}
+function updateNow(){const on=area==='bld'&&bState==='now';if(on)loadScan();designTack.visible=!(on&&scanG);if(scanG)scanG.visible=on}
 applyVis(true);oApply('after',true);iApply('today',true);renderInfo();
 document.getElementById('load').remove();
 requestAnimationFrame(loop);
