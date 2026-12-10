@@ -147,6 +147,7 @@ const IINFO={today:{title:'Ideal · today',lead:'How it works now: saddles, rack
   ['new','New storage room in the arena\'s east strip, right against the training corner: saddle bays with name plates, lunge lines and training gear for the trainers',{p:[-3.2,5.2,11.5],t:[2.85,0.9,16.7]}],
   ['new','Every horse gets its own station: name and symbol, bridle hook, rug hook, basket for hoof boots, saddle pad shelf',{p:[0.5,1.6,2.0],t:[W,1.2,1.8]}],
   ['removed','Rolling racks, the tall cabinet and the saddle rack leave the tackroom to make room for the stations',{p:[0.8,1.7,3.9],t:[1.6,0.8,1.6]}],
+  ['new','A wooden wall closes the stable yard off from the brick paving, with a door in its west corner',{p:[5.5,4.5,-9.5],t:[1.8,0.8,-4.0]}],
   ['moved','Washing machine moves to the hall, next to the sink',{p:[-0.5,1.6,4.5],t:[-1.56,0.5,2.45]}],
   ['removed','Worktop cut in half: the washer end goes; the small fridge and the labelled shelving stay',{p:[1.8,1.6,2.6],t:[0.3,0.9,1.2]}],
   ['new','Seasonal blankets in labelled bags: a low wire shelf in the tackroom, a full rack in the new room',{p:[3.0,1.8,17.6],t:[1.9,0.9,15.2]}],
@@ -814,6 +815,16 @@ function station(name,col,motif){const g=new THREE.Group();g.userData.label=`${n
  return g}
 ST.forEach(([n,c,m],i)=>{const g=station(n,c,m);idealG.add(g);if(i<5){g.position.set(W,0,0.5+i*0.66)}else{g.position.set(0,0,2.73);g.rotation.y=Math.PI}
  it(g,Q(g.position.x,0,g.position.z,g.rotation.y,0),Q(g.position.x,0,g.position.z,g.rotation.y,1),{d:1500+i*170,grow:'y'})});
+// new wooden wall between the brick paving and the stable yard, with a door in its west corner
+it((()=>{const g=new THREE.Group();g.userData.label='New wooden wall between the brick paving and the stable, door in the west corner';idealG.add(g);
+ ifloor(0.61,BRX0,-7.6,-0.2,IM.concrete,1,'Stable yard, closed off from the paving',g);
+ const xw=BRX0,D0=-7.45,D1=-6.25;
+ bb(xw-0.05,0,D1,xw+0.05,2.4,-0.2,IM.plank,g);bb(xw-0.05,0,-7.6,xw+0.05,2.4,D0,IM.plank,g);
+ for(const z of[D0,D1])bb(xw-0.08,0,z-0.06,xw+0.08,2.5,z+0.06,M.black,g);bb(xw-0.08,2.4,D0,xw+0.08,2.5,D1,M.black,g);
+ for(let z=-0.5;z>D1;z-=1.5)bb(xw-0.07,0,z-0.05,xw+0.07,2.42,z+0.05,S({color:0x5a3c24,roughness:.8}),g);
+ const lf=new THREE.Group();lf.position.set(xw,0,D1);lf.rotation.y=1.2;g.add(lf);
+ box(0.05,2.2,1.18,IM.plank,0,1.12,-0.59,lf);box(0.07,0.06,1.18,M.black,0,0.4,-0.59,lf);box(0.07,0.06,1.18,M.black,0,1.9,-0.59,lf);box(0.08,0.04,0.12,M.chrome,-0.05,1.1,-1.05,lf);
+ return g})(),Q(0,0,0,0,0),Q(0,0,0,0,1),{d:3200,grow:'y'});
 // 3 · washing machine to the hall, next to the sink
 it(washer,Q(0,0,0,0),Q(-1.21,0,HL0,-Math.PI/2),{d:900,arc:0.5,keep:true,dur:1500});
 // 4 · new storage room in the arena's north-east corner, next to the lunging ring
