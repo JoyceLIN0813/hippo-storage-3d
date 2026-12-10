@@ -534,7 +534,7 @@ windowAt('z',ZE,-1,-2.35,-0.75,0.8,2.3,bld);windowAt('z',ZE,-1,0.8,2.4,0.8,2.3,b
  for(let i=0;i<n;i++){const z=z0+(i+0.5)*pw;plane(pw-0.06,2.24,glassM,W-0.02,1.18,z,-Math.PI/2,0,gw);bb(W-0.06,1.0,z-pw/2,W+0.02,1.04,z+pw/2,fr2,gw)}
  bb(W-0.1,0.95,z0+2*pw+0.08,W-0.06,1.1,z0+2*pw+0.1,M.chrome,gw)}
 for(const [z0,z1] of[[6.0,7.5],[8.1,9.7]]){const r=grp('Radiator',bld);for(let z=z0;z<z1;z+=0.035)bb(XS+0.04,0.12,z,XS+0.1,0.7,z+0.02,M.white,r)}
-floorLabel('Changing room',(XS+XN)/2,CR1/2,0.9);floorLabel('Office',(XS+W)/2,(ZW+ZE)/2+0.3,1.2);floorLabel('Tackroom',W/2,L/2,1.1);
+const crLbl=floorLabel('Changing room',(XS+XN)/2,CR1/2,0.9);floorLabel('Office',(XS+W)/2,(ZW+ZE)/2+0.3,1.2);const tkLbl=floorLabel('Tackroom',W/2,L/2,1.1);
 room.children.forEach(m=>{if(m.geometry&&m.geometry.type==='PlaneGeometry'&&m.rotation.x===0)reg(m,BX.tack)});
 
 /* ---------- office furniture builders (local origin at the floor, centred) ---------- */
@@ -889,12 +889,13 @@ const colG=it((()=>{const g=new THREE.Group();g.userData.label='Stable column in
  bb(9.9,0.008,16.6,11.3,0.02,HZ1-0.05,S({color:0x3a3d40,roughness:.8}),gp);bb(11.0,0.02,16.0,11.35,0.32,16.3,S({color:0x2d6fd6,roughness:.4}),gp);
  // WC
  const wc=grp('WC · door from the tackroom',g);
- bb(11.35,0,17.26,11.38,2.4,17.36,M.white,wc);bb(11.35,0,18.16,11.38,2.4,HZ1,M.white,wc);bb(11.35,2.1,17.36,11.38,2.4,18.16,M.white,wc);
- bb(11.33,0,17.33,11.4,2.12,17.36,M.grey,wc);bb(11.33,0,18.16,11.4,2.12,18.19,M.grey,wc);bb(11.33,2.09,17.33,11.4,2.12,18.19,M.grey,wc);
- bb(11.35,0,17.26,12.68,2.4,17.29,M.white,wc);bb(11.38,0.006,17.29,12.68,0.016,HZ1,S({color:0xe9ecee,roughness:.3}),wc);
- {const dl=new THREE.Group();dl.position.set(11.37,0,17.37);dl.rotation.y=1.15;wc.add(dl);box(0.04,2.06,0.78,S({color:0xf4f3ef,roughness:.45}),0.02,1.04,0.39,dl);
-  mk(new THREE.CylinderGeometry(0.012,0.012,0.12,8),M.chrome,0.06,1.02,0.68,dl).rotation.x=Math.PI/2;
-  const sg=new THREE.Mesh(new THREE.PlaneGeometry(0.24,0.085),S({map:signTex("WC","#3b3e42"),roughness:.5}));sg.position.set(-0.002,1.55,0.39);sg.rotation.y=-Math.PI/2;dl.add(sg)}
+ bb(11.35,0,17.26,11.38,2.4,HZ1,M.white,wc);
+ bb(11.35,0,17.26,11.45,2.4,17.29,M.white,wc);bb(12.25,0,17.26,12.68,2.4,17.29,M.white,wc);bb(11.45,2.1,17.26,12.25,2.4,17.29,M.white,wc);
+ bb(11.42,0,17.24,11.45,2.12,17.31,M.grey,wc);bb(12.25,0,17.24,12.28,2.12,17.31,M.grey,wc);bb(11.42,2.09,17.24,12.28,2.12,17.31,M.grey,wc);
+ bb(11.38,0.006,17.29,12.68,0.016,HZ1,S({color:0xe9ecee,roughness:.3}),wc);
+ {const dl=new THREE.Group();dl.position.set(11.46,0,17.25);dl.rotation.y=1.1;wc.add(dl);box(0.78,2.06,0.04,S({color:0xf4f3ef,roughness:.45}),0.39,1.04,-0.02,dl);
+  mk(new THREE.CylinderGeometry(0.012,0.012,0.12,8),M.chrome,0.68,1.02,-0.06,dl).rotation.x=Math.PI/2;
+  const sg=new THREE.Mesh(new THREE.PlaneGeometry(0.24,0.085),S({map:signTex("WC","#3b3e42"),roughness:.5}));sg.position.set(0.39,1.55,-0.043);sg.rotation.y=Math.PI;dl.add(sg)}
  // toilet against the training-room wall
  const tl=grp('Toilet',wc);const por=S({color:0xf7f7f4,roughness:.18});
  bb(12.5,0.4,17.68,12.68,0.82,18.12,por,tl);bb(12.49,0.82,17.66,12.68,0.85,18.14,por,tl);mk(new THREE.CylinderGeometry(0.03,0.03,0.015,12),M.chrome,12.6,0.86,17.9,tl);
@@ -903,8 +904,8 @@ const colG=it((()=>{const g=new THREE.Group();g.userData.label='Stable column in
  const lid=mk(new THREE.CylinderGeometry(0.17,0.17,0.02,20),S({color:0xffffff,roughness:.3}),12.46,0.6,17.9,tl);lid.rotation.z=Math.PI/2-0.2;lid.scale.set(1,1,0.95);
  bb(12.66,0.7,17.4,12.68,0.75,17.52,M.chrome,tl);mk(new THREE.CylinderGeometry(0.06,0.06,0.11,16),S({color:0xffffff,roughness:.3}),12.6,0.72,17.46,tl).rotation.z=Math.PI/2;
  // hand basin on the wall to the grooming spot
- const hb=grp('Hand basin',wc);bb(11.95,0.78,17.29,12.4,0.9,17.6,por,hb);bb(12.15,0.9,17.3,12.19,1.05,17.34,M.chrome,hb);bb(12.15,1.03,17.33,12.19,1.05,17.42,M.chrome,hb);
- bb(11.97,1.2,17.29,12.38,1.7,17.3,S({color:0xe4ecf0,roughness:.04,metalness:.3}),hb);
+ const hb=grp('Hand basin',wc);bb(11.45,0.78,18.16,11.95,0.9,18.48,por,hb);bb(11.68,0.9,18.42,11.72,1.05,18.46,M.chrome,hb);bb(11.68,1.03,18.34,11.72,1.05,18.46,M.chrome,hb);
+ bb(11.5,1.2,18.47,11.9,1.7,18.48,S({color:0xe4ecf0,roughness:.04,metalness:.3}),hb);
  // horse training room (SEO lokaal): rubber floor, horse solarium, dryer, tie rings
  const tr=grp('Horse training room (SEO lokaal): space to work a horse, with drying equipment',g);
  const sol=grp('Horse solarium: infrared lamps to dry and warm the horse after work',tr);
@@ -927,7 +928,7 @@ it((()=>{const g=new THREE.Group();g.userData.label='Mounting platform (opstappe
  bb(AX0+0.05,0.7,8.4,AX0+0.85,1.6,8.44,M.grey,g);
  return g})(),Q(0,0,0,0,0),Q(0,0,0,0,1),{d:2800,grow:'y'});
 ilabel('Stable',-1.17,-2.2,0.9);ilabel('Store',-1.17,-5.8,0.8);ilabel('Extra stables',-4.0,-2.2,0.8);ilabel('Riding hall',10.5,3.0,2.4);ilabel('Brick path',3.75,-4.0,1.0);
-ilabel('Tackroom',8.6,17.0,0.8);{const wl=ilabel('WC',11.78,17.92,0.6);wl.position.y=0.03;wl.renderOrder=5;}ilabel('Horse training',14.4,16.9,0.8);ilabel('Changing room',1.27,2.0,0.9);ilabel('Warehouse',1.45,16.9,0.7);
+ilabel('Tackroom',8.6,17.0,0.8);{const wl=ilabel('WC',11.8,17.75,0.5);wl.position.y=0.03;wl.renderOrder=5;}ilabel('Horse training',14.4,16.9,0.8);const icrLbl=ilabel('Changing room',1.27,2.0,0.9),ishLbl=ilabel('Shower / WC',(XS+XN)/2,CR1/2,0.8);ilabel('Warehouse',1.45,16.9,0.7);
 
 
 function iApply(st,instant){iState=st;const now=performance.now();
@@ -942,7 +943,7 @@ function iTick(now){for(const o of IT){const t=o.userData.itw;if(!t||now-t.t0<t.
   for(let i=0;i<3;i++)o.position.setComponent(i,t.p0[i]+(t.p1[i]-t.p0[i])*e);o.position.y+=Math.sin(Math.PI*k)*t.arc;o.rotation.y=t.r0+(t.r1-t.r0)*e;
   const s=Math.max(0.001,t.s0+(t.s1-t.s0)*e);if(t.grow==='y'){o.scale.set(1,s,1)}else if(t.s0!==t.s1)o.scale.setScalar(s);
   if(k>=1){o.userData.itw=null;if(t.s1===0)o.visible=false}}
- ilabels.visible=area==='ideal'&&camera.position.y>5.5}
+ ilabels.visible=area==='ideal'&&camera.position.y>5.5;{const iv=area==='ideal'&&iState==='ideal';tkLbl.visible=crLbl.visible=!iv;icrLbl.visible=ishLbl.visible=iv}}
 
 /* ---------- lights ---------- */
 scene.add(new THREE.HemisphereLight(0xfffaf0,0x8a8478,0.36));
