@@ -1018,7 +1018,7 @@ function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low cost':'Middle cost
  // hotspots: one per main change (not the things that stay); click to zoom in
  const H=$('hots');H.innerHTML='';HOTS.length=0;let n=0;
  d.items.forEach(it=>{if(it[0]==='kept')return;const b=document.createElement('button');b.className='hs';b.textContent=++n;b.title=it[1];b.setAttribute('aria-label','Zoom in: '+it[1]);
-  b.onclick=()=>fly(it[2].p,it[2].t);H.appendChild(b);HOTS.push({b,v:new THREE.Vector3(...it[2].t)})})}
+  b.onclick=()=>{const T=new THREE.Vector3(...it[2].t),dv=camera.position.clone().sub(T);const hz=Math.hypot(dv.x,dv.z)||1;dv.y=Math.max(dv.y,hz*0.9);dv.normalize().multiplyScalar(2.8);fly(T.clone().add(dv).toArray(),it[2].t)};H.appendChild(b);HOTS.push({b,v:new THREE.Vector3(...it[2].t)})})}
 const HOTS=[],_hv=new THREE.Vector3();
 function hotTick(){const w=innerWidth,h=innerHeight;for(const o of HOTS){_hv.copy(o.v).project(camera);const vis=_hv.z<1&&Math.abs(_hv.x)<1.05&&Math.abs(_hv.y)<1.05;o.b.style.display=vis?'':'none';if(vis){o.b.style.left=((_hv.x+1)/2*w)+'px';o.b.style.top=((1-_hv.y)/2*h)+'px'}}}
 
