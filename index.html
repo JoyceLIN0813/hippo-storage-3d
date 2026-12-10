@@ -1071,7 +1071,7 @@ const designTack=new THREE.Group();designTack.userData.label='';scene.add(design
   if(c.x>-0.05&&c.x<W+0.05&&c.z>-0.05&&c.z<L+0.05&&bx.max.y-bx.min.y>0.03)designTack.attach(o)})}
 const SCAN=[{"m": "Material_0", "nv": 8415, "ni": 41529}, {"m": "Material_1", "nv": 9551, "ni": 47154}, {"m": "Material_2", "nv": 12083, "ni": 58743}, {"m": "Material_3", "nv": 14106, "ni": 62904}, {"m": "Material_4", "nv": 6760, "ni": 28086}, {"m": "Material_5", "nv": 3069, "ni": 11382}, {"m": "Material_6", "nv": 3921, "ni": 11673}, {"m": "Material_7", "nv": 2361, "ni": 3453}];
 function loadScan(){if(scanG||scanLoading)return;scanLoading=true;syncModeButtons();
- fetch('scan/tackroom_now.bin').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(buf=>{
+ fetch('scan/tackroom_now.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{const bs=atob(j.b64),u8=new Uint8Array(bs.length);for(let i=0;i<bs.length;i++)u8[i]=bs.charCodeAt(i);const buf=u8.buffer;
   const g=new THREE.Group();g.userData.label='Tackroom today · 3D scan';const tl=new THREE.TextureLoader();let off=0;
   SCAN.forEach(s=>{const pq=new Uint16Array(buf,off,s.nv*3);off+=s.nv*6;const uq=new Uint16Array(buf,off,s.nv*2);off+=s.nv*4;
    const ix=new Uint16Array(buf,off,s.ni);off+=s.ni*2+(s.ni%2?2:0);
