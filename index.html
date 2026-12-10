@@ -93,9 +93,6 @@ h3{font-size:13px;margin:0 0 6px;color:var(--mute);font-weight:600}
   <div class="body">
     <p id="iLead"></p>
     <ul class="chg" id="iList"></ul>
-    <div id="tackOnly"><h3>Base, both options: a colour for each horse</h3>
-    <div class="horses" id="horses"></div></div>
-    <div class="dims" id="dims">Tackroom from the floor plan: 254.5 × 483.5 cm · 227 cm high (scan) · door 90 × 205 cm. Fixed: heating, washing machine, electrical panel. Click a line to fly the camera there.</div>
   </div>
 </div>
 <div id="tip"></div>
@@ -109,7 +106,7 @@ const W=2.545,L=4.835,H=2.27; // tackroom: x 0 (counter wall, changing room side
 const C1=L-0.585,C0=C1-0.85; // door on the counter wall, next to the tall cabinet, to the changing room
 const D0=L-1.28,D1=L-0.38; // door to the arena
 const HORSES=[['Luna','#c39bff'],['Jim','#5ab4ff'],['Thor','#ff6b5e'],['Coco','#ffaa45'],['Silke','#4fdb8a'],['New horse','#ffe14d']];
-document.getElementById('horses').innerHTML=HORSES.map(h=>`<span><i style="background:${h[1]}"></i>${h[0]}</span>`).join('');
+
 
 const INFO={
  low:{title:'Low cost',lead:'As few changes as possible: keep almost everything, add three small things. No building work.',items:[
@@ -1002,7 +999,7 @@ function syncModeButtons(){const plan=area==='ideal'?'ideal':mode;
 function setMode(m){mode=m;syncModeButtons();applyVis(false);renderInfo()}
 function setIdeal(st){if(st===iState)return;iApply(st,false);syncModeButtons();renderInfo()}
 function setOffice(st){if(st===oState)return;oApply(st,false);syncModeButtons();renderInfo()}
-function renderInfo(){const d=area==='tack'?INFO[mode]:area==='off'?{title:OINFO[oState].title,lead:OINFO[oState].lead,items:OINFO.items}:{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items};document.getElementById('tackOnly').style.display=area==='tack'?'':'none';document.getElementById('dims').textContent=DIMS[area];document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;
+function renderInfo(){const d=area==='tack'?INFO[mode]:area==='off'?{title:OINFO[oState].title,lead:OINFO[oState].lead,items:OINFO.items}:{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;
  const L=document.getElementById('iList');L.innerHTML=d.items.map((it,i)=>`<li tabindex="0" data-i="${i}"><span class="tag t-${it[0]}">${it[0]}</span><span>${it[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></li>`).join('');
  L.querySelectorAll('li').forEach(li=>{const go=()=>{const f=d.items[+li.dataset.i][2];fly(f.p,f.t)};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}
 
