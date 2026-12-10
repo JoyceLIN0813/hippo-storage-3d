@@ -142,13 +142,13 @@ const OINFO={before:{title:'Office · before',lead:'Today: files in a tall shelf
   ['new','Wall-hung cabinet high on the photo wall: closed storage that takes no floor space',{p:[0.4,1.9,8.2],t:[0.85,2.2,4.935]}],
   ['new','Plants and a Hippo Therapy poster for a calmer waiting area',{p:[-0.2,1.6,7.6],t:[1.75,1.5,4.935]}]]};
 const IINFO={today:{title:'Ideal · today',lead:'How it works now: saddles, racks, a tall cabinet, the washing machine and the worktop share one small tackroom, and part of the space is used by the technical staff.'},
- ideal:{title:'Ideal · option A',lead:'Option A from the riding centre (Rijhal plan): stables, storage, tackroom, grooming spot, WC and a classroom move into a column at the end of the riding hall. The old rooms become changing room, shower and WC, and space goes back to the technical staff.'},
+ ideal:{title:'Ideal · option A',lead:'Option A from the riding centre (Rijhal plan): stables, storage, tackroom, grooming spot, WC and a horse training room move into a column at the end of the riding hall. The old rooms become changing room, shower and WC, and space goes back to the technical staff.'},
  items:[
-  ['new','Stable column at the end of the riding hall: three stables along the brick path, storage, tackroom, grooming spot, WC and the SEO classroom',{p:[9.8,11.5,12.2],t:[10.0,0,17.2]}],
+  ['new','Stable column at the end of the riding hall: three stables along the brick path, storage, tackroom, grooming spot, WC and the SEO horse training room',{p:[9.8,11.5,12.2],t:[10.0,0,17.2]}],
   ['new','Tackroom in the column: every horse gets its own station (name and symbol, bridle hook, rug hook, basket, pad shelf)',{p:[10.0,1.7,15.9],t:[8.6,1.0,18.4]}],
   ['new','Storage (opbergruimte) next to it: labelled bags on a wire rack and saddles hanging on a wall rack',{p:[9.9,1.7,17.6],t:[8.3,1.1,15.5]}],
   ['new','Grooming spot (poetsplek) with tie rail and rubber floor, next to the WC',{p:[9.0,1.7,16.2],t:[10.7,0.8,18.4]}],
-  ['new','Classroom (SEO lokaal) at the end: table, six chairs and a whiteboard',{p:[13.0,1.8,15.7],t:[15.0,0.9,17.6]}],
+  ['new','Horse training room (SEO lokaal) at the end: rubber floor, horse solarium and dryer to dry the horses, tie rings; a large square door (250 × 250 cm) from the brick path',{p:[14.4,1.9,13.2],t:[14.4,1.2,17.6]}],
   ['new','Fenced indoor arena with the mounting platform (opstapperron) at the brick path and windows (raam) on the long side',{p:[3.0,3.2,-6.5],t:[10,0.5,5]}],
   ['moved','The old tackroom becomes the changing room (kleedruimte): benches, coat hooks, lockers and a sink',{p:[2.3,1.7,4.4],t:[0.6,1.0,0.8]}],
   ['moved','The old changing room becomes shower and WC (douche / WC)',{p:[-0.5,1.7,3.2],t:[-2.3,0.9,0.6]}],
@@ -861,15 +861,15 @@ it((()=>{const g=new THREE.Group();g.userData.label='Two extra stables (stal)';i
   bb(-5.05,2.4,z0-0.05,-2.9,2.5,z1+0.05,S({color:0x6b6e72,roughness:.6}),g)}
  return g})(),Q(0,0,0,0,0),Q(0,0,0,0,1),{d:2000,grow:'y'});
 // 5 · Option A, inside the riding hall: the stable column at the east end
-const colG=it((()=>{const g=new THREE.Group();g.userData.label='Stable column inside the riding hall: stables, storage, tackroom, grooming spot, WC, classroom';idealG.add(g);
+const colG=it((()=>{const g=new THREE.Group();g.userData.label='Stable column inside the riding hall: stables, storage, tackroom, grooming spot, WC, horse training room';idealG.add(g);
  const wallH=2.7,iw=M.wall;
  // inner wall towards the brick path, with openings
- iwall('z',CZ0,7.22,HX1,1,0,wallH,[[9.6,10.8,0,2.3],[15.0,15.9,0,2.1]],COLB,iw,'Stable column · inside',g,0.8);
- iwall('z',CZ0,7.22,HX1,-1,0,wallH,[[9.6,10.8,0,2.3],[15.0,15.9,0,2.1]],HALLB,iw,'Stable column · wall to the brick path',g,0.8);
+ iwall('z',CZ0,7.22,HX1,1,0,wallH,[[9.6,10.8,0,2.3],[13.15,15.65,0,2.5]],COLB,iw,'Stable column · inside',g,0.8);
+ iwall('z',CZ0,7.22,HX1,-1,0,wallH,[[9.6,10.8,0,2.3],[13.15,15.65,0,2.5]],HALLB,iw,'Stable column · wall to the brick path',g,0.8);
  iwall('x',7.22,CZ0,HZ1,1,0,wallH,[],COLB,iw,'Tackroom',g,0.8);iwall('x',12.68,CZ0,HZ1,-1,0,wallH,[[16.0,16.9,0,2.1]],COLB,iw,'Tackroom',g,0.8);
- iwall('x',12.68,CZ0,HZ1,1,0,wallH,[[16.0,16.9,0,2.1]],COLB,iw,'Classroom (SEO lokaal)',g,0.8);
+ iwall('x',12.68,CZ0,HZ1,1,0,wallH,[[16.0,16.9,0,2.1]],COLB,iw,'Horse training room (SEO lokaal)',g,0.8);
  ifloor(7.22,12.68,CZ0,HZ1,S({map:T3.epoxy,roughness:.4}),1.0,'Storage, tackroom and grooming spot (opbergruimte, zadelkamer, poetsplek)',g,0.006);
- ifloor(12.68,HX1,CZ0,HZ1,floorMat(1,1,T2.ofloor,0.6),0.6,'Classroom (SEO lokaal)',g,0.006);
+ ifloor(12.68,HX1,CZ0,HZ1,S({color:0x3a3d40,roughness:.85}),1.0,'Horse training room (SEO lokaal): rubber floor',g,0.006);
  // three stables along the brick path (stal)
  for(const [x0,x1,z1] of[[HX0,3.6,17.26],[4.28,5.59,16.56],[5.92,7.22,16.56]]){const st=grp('Stable (stal)',g);bb(x0,0.004,CZ0,x1,0.01,z1,S({map:T3.straw,roughness:1}),st);
   for(const x of[x0,x1]){bb(x-0.03,0,CZ0,x+0.03,1.3,z1,IM.plank,st);for(let z=CZ0;z<z1;z+=0.12)bb(x-0.008,1.3,z,x+0.008,2.2,z+0.016,M.black,st);bb(x-0.03,2.2,CZ0,x+0.03,2.25,z1,M.black,st)}
@@ -888,10 +888,17 @@ const colG=it((()=>{const g=new THREE.Group();g.userData.label='Stable column in
  bb(9.9,0.008,16.6,11.3,0.02,HZ1-0.05,S({color:0x3a3d40,roughness:.8}),gp);bb(11.0,0.02,16.0,11.35,0.32,16.3,S({color:0x2d6fd6,roughness:.4}),gp);
  // WC
  const wc=grp('WC',g);bb(11.35,0,17.26,11.38,2.4,HZ1,M.white,wc);bb(11.35,0,17.26,12.68,2.4,17.29,M.white,wc);bb(12.2,0,17.9,12.6,0.42,18.25,M.white,wc);bb(12.45,0.42,17.9,12.62,0.85,18.25,M.white,wc);
- // classroom (SEO lokaal): table, chairs, whiteboard
- const cl=grp('Classroom (SEO lokaal)',g);bb(13.6,0.72,16.3,15.4,0.75,17.6,S({color:0xf4f3ef,roughness:.4}),cl);for(const [x,z] of[[13.8,16.4],[15.2,16.4],[13.8,17.5],[15.2,17.5]])bb(x-0.03,0,z-0.03,x+0.03,0.72,z+0.03,M.grey,cl);
- for(let i=0;i<6;i++){const x=13.9+(i%3)*0.7,z=i<3?16.0:17.9;bb(x-0.2,0.44,z-0.2,x+0.2,0.47,z+0.2,M.black,cl);bb(x-0.2,0.47,z+(i<3?-0.22:0.2),x+0.2,0.85,z+(i<3?-0.19:0.23),M.black,cl);for(const dx of[-0.17,0.17])bb(x+dx-0.015,0,z-0.015,x+dx+0.015,0.44,z+0.015,M.grey,cl)}
- bb(HX1-0.22,1.0,16.0,HX1-0.2,2.0,18.0,S({color:0xfafafa,roughness:.3}),cl);bb(HX1-0.24,1.0,16.0,HX1-0.2,1.03,18.0,M.grey,cl);
+ // horse training room (SEO lokaal): rubber floor, horse solarium, dryer, tie rings
+ const tr=grp('Horse training room (SEO lokaal): space to work a horse, with drying equipment',g);
+ const sol=grp('Horse solarium: infrared lamps to dry and warm the horse after work',tr);
+ for(const x of[13.7,15.3])bb(x-0.03,2.25,15.9,x+0.03,2.7,15.96,M.grey,sol);
+ bb(13.6,2.2,15.9,15.4,2.25,18.2,M.grey,sol);bb(13.6,2.2,15.9,13.65,2.25,18.2,M.black,sol);
+ for(let i=0;i<4;i++)for(const x of[13.85,15.15]){const z=16.3+i*0.55;bb(x-0.12,2.05,z-0.12,x+0.12,2.2,z+0.12,S({color:0x2b2b2e,roughness:.4}),sol);
+  bb(x-0.1,2.04,z-0.1,x+0.1,2.05,z+0.1,S({color:0xff6a2a,emissive:0xff4a10,emissiveIntensity:1.2}),sol)}
+ const dr=grp('Horse dryer: wall-mounted blower with hose',tr);bb(HX1-0.32,1.2,17.6,HX1-0.02,1.75,18.15,S({color:0x2d6fd6,roughness:.35}),dr);
+ const hose=mk(new THREE.TorusGeometry(0.28,0.035,8,24,Math.PI*1.4),S({color:0x1d1f22,roughness:.6}),HX1-0.35,1.1,17.6,dr);hose.rotation.y=Math.PI/2;
+ const ri=grp('Tie rings and cooler rugs',tr);for(const z of[16.6,17.6])mk(new THREE.TorusGeometry(0.05,0.008,6,16),M.chrome,HX1-0.03,1.5,z,ri).rotation.y=Math.PI/2;
+ bb(12.72,1.6,16.95,12.78,1.64,18.3,M.chrome,ri);for(const [z,c] of[[17.2,0x25324d],[17.8,0x8d2e29]])bb(12.78,0.9,z-0.25,12.84,1.62,z+0.25,S({color:c,roughness:.9}),ri);
  return g})(),Q(0,0,0,0,0),Q(0,0,0,0,1),{d:2600,grow:'y'});
 // warehouse (magazijn) outside, behind the stable column
 it((()=>{const g=new THREE.Group();g.userData.label='Warehouse (magazijn) behind the stable column';idealG.add(g);
@@ -903,7 +910,7 @@ it((()=>{const g=new THREE.Group();g.userData.label='Mounting platform (opstappe
  bb(AX0+0.05,0.7,8.4,AX0+0.85,1.6,8.44,M.grey,g);
  return g})(),Q(0,0,0,0,0),Q(0,0,0,0,1),{d:2800,grow:'y'});
 ilabel('Stable',-1.17,-2.2,0.9);ilabel('Store',-1.17,-5.8,0.8);ilabel('Extra stables',-4.0,-2.2,0.8);ilabel('Riding hall',10.5,3.0,2.4);ilabel('Brick path',3.75,-4.0,1.0);
-ilabel('Tackroom',8.6,17.0,0.8);ilabel('Classroom',14.4,16.9,0.8);ilabel('Changing room',1.27,2.0,0.9);ilabel('Warehouse',1.45,16.9,0.7);
+ilabel('Tackroom',8.6,17.0,0.8);ilabel('Horse training',14.4,16.9,0.8);ilabel('Changing room',1.27,2.0,0.9);ilabel('Warehouse',1.45,16.9,0.7);
 
 
 function iApply(st,instant){iState=st;const now=performance.now();
