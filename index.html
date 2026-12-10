@@ -837,7 +837,7 @@ function station(name,col,motif){const g=new THREE.Group();g.userData.label=`${n
 // 3 · washing machine to the hall, next to the sink
 it(washer,Q(0,0,0,0),Q(-1.21,0,HL0,-Math.PI/2),{d:900,arc:0.5,keep:true,dur:1500});
 // 4 · Option A, existing building: the old tackroom becomes the changing room (kleedruimte)
-[peg,rail,nshelf,trol,fridge,shelf,disp].forEach((g,i)=>it(g,Q(0,0,0,0,1),Q(0,0,0,0,0),{d:300+i*60,grow:'y'}));
+[peg,rail,nshelf,trol,fridge,shelf,disp].forEach((g,i)=>{const p=g.position,r=g.rotation.y;it(g,Q(p.x,p.y,p.z,r,1),Q(p.x,p.y,p.z,r,0),{d:300+i*60,grow:'y'})});
 it((()=>{const g=new THREE.Group();g.userData.label='The old tackroom becomes the changing room (kleedruimte): benches, coat hooks, lockers';idealG.add(g);
  const bench=(x0,x1,z0,z1)=>{bb(x0,0.42,z0,x1,0.46,z1,IM.ply,g);for(const z of[z0+0.05,z1-0.08])bb(x0+0.04,0,z,x1-0.04,0.42,z+0.03,M.grey,g)};
  bench(W-0.42,W-0.02,0.4,3.3);bench(0.02,0.42,1.3,3.3);
