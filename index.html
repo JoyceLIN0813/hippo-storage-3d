@@ -155,7 +155,7 @@ const IINFO={today:{title:'Ideal · today',lead:'How it works now: saddles, rack
   ['moved','The old changing room becomes shower and WC (douche / WC)',{p:[-0.5,1.7,3.2],t:[-2.3,0.9,0.6]}],
   ['moved','Washing machine moves to the hall, next to the sink',{p:[-0.5,1.6,4.5],t:[-1.56,0.5,2.45]}],
   ['removed','Racks, cabinet, saddles, worktop and shelving leave the old tackroom',{p:[0.8,1.7,3.9],t:[1.6,0.8,1.6]}],
-  ['new','Two extra stables outside; the hay store becomes a store (opberg). The wall now runs between the stables (outside) and the grooming spot (indoors)',{p:[4.5,4.5,-7.0],t:[-2.0,0.6,-2.5]}],
+  ['new','Two extra stables outside; the hay store becomes a store (opberg). The wall now runs between the stables (outside) and the grooming spot (indoors)',{p:[4.5,5.0,-8.5],t:[-2.0,0.6,-3.6]}],
   ['new','Storage room (magazijn = Dutch for store room) next to the stables: shelves, boxes and bales, door from the aisle in front of the stables',{p:[4.6,3.4,14.2],t:[1.6,0.6,16.6]}]]};
 const DIMS={tack:'Tackroom from the floor plan: 254.5 × 483.5 cm · 227 cm high (scan) · door 90 × 205 cm. Fixed: heating, washing machine, electrical panel. Click a line to fly the camera there.',
  ideal:'Option A from the riding centre (Rijhal plan). That drawing has no dimensions: the building, stable, brick path and hall length are from the 2009 floor plan; hall depth (about 13.5 m) and the stable column (about 3.1 m deep) are scaled from the drawing\'s proportions, so check them with the organisation. Click a line to fly the camera there.',
@@ -769,17 +769,18 @@ iwall('x',HX0,10.17,HZ1,1,0,HH,[[15.55,16.45,0,2.2]],[[HX0,HX1,HZ0,HZ1]],hw,'Rid
 for(const [a,b] of[[-4.39,0.61],[0.84,5.82],[6.02,11.0]]){const wg=grp('Window (raam)',idealG);bb(HX1-0.05,1.25,a,HX1+0.03,1.3,b,fr2,wg);bb(HX1-0.05,2.8,a,HX1+0.03,2.85,b,fr2,wg);
  const gp=plane(b-a,1.5,glassM,HX1-0.01,2.05,(a+b)/2,-Math.PI/2,0,wg);for(let z=a;z<=b+0.01;z+=(b-a)/4)bb(HX1-0.05,1.3,z-0.03,HX1+0.03,2.8,z+0.03,fr2,wg)}
 // stable, extra stables and the store (old hay store), west of the building
-const SB=[[-2.96,0.61,-4.16,-0.2]],HB=[[-2.96,0.61,-7.33,-4.26]];
-ifloor(-2.96,0.61,-4.16,-0.2,S({map:T3.straw,roughness:1}),1.0,'Stable (stal)');
-ifloor(-2.96,0.61,-7.33,-4.26,S({map:T3.epoxy,roughness:.6}),1.0,'Store (opberg), the old hay store');
+const SGAP=-1.2;   // stable and store stand free from the main building (gap about 1.2 m, not measured)
+const SB=[[-2.96,0.61,-4.16+SGAP,-0.2+SGAP]],HB=[[-2.96,0.61,-7.33+SGAP,-4.26+SGAP]];
+ifloor(-2.96,0.61,-4.16+SGAP,-0.2+SGAP,S({map:T3.straw,roughness:1}),1.0,'Stable (stal)');
+ifloor(-2.96,0.61,-7.33+SGAP,-4.26+SGAP,S({map:T3.epoxy,roughness:.6}),1.0,'Store (opberg), the old hay store');
 // stable and store are outdoor buildings: solid walls on both sides and a roof, so they stay standing from every angle
 function shed(x0,x1,z0,z1,dz0,dz1,label){const g=grp(label,idealG),t=0.08,h=2.6;
  bb(x0,0,z0,x0+t,h,z1,IM.plank,g);bb(x0,0,z0,x1,h,z0+t,IM.plank,g);bb(x0,0,z1-t,x1,h,z1,IM.plank,g);
  bb(x1-t,0,z0,x1,h,dz0,IM.plank,g);bb(x1-t,0,dz1,x1,h,z1,IM.plank,g);bb(x1-t,2.3,dz0,x1,h,dz1,IM.plank,g);
  for(const z of[dz0,dz1])bb(x1-t-0.02,0,z-0.04,x1+0.02,2.34,z+0.04,M.black,g);
  bb(x0-0.08,h,z0-0.08,x1+0.08,h+0.1,z1+0.08,S({color:0x6b6e72,roughness:.6}),g);return g}
-shed(-2.96,0.61,-4.16,-0.2,-2.6,-1.4,'Stable (stal) · outside');
-shed(-2.96,0.61,-7.33,-4.26,-6.4,-5.2,'Store (opberg), the old hay store · outside');
+shed(-2.96,0.61,-4.16+SGAP,-0.2+SGAP,-2.6+SGAP,-1.4+SGAP,'Stable (stal) · outside');
+shed(-2.96,0.61,-7.33+SGAP,-4.26+SGAP,-6.4+SGAP,-5.2+SGAP,'Store (opberg), the old hay store · outside');
 
 
 /* Today ↔ Ideal machinery */
@@ -826,12 +827,13 @@ function station(name,col,motif){const g=new THREE.Group();g.userData.label=`${n
 
 // wall between the stable (outside) and the indoor grooming area, in today and in the ideal
 {const g=grp('Wall between the stable (outside) and the indoor grooming area',idealG);
- ifloor(0.66,BRX0,-7.6,-0.1,IM.concrete,1,'Indoor grooming area, part of the riding hall',g);
+ ifloor(0.66,BRX0,-8.6,-0.1,IM.concrete,1,'Indoor grooming area, part of the riding hall',g);
  const xw=0.66,pl=S({map:T3.plank,roughness:.8});
- for(const [z0,z1,door] of[[-7.6,-6.4,0],[-6.4,-5.2,1],[-5.2,-2.6,0],[-2.6,-1.4,1],[-1.4,-0.1,0]]){
+ for(const [z0,z1,door] of[[-8.6,-7.6,0],[-7.6,-6.4,1],[-6.4,-3.8,0],[-3.8,-2.6,1],[-2.6,-0.1,0]]){
   if(door){bb(xw-0.04,2.3,z0,xw+0.04,2.6,z1,pl,g);for(const z of[z0,z1])bb(xw-0.07,0,z-0.05,xw+0.07,2.6,z+0.05,M.black,g)}
   else bb(xw-0.04,0,z0,xw+0.04,2.6,z1,pl,g)}
- for(let z=-7.6;z<=-0.1;z+=1.5)bb(xw-0.06,0,z-0.04,xw+0.06,2.62,z+0.04,S({color:0x5a3c24,roughness:.8}),g)}
+ bb(xw-0.04,0,-8.64,BRX0,2.6,-8.56,pl,g);bb(BRX0-0.04,0,-8.6,BRX0+0.04,2.6,HZ0,pl,g);
+ for(let z=-8.6;z<=-0.1;z+=1.5)bb(xw-0.06,0,z-0.04,xw+0.06,2.62,z+0.04,S({color:0x5a3c24,roughness:.8}),g)}
 // 3 · washing machine to the hall, next to the sink
 it(washer,Q(0,0,0,0),Q(-1.21,0,HL0,-Math.PI/2),{d:900,arc:0.5,keep:true,dur:1500});
 // 4 · Option A, existing building: the old tackroom becomes the changing room (kleedruimte)
@@ -855,11 +857,11 @@ it((()=>{const g=new THREE.Group();g.userData.label='Shower and WC (douche / WC)
  return g})(),Q(0,0,0,0,0),Q(0,0,0,0,1),{d:1600,grow:'y'});
 // grooming spot in the stable yard, two extra stables
 {const g=grp('Grooming spot (poetsplek), indoors next to the stable, with a tie rail',idealG);
- for(const [z0,z1] of[[-4.0,-2.75],[-1.25,-0.5]]){bb(0.7,1.15,z0,0.76,1.2,z1,M.black,g);for(let z=z0+0.3;z<z1;z+=0.5)mk(new THREE.TorusGeometry(0.05,0.008,6,16),M.chrome,0.78,1.12,z,g).rotation.y=Math.PI/2}
+ for(const [z0,z1] of[[-5.2,-3.95],[-2.45,-0.5]]){bb(0.7,1.15,z0,0.76,1.2,z1,M.black,g);for(let z=z0+0.3;z<z1;z+=0.5)mk(new THREE.TorusGeometry(0.05,0.008,6,16),M.chrome,0.78,1.12,z,g).rotation.y=Math.PI/2}
  bb(0.75,0.005,-4.0,2.4,0.02,-0.5,S({color:0x3a3d40,roughness:.8}),g);bb(1.9,0,-0.9,2.3,0.3,-0.6,S({color:0x2d6fd6,roughness:.4}),g);
  }
 it((()=>{const g=new THREE.Group();g.userData.label='Two extra stables (stal)';idealG.add(g);
- for(const [z0,z1] of[[-4.16,-2.2],[-2.15,-0.2]]){bb(-5.0,0,z0,-2.98,0.01,z1,S({map:T3.straw,roughness:1}),g);
+ for(const [z0,z1] of[[-4.16+SGAP,-2.2+SGAP],[-2.15+SGAP,-0.2+SGAP]]){bb(-5.0,0,z0,-2.98,0.01,z1,S({map:T3.straw,roughness:1}),g);
   bb(-5.0,0,z0,-4.95,2.4,z1,IM.plank,g);bb(-5.0,0,z0,-2.98,2.4,z0+0.05,IM.plank,g);bb(-5.0,0,z1-0.05,-2.98,2.4,z1,IM.plank,g);
   bb(-5.05,2.4,z0-0.05,-2.9,2.5,z1+0.05,S({color:0x6b6e72,roughness:.6}),g)}
  return g})(),Q(0,0,0,0,0),Q(0,0,0,0,1),{d:2000,grow:'y'});
@@ -939,7 +941,7 @@ it((()=>{const g=new THREE.Group();g.userData.label='Mounting platform (opstappe
  bb(AX0+0.05,0,8.4,AX0+0.85,0.7,12.4,IM.ply,g);for(let k=0;k<3;k++)bb(AX0-0.55+k*0.2,0,8.4,AX0+0.05,0.23*(k+1),9.2,IM.ply,g);
  bb(AX0+0.05,0.7,8.4,AX0+0.85,1.6,8.44,M.grey,g);
  return g})(),Q(0,0,0,0,0),Q(0,0,0,0,1),{d:2800,grow:'y'});
-ilabel('Stable',-1.17,-2.2,0.9);ilabel('Store',-1.17,-5.8,0.8);const iexLbl=ilabel('Extra stables',-4.0,-2.2,0.8);ilabel('Riding hall',10.5,3.0,2.4);ilabel('Brick path',3.75,-4.0,1.0);
+ilabel('Stable',-1.17,-3.4,0.9);ilabel('Store',-1.17,-7.0,0.8);const iexLbl=ilabel('Extra stables',-4.0,-3.4,0.8);ilabel('Riding hall',10.5,3.0,2.4);ilabel('Brick path',3.75,-4.0,1.0);
 ilabel('Tackroom',8.6,17.0,0.8);{const wl=ilabel('WC',11.8,17.75,0.5);wl.position.y=0.03;wl.renderOrder=5;}ilabel('Horse training',14.4,16.9,0.8);const icrLbl=ilabel('Changing room',1.27,2.0,0.9),ishLbl=ilabel('Shower / WC',(XS+XN)/2,CR1/2,0.8);ilabel('Storage room',1.45,16.6,0.7);ilabel('Grooming (indoor)',1.7,-5.6,0.7);
 
 
@@ -996,7 +998,7 @@ function renderInfo(){const d=area==='tack'?INFO[mode]:area==='off'?{title:OINFO
 const VIEWS={over:{p:[-3.6,5.0,6.6],t:[1.27,0.6,2.2]},entry:{p:[1.27,1.6,L-0.2],t:[1.27,1.05,0]},rack:{p:[0.35,1.5,2.2],t:[W,1.15,2.1]},counter:{p:[2.3,1.55,3.6],t:[0,1.1,1.2]},end:{p:[1.0,1.55,2.0],t:[1.3,1.1,L]},
  oover:{p:[-6.2,6.2,13.0],t:[-0.3,0.4,7.4]},opano:{p:[-0.3,1.55,ZE-0.3],t:[-0.3,1.1,ZW]},odesk:{p:[-0.6,1.6,9.6],t:[-3.0,0.9,6.8]},oglass:{p:[-2.4,1.6,5.8],t:[2.5,0.9,8.6]},
  bplan:{p:[(XS+W)/2-0.01,15,4.98],t:[(XS+W)/2,0,4.98]},
- iover:{p:[-12,20,-14],t:[6.5,0,6.0]},ichange:{p:[2.3,1.7,4.4],t:[0.6,1.0,0.8]},icol:{p:[9.8,11.5,12.2],t:[10.0,0,17.2]},itack:{p:[10.0,1.7,15.9],t:[8.6,1.0,18.4]},iarena:{p:[3.0,3.2,-6.5],t:[10,0.5,5]},istab:{p:[4.5,4.5,-7.0],t:[-2.0,0.6,-2.5]},
+ iover:{p:[-12,20,-14],t:[6.5,0,6.0]},ichange:{p:[2.3,1.7,4.4],t:[0.6,1.0,0.8]},icol:{p:[9.8,11.5,12.2],t:[10.0,0,17.2]},itack:{p:[10.0,1.7,15.9],t:[8.6,1.0,18.4]},iarena:{p:[3.0,3.2,-6.5],t:[10,0.5,5]},istab:{p:[4.5,5.0,-8.5],t:[-2.0,0.6,-3.6]},
  iplan:{p:[6.2-0.01,46,5.4],t:[6.2,0,5.4]}};
 const VLIST={tack:[['over','Overview'],['entry','Entrance'],['rack','Tack wall'],['counter','Counter side'],['end','Panel wall'],['bplan','Building plan']],
  off:[['oover','Overview'],['opano','Photo spot'],['odesk','Desks'],['oglass','Glass wall'],['bplan','Building plan']],
