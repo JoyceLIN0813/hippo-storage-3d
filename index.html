@@ -772,10 +772,14 @@ for(const [a,b] of[[-4.39,0.61],[0.84,5.82],[6.02,11.0]]){const wg=grp('Window (
 const SB=[[-2.96,0.61,-4.16,-0.2]],HB=[[-2.96,0.61,-7.33,-4.26]];
 ifloor(-2.96,0.61,-4.16,-0.2,S({map:T3.straw,roughness:1}),1.0,'Stable (stal)');
 ifloor(-2.96,0.61,-7.33,-4.26,S({map:T3.epoxy,roughness:.6}),1.0,'Store (opberg), the old hay store');
-iwall('x',-2.96,-4.16,-0.2,1,0,2.6,[],SB,IM.plank,'Stable');iwall('z',-4.16,-2.96,0.61,1,0,2.6,[],SB,IM.plank,'Stable');
-iwall('z',-0.2,-2.96,0.61,-1,0,2.6,[],SB,IM.plank,'Stable · against the building');iwall('x',0.61,-4.16,-0.2,-1,0,2.6,[[-2.6,-1.4,0,2.3]],SB,IM.plank,'Stable · door to the yard');
-iwall('x',-2.96,-7.33,-4.26,1,0,2.6,[],HB,IM.plank,'Store (opberg)');iwall('z',-7.33,-2.96,0.61,1,0,2.6,[],HB,IM.plank,'Store (opberg)');
-iwall('z',-4.26,-2.96,0.61,-1,0,2.6,[],HB,IM.plank,'Store (opberg)');iwall('x',0.61,-7.33,-4.26,-1,0,2.6,[[-6.4,-5.2,0,2.3]],HB,IM.plank,'Store (opberg)');
+// stable and store are outdoor buildings: solid walls on both sides and a roof, so they stay standing from every angle
+function shed(x0,x1,z0,z1,dz0,dz1,label){const g=grp(label,idealG),t=0.08,h=2.6;
+ bb(x0,0,z0,x0+t,h,z1,IM.plank,g);bb(x0,0,z0,x1,h,z0+t,IM.plank,g);bb(x0,0,z1-t,x1,h,z1,IM.plank,g);
+ bb(x1-t,0,z0,x1,h,dz0,IM.plank,g);bb(x1-t,0,dz1,x1,h,z1,IM.plank,g);bb(x1-t,2.3,dz0,x1,h,dz1,IM.plank,g);
+ for(const z of[dz0,dz1])bb(x1-t-0.02,0,z-0.04,x1+0.02,2.34,z+0.04,M.black,g);
+ bb(x0-0.08,h,z0-0.08,x1+0.08,h+0.1,z1+0.08,S({color:0x6b6e72,roughness:.6}),g);return g}
+shed(-2.96,0.61,-4.16,-0.2,-2.6,-1.4,'Stable (stal) · outside');
+shed(-2.96,0.61,-7.33,-4.26,-6.4,-5.2,'Store (opberg), the old hay store · outside');
 
 
 /* Today ↔ Ideal machinery */
@@ -935,7 +939,7 @@ it((()=>{const g=new THREE.Group();g.userData.label='Mounting platform (opstappe
  bb(AX0+0.05,0,8.4,AX0+0.85,0.7,12.4,IM.ply,g);for(let k=0;k<3;k++)bb(AX0-0.55+k*0.2,0,8.4,AX0+0.05,0.23*(k+1),9.2,IM.ply,g);
  bb(AX0+0.05,0.7,8.4,AX0+0.85,1.6,8.44,M.grey,g);
  return g})(),Q(0,0,0,0,0),Q(0,0,0,0,1),{d:2800,grow:'y'});
-ilabel('Stable',-1.17,-2.2,0.9);ilabel('Store',-1.17,-5.8,0.8);ilabel('Extra stables',-4.0,-2.2,0.8);ilabel('Riding hall',10.5,3.0,2.4);ilabel('Brick path',3.75,-4.0,1.0);
+ilabel('Stable',-1.17,-2.2,0.9);ilabel('Store',-1.17,-5.8,0.8);const iexLbl=ilabel('Extra stables',-4.0,-2.2,0.8);ilabel('Riding hall',10.5,3.0,2.4);ilabel('Brick path',3.75,-4.0,1.0);
 ilabel('Tackroom',8.6,17.0,0.8);{const wl=ilabel('WC',11.8,17.75,0.5);wl.position.y=0.03;wl.renderOrder=5;}ilabel('Horse training',14.4,16.9,0.8);const icrLbl=ilabel('Changing room',1.27,2.0,0.9),ishLbl=ilabel('Shower / WC',(XS+XN)/2,CR1/2,0.8);ilabel('Storage room',1.45,16.6,0.7);ilabel('Grooming (indoor)',1.7,-5.6,0.7);
 
 
@@ -951,7 +955,7 @@ function iTick(now){for(const o of IT){const t=o.userData.itw;if(!t||now-t.t0<t.
   for(let i=0;i<3;i++)o.position.setComponent(i,t.p0[i]+(t.p1[i]-t.p0[i])*e);o.position.y+=Math.sin(Math.PI*k)*t.arc;o.rotation.y=t.r0+(t.r1-t.r0)*e;
   const s=Math.max(0.001,t.s0+(t.s1-t.s0)*e);if(t.grow==='y'){o.scale.set(1,s,1)}else if(t.s0!==t.s1)o.scale.setScalar(s);
   if(k>=1){o.userData.itw=null;if(t.s1===0)o.visible=false}}
- ilabels.visible=area==='ideal'&&camera.position.y>5.5;{const iv=area==='ideal'&&iState==='ideal';tkLbl.visible=crLbl.visible=!iv;icrLbl.visible=ishLbl.visible=iv}}
+ ilabels.visible=area==='ideal'&&camera.position.y>5.5;{const iv=area==='ideal'&&iState==='ideal';tkLbl.visible=crLbl.visible=!iv;icrLbl.visible=ishLbl.visible=iexLbl.visible=iv}}
 
 /* ---------- lights ---------- */
 scene.add(new THREE.HemisphereLight(0xfffaf0,0x8a8478,0.36));
