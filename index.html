@@ -97,7 +97,7 @@ h3{font-size:13px;margin:0 0 6px;color:var(--mute);font-weight:600}
 <div id="ctl" class="card">
   <div class="hd"><h1>Hippo Storage</h1><button class="mini" data-card="ctl" aria-label="Minimise controls" title="Minimise">−</button></div>
   <div class="body">
-  <div class="seg area" role="group" aria-label="Plan"><button id="pLow" aria-pressed="true">Low cost</button><button id="pMid" aria-pressed="false">Middle cost</button><button id="pIdeal" aria-pressed="false">Ideal</button></div>
+  <div class="seg area" role="group" aria-label="Plan"><button id="pLow" aria-pressed="true">Low</button><button id="pMid" aria-pressed="false">Middle</button><button id="pIdeal" aria-pressed="false">Ideal</button></div>
   <label class="sw" id="nowRow"><input type="checkbox" id="nowT" role="switch"><span class="trk" aria-hidden="true"></span><span class="swl">Show design</span></label>
   <div class="views" id="views" aria-label="Camera views"></div>
 
@@ -1006,7 +1006,7 @@ function applyPlan(){updateNow();const m=bState==='now'?'low':plan;if(m!==mode){
 function setMode(m){mode=m;syncModeButtons();applyVis(false);renderInfo()}
 function setIdeal(st){if(st===iState)return;iApply(st,false);syncModeButtons();renderInfo()}
 function setOffice(st){if(st===oState)return;oApply(st,false);syncModeButtons();renderInfo()}
-function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low cost':'Middle cost';const d=area==='ideal'?{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items}:bState==='now'?{title:pn+' · before',lead:'',items:T.items.concat(OINFO.items)}:{title:pn+' · design',lead:T.lead+' Office: '+OINFO.after.lead+' Tags show the status from the team feedback. All changes were checked with the repair man: all OK.',items:T.items.concat(OINFO.items)};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;document.getElementById('iLead').style.display=d.lead?'':'none';
+function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low':'Middle';const d=area==='ideal'?{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items}:bState==='now'?{title:pn+' · before',lead:'',items:T.items.concat(OINFO.items)}:{title:pn+' · design',lead:T.lead+' Office: '+OINFO.after.lead+' Tags show the status from the team feedback. All changes were checked with the repair man: all OK.',items:T.items.concat(OINFO.items)};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;document.getElementById('iLead').style.display=d.lead?'':'none';
  const L=document.getElementById('iList');let k=0;L.innerHTML=d.items.map((it,i)=>`<li tabindex="0" data-i="${i}"><span class="tag t-${it[0]}">${it[0]}</span><span>${it[0]==='kept'||it[3]===0||bState==='now'?'':'<b>'+(++k)+'.</b> '}${it[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></li>`).join('');
  L.querySelectorAll('li').forEach(li=>{const go=()=>{const f=d.items[+li.dataset.i][2];fly(f.p,f.t)};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
  // hotspots: one per main change (not the things that stay); click to zoom in
