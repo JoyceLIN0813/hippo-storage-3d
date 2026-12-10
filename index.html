@@ -81,8 +81,7 @@ h3{font-size:13px;margin:0 0 6px;color:var(--mute);font-weight:600}
   <div class="hd"><h1>Hippo Storage</h1><button class="mini" data-card="ctl" aria-label="Minimise controls" title="Minimise">−</button></div>
   <div class="body">
   <div class="seg area" role="group" aria-label="Plan"><button id="pLow" aria-pressed="true">Low cost</button><button id="pMid" aria-pressed="false">Middle cost</button><button id="pIdeal" aria-pressed="false">Ideal</button></div>
-  <div class="sub2" id="subRow" role="group" aria-label="Room"><button id="sTack" aria-pressed="true">Tackroom</button><button id="sOff" aria-pressed="false">Office</button></div>
-  <div class="nowrow" id="nowRow"><span>Show</span><div class="seg small" role="group" aria-label="Now or design"><button id="nNow" aria-pressed="true">Now</button><button id="nDes" aria-pressed="false">Design</button></div></div>
+  <div class="nowrow" id="nowRow"><span>Show</span><div class="seg small" role="group" aria-label="Now or design"><button id="nNow" aria-pressed="false">Now</button><button id="nDes" aria-pressed="true">Design</button></div></div>
   <div class="views" id="views" aria-label="Camera views"></div>
 
   </div>
@@ -708,7 +707,7 @@ function oTick(now){for(const o of OI){const t=o.userData.tw;if(!t||now-t.t0<t.d
   const se=t.s1>t.s0?backOut(k):e;o.scale.setScalar(Math.max(0.001,t.s0+(t.s1-t.s0)*se));
   if(k>=1){o.userData.tw=null;if(t.s1===0)o.visible=false;else o.scale.setScalar(1)}}}
 function wallTick(){const c=camera.position;for(const w of WALLS){const inside=w.boxes.some(b=>c.x>=b[0]&&c.x<=b[1]&&c.z>=b[2]&&c.z<=b[3]);
-  const front=(c.x-w.c.x)*w.n.x+(c.z-w.c.z)*w.n.z>0;const v=(w.own===area||!front||inside)&&!w.m.userData.off;w.m.visible=v;if(w.m.userData.sk)w.m.userData.sk.visible=v}
+  const front=(c.x-w.c.x)*w.n.x+(c.z-w.c.z)*w.n.z>0;const v=(w.own===(area==='bld'?(controls.target.z>L+0.05?'off':'tack'):area)||!front||inside)&&!w.m.userData.off;w.m.visible=v;if(w.m.userData.sk)w.m.userData.sk.visible=v}
  labelsG.visible=c.y>5.5}
 
 /* ================= IDEAL (concept): new storage room in the arena corner, a station per horse in the tackroom ================= */
@@ -989,46 +988,44 @@ function showGroup(g,on){if(on===g.visible&&!g.userData.leaving)return;
 function applyVis(instant){const ghostOn=true;
  modal.forEach(g=>{const m=g.userData.mode;const on=m===mode||(m==='midGhost'&&mode==='mid'&&ghostOn);if(instant){g.visible=on}else showGroup(g,on)});
  tags.forEach(t=>t.visible=true)}
-let area='tack';
-let lastRoom='tack';const $=id=>document.getElementById(id);
-function syncModeButtons(){const plan=area==='ideal'?'ideal':mode;
- $('pLow').setAttribute('aria-pressed',plan==='low');$('pMid').setAttribute('aria-pressed',plan==='mid');$('pIdeal').setAttribute('aria-pressed',plan==='ideal');
- $('subRow').style.display=plan==='ideal'?'none':'';$('sTack').setAttribute('aria-pressed',area==='tack');$('sOff').setAttribute('aria-pressed',area==='off');
- $('nowRow').style.display=area==='tack'?'none':'';$('nDes').textContent=area==='off'?'Design':'Ideal';
- const now=area==='off'?oState==='before':iState==='today';$('nNow').setAttribute('aria-pressed',now);$('nDes').setAttribute('aria-pressed',!now)}
+let area='bld',plan='low',bState='design';const $=id=>document.getElementById(id);
+function syncModeButtons(){const p=area==='ideal'?'ideal':plan;
+ $('pLow').setAttribute('aria-pressed',p==='low');$('pMid').setAttribute('aria-pressed',p==='mid');$('pIdeal').setAttribute('aria-pressed',p==='ideal');
+ $('nDes').textContent=area==='ideal'?'Ideal':'Design';
+ const now=area==='ideal'?iState==='today':bState==='now';$('nNow').setAttribute('aria-pressed',now);$('nDes').setAttribute('aria-pressed',!now)}
+// low / middle cost: the tackroom and the office together. Now = the office today, the tackroom as in low cost (no separate model of today yet)
+function applyPlan(){const m=bState==='now'?'low':plan;if(m!==mode){mode=m;applyVis(false)}const o=bState==='now'?'before':'after';if(o!==oState)oApply(o,false);syncModeButtons();renderInfo()}
 function setMode(m){mode=m;syncModeButtons();applyVis(false);renderInfo()}
 function setIdeal(st){if(st===iState)return;iApply(st,false);syncModeButtons();renderInfo()}
 function setOffice(st){if(st===oState)return;oApply(st,false);syncModeButtons();renderInfo()}
-function renderInfo(){const d=area==='tack'?INFO[mode]:area==='off'?{title:OINFO[oState].title,lead:OINFO[oState].lead,items:OINFO.items}:{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;
+function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low cost':'Middle cost';const d=area==='ideal'?{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items}:bState==='now'?{title:pn+' · now',lead:'The tackroom and office today. '+OINFO.before.lead+' The tackroom has no separate model of today yet; Low cost is the closest.',items:T.items.concat(OINFO.items)}:{title:pn+' · design',lead:T.lead+' Office: '+OINFO.after.lead,items:T.items.concat(OINFO.items)};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;
  const L=document.getElementById('iList');L.innerHTML=d.items.map((it,i)=>`<li tabindex="0" data-i="${i}"><span class="tag t-${it[0]}">${it[0]}</span><span>${it[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></li>`).join('');
  L.querySelectorAll('li').forEach(li=>{const go=()=>{const f=d.items[+li.dataset.i][2];fly(f.p,f.t)};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}
 
 /* ---------- camera views ---------- */
 const VIEWS={over:{p:[-3.6,5.0,6.6],t:[1.27,0.6,2.2]},entry:{p:[1.27,1.6,L-0.2],t:[1.27,1.05,0]},rack:{p:[0.35,1.5,2.2],t:[W,1.15,2.1]},counter:{p:[2.3,1.55,3.6],t:[0,1.1,1.2]},end:{p:[1.0,1.55,2.0],t:[1.3,1.1,L]},
  oover:{p:[-6.2,6.2,13.0],t:[-0.3,0.4,7.4]},opano:{p:[-0.3,1.55,ZE-0.3],t:[-0.3,1.1,ZW]},odesk:{p:[-0.6,1.6,9.6],t:[-3.0,0.9,6.8]},oglass:{p:[-2.4,1.6,5.8],t:[2.5,0.9,8.6]},
- bplan:{p:[(XS+W)/2-0.01,15,4.98],t:[(XS+W)/2,0,4.98]},
+ bplan:{p:[(XS+W)/2-0.01,15,4.98],t:[(XS+W)/2,0,4.98]},bover:{p:[-7.5,8.5,-2.5],t:[-0.2,0.3,4.9]},
  iover:{p:[-12,20,-14],t:[6.5,0,6.0]},ichange:{p:[2.3,1.7,4.4],t:[0.6,1.0,0.8]},icol:{p:[9.8,11.5,12.2],t:[10.0,0,17.2]},itack:{p:[10.0,1.7,15.9],t:[8.6,1.0,18.4]},iarena:{p:[3.0,3.2,-6.5],t:[10,0.5,5]},istab:{p:[4.0,6.0,-9.5],t:[-2.8,0.6,-3.6]},
  iplan:{p:[6.2-0.01,46,5.4],t:[6.2,0,5.4]}};
-const VLIST={tack:[['over','Overview'],['entry','Entrance'],['rack','Tack wall'],['counter','Counter side'],['end','Panel wall'],['bplan','Building plan']],
- off:[['oover','Overview'],['opano','Photo spot'],['odesk','Desks'],['oglass','Glass wall'],['bplan','Building plan']],
+const VLIST={bld:[['bover','Overview'],['over','Tackroom'],['rack','Tack wall'],['counter','Counter side'],['end','Panel wall'],['oover','Office'],['opano','Photo spot'],['odesk','Desks'],['oglass','Glass wall'],['bplan','Building plan']],
  ideal:[['iover','Overview'],['icol','Stable column'],['itack','Tackroom'],['ichange','Changing room'],['iarena','Arena'],['istab','Stables'],['iplan','Site plan']]};
 let fl=null;
 function fly(p,t){fl={p0:camera.position.clone(),t0:controls.target.clone(),p1:new THREE.Vector3(...p),t1:new THREE.Vector3(...t),s:performance.now()}}
 function renderViews(){const v=document.getElementById('views');v.innerHTML=VLIST[area].map(([k,t])=>`<button data-v="${k}">${t}</button>`).join('');
  v.querySelectorAll('button').forEach(b=>b.onclick=()=>{const w=VIEWS[b.dataset.v];fly(w.p,w.t);})}
-function setArea(a){if(a===area)return;if(a!=='ideal')lastRoom=a;area=a;
+function setArea(a){if(a===area)return;area=a;
  idealG.visible=a==='ideal';sun.visible=a==='ideal';if(a!=='ideal'&&iState!=='today')iApply('today',true);
- document.querySelectorAll('.tk').forEach(l=>l.classList.toggle('off',a!=='tack'));syncModeButtons();renderViews();renderInfo();const w=VIEWS[{tack:'over',off:'oover',ideal:'iover'}[a]];fly(w.p,w.t)}
+ document.querySelectorAll('.tk').forEach(l=>l.classList.toggle('off',a!=='bld'));syncModeButtons();renderViews();renderInfo();const w=VIEWS[{bld:'bover',ideal:'iover'}[a]];fly(w.p,w.t)}
 renderViews();
-camera.position.set(...VIEWS.over.p);controls.target.set(...VIEWS.over.t);
+camera.position.set(...VIEWS.bover.p);controls.target.set(...VIEWS.bover.t);
 
 /* ---------- UI wiring ---------- */
-$('pLow').onclick=()=>{setMode('low');if(area==='ideal')setArea(lastRoom)};
-$('pMid').onclick=()=>{setMode('mid');if(area==='ideal')setArea(lastRoom)};
+$('pLow').onclick=()=>{plan='low';setArea('bld');applyPlan()};
+$('pMid').onclick=()=>{plan='mid';setArea('bld');applyPlan()};
 $('pIdeal').onclick=()=>setArea('ideal');
-$('sTack').onclick=()=>setArea('tack');$('sOff').onclick=()=>setArea('off');
-$('nNow').onclick=()=>area==='off'?setOffice('before'):area==='ideal'&&setIdeal('today');
-$('nDes').onclick=()=>area==='off'?setOffice('after'):area==='ideal'&&setIdeal('ideal');
+$('nNow').onclick=()=>{if(area==='ideal')setIdeal('today');else{bState='now';applyPlan()}};
+$('nDes').onclick=()=>{if(area==='ideal')setIdeal('ideal');else{bState='design';applyPlan()}};
 ceiling.visible=false;
 syncModeButtons();
 document.querySelectorAll('.mini').forEach(b=>b.onclick=()=>{const c=document.getElementById(b.dataset.card);const m=c.classList.toggle('min');b.textContent=m?'+':'−';b.title=m?'Expand':'Minimise'});
@@ -1055,7 +1052,7 @@ function loop(now){requestAnimationFrame(loop);
   if(k>=1){anims.splice(i,1);if(a.hide){a.g.visible=false;a.g.userData.leaving=false}a.g.scale.set(1,1,1)}}
  if(fl){const k=reduce?1:Math.min(1,(now-fl.s)/900),e=ease(k);camera.position.lerpVectors(fl.p0,fl.p1,e);controls.target.lerpVectors(fl.t0,fl.t1,e);if(k>=1)fl=null}
  oTick(now);iTick(now);controls.update();wallTick();renderer.render(scene,camera)}
-applyVis(true);oApply('before',true);iApply('today',true);renderInfo();
+applyVis(true);oApply('after',true);iApply('today',true);renderInfo();
 document.getElementById('load').remove();
 requestAnimationFrame(loop);
 }
