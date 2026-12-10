@@ -41,6 +41,17 @@ h1{font-size:22px;line-height:1.1;margin:0 0 2px;font-weight:700}
 .seg.area button[aria-pressed=true]{background:#2f856a;color:#fff}
 .seg.area{grid-template-columns:1fr 1fr 1fr}
 .tk.off{display:none}
+.plan{padding:2px 4px 0}
+.plan input{width:100%;margin:6px 0 2px;height:28px;accent-color:#2f856a;cursor:grab;-webkit-appearance:none;appearance:none;background:transparent}
+.plan input::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:light-dark(#e2dbcf,#3a352f)}
+.plan input::-moz-range-track{height:8px;border-radius:99px;background:light-dark(#e2dbcf,#3a352f)}
+.plan input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#2f856a;border:3px solid #fff;box-shadow:0 1px 4px #0004}
+.plan input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#2f856a;border:3px solid #fff;box-shadow:0 1px 4px #0004}
+.plan input:focus-visible{outline:2px solid #2f856a;outline-offset:3px;border-radius:99px}
+.ticks{display:grid;grid-template-columns:1fr 1fr 1fr}
+.ticks button{border:0;background:transparent;color:var(--mute);font-weight:600;font-size:14px;min-height:32px;cursor:pointer;padding:0}
+.ticks button:nth-child(1){text-align:left}.ticks button:nth-child(2){text-align:center}.ticks button:nth-child(3){text-align:right}
+.ticks button[aria-pressed=true]{color:#2f856a}.ticks button:hover{color:var(--ink)}
 #hots{position:fixed;inset:0;pointer-events:none;z-index:1}
 #ctl,#info{z-index:4}
 .hs{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;padding:0;background:rgba(255,253,248,.45);color:rgba(29,26,22,.8);box-shadow:0 0 0 2px rgba(201,154,91,.6),0 2px 8px #0002;backdrop-filter:blur(2px);opacity:.8;transition:opacity .15s,background .15s;cursor:pointer;pointer-events:auto;font:700 13px/30px system-ui,sans-serif;text-align:center}
@@ -97,7 +108,7 @@ h3{font-size:13px;margin:0 0 6px;color:var(--mute);font-weight:600}
 <div id="ctl" class="card">
   <div class="hd"><h1>Hippo Storage</h1><button class="mini" data-card="ctl" aria-label="Minimise controls" title="Minimise">−</button></div>
   <div class="body">
-  <div class="seg area" role="group" aria-label="Plan"><button id="pLow" aria-pressed="true">Low</button><button id="pMid" aria-pressed="false">Middle</button><button id="pIdeal" aria-pressed="false">Ideal</button></div>
+  <div class="plan"><input type="range" id="planR" min="0" max="2" step="0.01" value="0" aria-label="Plan: low, middle or ideal"><div class="ticks" role="group" aria-label="Plan"><button id="pLow" aria-pressed="true">Low</button><button id="pMid" aria-pressed="false">Middle</button><button id="pIdeal" aria-pressed="false">Ideal</button></div></div>
   <label class="sw" id="nowRow"><input type="checkbox" id="nowT" role="switch"><span class="trk" aria-hidden="true"></span><span class="swl">Show design</span></label>
   <div class="views" id="views" aria-label="Camera views"></div>
 
@@ -997,9 +1008,9 @@ function applyVis(instant){const ghostOn=true;
  modal.forEach(g=>{const m=g.userData.mode;const on=m===mode||(m==='midGhost'&&mode==='mid'&&ghostOn);if(instant){g.visible=on}else showGroup(g,on)});
  tags.forEach(t=>t.visible=true)}
 // bState: the Now switch, shared by low cost, middle cost and ideal
-let area='bld',plan='low',bState='now';let scanG=null,scanLoading=false;const $=id=>document.getElementById(id);
+let area='bld',plan='low',bState='now';let scanG=null,scanLoading=false,planDrag=false;const $=id=>document.getElementById(id);
 function syncModeButtons(){const p=area==='ideal'?'ideal':plan;
- $('pLow').setAttribute('aria-pressed',p==='low');$('pMid').setAttribute('aria-pressed',p==='mid');$('pIdeal').setAttribute('aria-pressed',p==='ideal');
+ if(!planDrag)$('planR').value={low:0,mid:1,ideal:2}[p];$('pLow').setAttribute('aria-pressed',p==='low');$('pMid').setAttribute('aria-pressed',p==='mid');$('pIdeal').setAttribute('aria-pressed',p==='ideal');
  $('nowT').checked=bState!=='now';}
 // low / middle cost: the tackroom and the office together. Now = the office today, the tackroom as in low cost (no separate model of today yet)
 function applyPlan(){updateNow();const m=bState==='now'?'low':plan;if(m!==mode){mode=m;applyVis(false)}const o=bState==='now'?'before':'after';if(o!==oState)oApply(o,false);syncModeButtons();renderInfo()}
@@ -1037,6 +1048,8 @@ camera.position.set(...VIEWS.bover.p);controls.target.set(...VIEWS.bover.t);
 /* ---------- UI wiring ---------- */
 $('pLow').onclick=()=>{plan='low';setArea('bld');applyPlan()};
 $('pMid').onclick=()=>{plan='mid';setArea('bld');applyPlan()};
+$('planR').oninput=e=>{planDrag=true;const i=Math.round(+e.target.value),cur=area==='ideal'?2:plan==='low'?0:1;if(i!==cur)$(['pLow','pMid','pIdeal'][i]).click()};
+$('planR').onchange=e=>{planDrag=false;e.target.value=Math.round(+e.target.value)};
 $('pIdeal').onclick=()=>{setArea('ideal');setIdeal(bState==='now'?'today':'ideal');syncModeButtons()};
 $('nowT').onchange=e=>{bState=e.target.checked?'design':'now';if(area==='ideal'){setIdeal(bState==='now'?'today':'ideal');syncModeButtons()}else applyPlan()};
 ceiling.visible=false;
