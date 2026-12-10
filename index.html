@@ -73,6 +73,7 @@ h1{font-size:22px;line-height:1.1;margin:0 0 2px;font-weight:700}
 .chg li:hover{background:light-dark(#efe9df,#2e2a25)}
 .tag{font-size:11px;font-weight:600;border-radius:5px;padding:2px 6px;align-self:start;margin-top:1px;white-space:nowrap}
 .t-new{background:#d9ecd9;color:#21562a}.t-moved{background:#dbe6f5;color:#1f4778}.t-removed{background:#f6dcd7;color:#7d2a1d}.t-kept{background:#ebe5da;color:#5a5144}
+.t-keep{background:#d9ecd9;color:#21562a}.t-adjust{background:#dbe6f5;color:#1f4778}.t-change{background:#fbe3c8;color:#7a3f0c}.t-check{background:#f5efc2;color:#5e5208}.t-open{background:#ebe5da;color:#5a5144}
 h3{font-size:13px;margin:0 0 6px;color:var(--mute);font-weight:600}
 .horses{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:13px}
 .horses span{display:flex;align-items:center;gap:7px}.horses i{width:13px;height:13px;border-radius:3px;flex:none}
@@ -123,38 +124,28 @@ const HORSES=[['Luna','#c39bff'],['Jim','#5ab4ff'],['Thor','#ff6b5e'],['Coco','#
 
 const INFO={
  low:{title:'Low cost',lead:'As few changes as possible: keep almost everything, add three small things. No building work.',items:[
-  ['new','Pegboard with hooks on the back wall: ropes move here, with room to stand in front',{p:[1.3,1.45,2.0],t:[1.3,1.3,0]}],
-  ['moved','Blankets hang on a rail under the pegboard, so both carts are free',{p:[1.3,0.95,1.8],t:[1.3,0.6,0]}],
-  ['new','Small shelf in the left corner above the washing machine: brushes, riding support vest, spare wedges',{p:[1.3,1.6,1.6],t:[0.3,1.75,0]}],
-  ['moved','Saddles move onto the tack wall, clear of the back corner and the washer',{p:[0.8,1.5,2.1],t:[2.3,1.4,0.85]}],
-  ['kept','Complete sets hang together at the top of each rack: bridle, stirrups, girth, grab handle',{p:[0.6,1.5,2.4],t:[2.5,1.3,2.0]}],
-  ['new','Small trolley in the middle of the room carries one horse\'s full set in one trip',{p:[0.4,1.5,4.4],t:[1.35,0.6,3.25]}],
-  ['kept','Table cleared: one or two wedges and thigh pads stay on it',{p:[1.6,1.6,2.3],t:[0.3,0.95,1.4]}],
-  ['kept','End wall stays as it is: electrical panel with cabinets, swing-out blanket bars, radiator, coats behind the door',{p:[1.0,1.55,2.0],t:[1.3,1.1,L]}],
-  ['kept','Tall cabinet stays; one other cabinet is removed (where the pegboard is now)',{p:[1.7,1.5,4.2],t:[0.3,1.0,2.8]}]]},
- mid:{title:'Middle cost',lead:'A wall system on the tack wall: everything open and visible at once, and better drying against mould.',items:[
-  ['removed','The three rolling tack racks are removed',{p:[0.8,1.7,4.3],t:[1.9,0.8,2.0]}],
-  ['new','Wooden boards with hooks fixed to the wall, equipment at different heights',{p:[0.5,1.5,2.4],t:[2.5,1.4,2.1]}],
-  ['new','Four fixed rails parallel to the wall instead of folding bars: fixed at both ends, strong for heavy blankets, nothing to open or close',{p:[0.6,1.2,2.6],t:[2.2,0.8,2.1]}],
-  ['new','Space for the sixth horse arriving at the end of the year',{p:[0.6,1.6,3.6],t:[2.5,1.5,3.0]}],
-  ['kept','End wall stays: electrical panel, swing-out blanket bars, radiator, coat door',{p:[1.0,1.55,2.0],t:[1.3,1.1,L]}],
-  ['kept','Tall cabinet, trolley, small shelf and pegboard stay',{p:[1.6,1.5,4.3],t:[0.6,1.1,2.0]}]]}
+  ['check','Small shelf in the left corner, above the washing machine. Check there is still room for repairs; short people cannot reach it easily, so only for things they rarely use',{p:[1.3,1.6,1.6],t:[0.3,1.75,0]}],
+  ['change','Things on the table move to the new shelf. Check how much the shelf can hold and the reach height, and find a new place for the shoes',{p:[1.6,1.6,2.3],t:[0.3,0.95,1.4]}],
+  ['keep','Saddles move to the right corner, next to the washing machine',{p:[0.8,1.5,2.1],t:[2.3,1.4,0.85]}],
+  ['adjust','Pegboard with hooks for ropes. Plan hooks for wide items and room for all equipment; check IKEA pegboards and hooks',{p:[1.3,1.45,2.0],t:[1.3,1.3,0]}],
+  ['keep','A small trolley replaces the big trolley',{p:[0.4,1.5,4.4],t:[1.35,0.6,3.25]}],
+  ['open','Feed storage: find an indoor place, so mice cannot get to it',{p:[-3.6,5.0,6.6],t:[1.27,0.6,2.2]},0]]},
+ mid:{title:'Middle cost',lead:'A wall system on the tack wall: everything open and visible at once, and better drying against mould. Everything from low cost stays.',items:[
+  ['keep','The wooden rack is replaced by a thin Lasani board fixed to the wall, with hooks at different heights',{p:[0.5,1.5,2.4],t:[2.5,1.4,2.1]}],
+  ['change','Blanket rack: the movable rack they had broke under the weight, so this is a fixed, strong rack in the planned place',{p:[0.6,1.2,2.6],t:[2.2,0.8,2.1]}],
+  ['keep','From low cost: small shelf, saddles in the right corner, pegboard and small trolley',{p:[1.6,1.5,4.3],t:[0.6,1.1,2.0]}],
+  ['open','Feed storage: find an indoor place, so mice cannot get to it',{p:[-3.6,5.0,6.6],t:[1.27,0.6,2.2]},0]]}
 };
 
 const OINFO={before:{title:'Office · before',lead:'Today: files in a tall shelf, large boxes and cardboard on the floor, and a desk by the window that nobody uses.'},
  after:{title:'Office · after',lead:'Same room and furniture: the unused desk becomes a shelf, files move under the desks, the floor is clear and the waiting area feels calmer.'},
  items:[
-  ['moved','Unused desk and drawer cabinet at the end of the window desk upcycled into a six-cube shelf',{p:[0.6,2.2,7.4],t:[-0.6,0.5,9.5]}],
-  ['moved','Two blue crates by the chest emptied: children\'s clothes, gloves, blankets and small things go into labelled bins',{p:[-0.4,1.7,8.0],t:[0.0,0.5,9.6]}],
-  ['moved','Grey drawer cabinet kept: it moves to where the blue crates stood',{p:[-0.6,1.6,8.0],t:[0.9,0.4,9.75]}],
-  ['new','Low six-cube shelf, desk height, where the unused desk stood: one labelled bin per kind of thing',{p:[-0.6,1.8,8.0],t:[-1.46,0.5,9.85]},0],
-  ['kept','Yellow wooden chest stays against the door wall, play equipment on its lid',{p:[0.6,1.8,7.6],t:[1.9,0.8,9.77]}],
-  ['moved','Tall white shelf removed: its files go into three-tier rolling carts tucked under the desks',{p:[-0.4,1.6,9.4],t:[-2.7,0.4,7.3]}],
-  ['removed','The wall by the glass is free again where the tall shelf stood',{p:[0.2,1.6,8.2],t:[1.75,0.9,5.2]},0],
-  ['removed','Loose papers and piles cleared from the desks',{p:[-0.6,1.9,9.6],t:[-2.6,0.8,7.6]},0],
-  ['moved','Meeting table stays by the photo wall, with room for chairs all around',{p:[-0.8,2.1,8.6],t:[0.6,0.6,6.2]},0],
-  ['new','Wall-hung cabinet high on the photo wall: closed storage that takes no floor space',{p:[0.4,1.9,8.2],t:[0.85,2.2,4.935]}],
-  ['new','Plants and a Hippo Therapy poster for a calmer waiting area',{p:[-0.2,1.6,7.6],t:[1.75,1.5,4.935]},0]]};
+  ['keep','Blue boxes removed: what is in them moves to the new six-cube shelf',{p:[-0.4,1.7,8.0],t:[0.0,0.5,9.6]}],
+  ['keep','The unused office table is upcycled into a six-cube shelf; its top is used as storage, like the table',{p:[0.6,2.2,7.4],t:[-0.6,0.5,9.5]}],
+  ['keep','The small drawer cabinet next to the table moves to where the blue boxes stood',{p:[-0.6,1.6,8.0],t:[0.9,0.4,9.75]}],
+  ['adjust','Tall white shelf with files removed. First clear out what they do not use, then find a way to keep folders in the trolleys',{p:[0.2,1.6,8.2],t:[1.75,0.9,5.2]}],
+  ['adjust','A three-tier rolling cart under the desks, one per therapist. Measure the files and folders and pick a size that holds them and fits under the desks (70.5 cm high, 52 cm wide)',{p:[-0.4,1.6,9.4],t:[-2.7,0.4,7.3]}],
+  ['new','Wall-hung cabinet high on the photo wall: closed storage that takes no floor space',{p:[0.4,1.9,8.2],t:[0.85,2.2,4.935]}]]};
 const IINFO={today:{title:'Ideal · today',lead:'How it works now: saddles, racks, a tall cabinet, the washing machine and the worktop share one small tackroom, and part of the space is used by the technical staff.'},
  ideal:{title:'Ideal · option A',lead:'Option A from the riding centre (Rijhal plan): stables, storage, tackroom, grooming spot, WC and a horse training room move into a column at the end of the riding hall. The old rooms become changing room, shower and WC, and space goes back to the technical staff.'},
  items:[
@@ -1012,7 +1003,7 @@ function applyPlan(){const m=bState==='now'?'low':plan;if(m!==mode){mode=m;apply
 function setMode(m){mode=m;syncModeButtons();applyVis(false);renderInfo()}
 function setIdeal(st){if(st===iState)return;iApply(st,false);syncModeButtons();renderInfo()}
 function setOffice(st){if(st===oState)return;oApply(st,false);syncModeButtons();renderInfo()}
-function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low cost':'Middle cost';const d=area==='ideal'?{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items}:bState==='now'?{title:pn+' · now',lead:'The tackroom and office today. '+OINFO.before.lead+' The tackroom has no separate model of today yet; Low cost is the closest.',items:T.items.concat(OINFO.items)}:{title:pn+' · design',lead:T.lead+' Office: '+OINFO.after.lead,items:T.items.concat(OINFO.items)};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;
+function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low cost':'Middle cost';const d=area==='ideal'?{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items}:bState==='now'?{title:pn+' · now',lead:'The tackroom and office today. '+OINFO.before.lead+' The tackroom has no separate model of today yet; Low cost is the closest.',items:T.items.concat(OINFO.items)}:{title:pn+' · design',lead:T.lead+' Office: '+OINFO.after.lead+' Tags show the status from the team feedback.',items:T.items.concat(OINFO.items)};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;
  const L=document.getElementById('iList');let k=0;L.innerHTML=d.items.map((it,i)=>`<li tabindex="0" data-i="${i}"><span class="tag t-${it[0]}">${it[0]}</span><span>${it[0]==='kept'||it[3]===0?'':'<b>'+(++k)+'.</b> '}${it[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></li>`).join('');
  L.querySelectorAll('li').forEach(li=>{const go=()=>{const f=d.items[+li.dataset.i][2];fly(f.p,f.t)};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
  // hotspots: one per main change (not the things that stay); click to zoom in
