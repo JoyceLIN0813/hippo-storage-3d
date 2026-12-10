@@ -1078,28 +1078,55 @@ function loop(now){requestAnimationFrame(loop);
   if(k>=1){anims.splice(i,1);if(a.hide){a.g.visible=false;a.g.userData.leaving=false}a.g.scale.set(1,1,1)}}
  if(fl){const k=reduce?1:Math.min(1,(now-fl.s)/900),e=ease(k);camera.position.lerpVectors(fl.p0,fl.p1,e);controls.target.lerpVectors(fl.t0,fl.t1,e);if(k>=1)fl=null}
  oTick(now);iTick(now);controls.update();wallTick();hotTick();renderer.render(scene,camera)}
-/* ---------- tackroom today: the 3D scan (Now) ---------- */
-// everything inside the tackroom except its shell (walls, floor, doors) moves into one group, so the scan can take its place
-const designTack=new THREE.Group();designTack.userData.label='';scene.add(designTack);
-{const keep=new Set([room,ceiling,bld,labelsG,idealG,designTack]);const bx=new THREE.Box3();
- const offAnim=new Set(OI);const hasOff=o=>{let f=false;o.traverse(c=>{if(offAnim.has(c))f=true});return f};
- [...scene.children].forEach(o=>{if(keep.has(o)||o.isLight||o.isCamera||hasOff(o))return;if(/^Door/.test(o.userData.label||''))return;
-  bx.setFromObject(o);if(bx.isEmpty())return;const c=bx.getCenter(new THREE.Vector3());
-  if(c.x>-0.05&&c.x<W+0.05&&c.z>-0.05&&c.z<L+0.05&&bx.max.y-bx.min.y>0.03)designTack.attach(o)})
- if(/dbg/.test(location.search)){const d=document.createElement('pre');d.id='dbg';d.style.cssText='position:fixed;left:0;bottom:0;z-index:9;background:#fff;font-size:10px;max-height:40vh;overflow:auto';d.textContent=designTack.children.map(o=>{const b=new THREE.Box3().setFromObject(o);return (o.userData.label||o.type)+' | '+b.min.toArray().map(v=>v.toFixed(2))+' .. '+b.max.toArray().map(v=>v.toFixed(2))}).join('\n');document.body.appendChild(d)}}
-const SCAN=[{"m": "Material_0", "nv": 8415, "ni": 41529}, {"m": "Material_1", "nv": 9551, "ni": 47154}, {"m": "Material_2", "nv": 12083, "ni": 58743}, {"m": "Material_3", "nv": 14106, "ni": 62904}, {"m": "Material_4", "nv": 6760, "ni": 28086}, {"m": "Material_5", "nv": 3069, "ni": 11382}, {"m": "Material_6", "nv": 3921, "ni": 11673}, {"m": "Material_7", "nv": 2361, "ni": 3453}];
-function loadScan(){if(scanG||scanLoading)return;scanLoading=true;syncModeButtons();
- fetch('scan/tackroom_now.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{const bs=atob(j.b64),u8=new Uint8Array(bs.length);for(let i=0;i<bs.length;i++)u8[i]=bs.charCodeAt(i);const buf=u8.buffer;
-  const g=new THREE.Group();g.userData.label='Tackroom today · 3D scan';const tl=new THREE.TextureLoader();let off=0;
-  SCAN.forEach(s=>{const pq=new Uint16Array(buf,off,s.nv*3);off+=s.nv*6;const uq=new Uint16Array(buf,off,s.nv*2);off+=s.nv*4;
-   const ix=new Uint16Array(buf,off,s.ni);off+=s.ni*2+(s.ni%2?2:0);
-   const pos=new Float32Array(s.nv*3);for(let i=0;i<pos.length;i++)pos[i]=pq[i]/65535*7-0.5;
-   const uv=new Float32Array(s.nv*2);for(let i=0;i<uv.length;i++)uv[i]=uq[i]/65535;
-   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(new THREE.BufferAttribute(ix,1));geo.computeBoundingSphere();
-   const tx=tl.load('scan/'+s.m+'.jpg',()=>{});tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;
-   const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tx,side:THREE.DoubleSide,toneMapped:false}));m.userData.label='Tackroom today · 3D scan';g.add(m)});
-  scene.add(g);scanG=g;scanLoading=false;updateNow();syncModeButtons()}).catch(e=>{scanLoading=false;console.warn('scan',e);syncModeButtons()})}
-function updateNow(){const on=area==='bld'&&bState==='now';if(on)loadScan();designTack.visible=!(on&&scanG);if(scanG)scanG.visible=on}
+/* ---------- tackroom NOW: as it is today, modelled in the same style ---------- */
+// design-only things (new shelf, pegboard, blanket rail, saddles on the tack wall, small trolley, 3 racks) hide in Now
+const dOnly=new THREE.Group();dOnly.userData.label='';scene.add(dOnly);[nshelf,peg,rail,sad,trol,low].forEach(o=>dOnly.attach(o));
+const nowG=grp('');nowG.visible=false;
+// four rolling tack racks on the tack wall
+function rackNow(z0,i){const g=grp(`Rolling tack rack ${i+1} · today there are four`,nowG);const w=0.6;
+ for(const z of[z0,z0+w-0.018]){const s=mk(sideGeo,M.oakDS,W-0.01,0.1,z,g);s.scale.x=-1}
+ bb(W-0.56,0.1,z0,W-0.01,0.12,z0+w,M.oak,g);bb(W-0.03,0.1,z0,W-0.012,2.0,z0+w,M.oakV,g);
+ for(const dx of[0.08,0.48])for(const dz of[0.06,w-0.06]){mk(new THREE.CylinderGeometry(0.035,0.035,0.03,16),M.grey,W-dx,0.045,z0+dz,g).rotation.x=Math.PI/2;bb(W-dx-0.02,0.06,z0+dz-0.02,W-dx+0.02,0.1,z0+dz+0.02,M.grey,g)}
+ // plastic boxes with clothes on top of each rack
+ const bx=grp('Boxes with clothes on top of the rack',g);bb(W-0.5,2.0,z0+0.02,W-0.01,2.02,z0+w-0.02,M.oak,bx);
+ [[0.03,0x3e7fb8],[0.31,0xdde6ee]].forEach(([dz,c])=>{bb(W-0.46,2.02,z0+dz,W-0.06,2.24,z0+dz+0.26,S({color:c,transparent:c===0xdde6ee,opacity:c===0xdde6ee?.6:1,roughness:.3}),bx);bb(W-0.42,2.04,z0+dz+0.03,W-0.1,2.18,z0+dz+0.23,S({map:quilt(['#8d2e29','#2a5c4f','#5a3d63','#c4a37a'][(i+dz*10|0)%4])}),bx)});
+ return g}
+[1.15,1.75,2.35,2.95].forEach((z,i)=>rackNow(z,i));
+[[0.2,'Luna','girth'],[0.5,'Jim','grab'],[0.8,'Thor','girth'],[1.1,'Coco','grab'],[1.4,'Silke','girth'],[1.75,'Jim','girth'],[2.05,'Thor','grab']].forEach(([dz,h,k])=>{const s=tackSet(nowG,h,k);s.position.set(W-0.03,1.62,1.15+dz)});
+for(let i=0;i<4;i++){const q=S({map:quilt(['#25324d','#34363b','#2a5c4f','#8d2e29'][i])});bb(W-0.5,0.14,1.2+i*0.6,W-0.06,0.5,1.7+i*0.6,q,nowG)}
+// small boxes next to the racks (back-corner side)
+{const g=grp('Small boxes next to the racks',nowG);[[0,0.3,0x9fb7c9],[0.3,0.25,0xc4a37a],[0.55,0.22,0x3e7fb8]].forEach(([y,h,c],k)=>bb(W-0.42,y,0.72+(k%2)*0.04,W-0.04,y+h,1.1,S({color:c,roughness:.6}),g));bb(W-0.38,0.77,0.8,W-0.1,0.95,1.05,M.card,g)}
+// saddles in the middle of the back wall
+{const g=grp('Saddles on a rack in the middle of the back wall',nowG);const sx=1.2;
+ bb(sx-0.05,0.95,0.004,sx+0.05,2.12,0.04,M.black,g);
+ [1.95,1.62,1.29].forEach((y,i)=>{bb(sx-0.02,y-0.03,0.04,sx+0.02,y-0.005,0.55,M.black,g);const s=saddle(g,y,i%2);s.position.set(sx,y,0.32);s.rotation.y=Math.PI/2});
+ bb(sx-0.22,0.7,0.06,sx+0.22,1.0,0.5,S({map:quilt('#3a4552')}),g)}
+// rack with bridles and feed on the same wall
+{const g=grp('Rack on the back wall · bridles and feed',nowG);
+ bb(1.62,0.9,0.003,2.32,2.05,0.025,M.oakV,g);
+ [[1.75,'Silke'],[1.97,'Luna'],[2.19,'Coco']].forEach(([x,h])=>{const t=tackSet(g,h,'halter');t.position.set(x,1.78,0.025);t.rotation.y=Math.PI/2});
+ for(const [x,c,lab] of[[1.78,0x6b7c4a,'Feed'],[2.16,0x9a6a3a,'Feed']]){mk(new THREE.CylinderGeometry(0.17,0.16,0.62,24),S({color:c,roughness:.6}),x,0.31,0.24,g);mk(new THREE.CylinderGeometry(0.18,0.18,0.04,24),S({color:0x2b2b2b,roughness:.5}),x,0.64,0.24,g)}
+ bb(1.62,0.66,0.06,2.32,0.69,0.4,M.oak,g)}
+// on the table: seat wedges, thigh pads, riding support vests
+{const g=grp('On the table · seat wedges, thigh pads, riding support vests',nowG);
+ [[0.45,0.2,'#2f5f8c'],[0.8,0.2,'#c4322a'],[0.45,0.45,'#2a5c4f']].forEach(([z,dx,c],k)=>{const w=mk(new THREE.CylinderGeometry(0.11,0.11,0.3,3),S({color:new THREE.Color(c),roughness:.5}),0.33,1.0+(k>1?0.16:0),z,g);w.rotation.set(0,0,Math.PI/2)});
+ for(let k=0;k<4;k++)bb(0.1,0.93+k*0.055,1.15,0.52,0.98+k*0.055,1.5,S({map:quilt(['#2b3c5a','#4b4f57','#2b3c5a','#5a3d63'][k])}),g);
+ for(let k=0;k<2;k++){const v=new THREE.Group();v.position.set(0.32,0.95+k*0.13,1.82);g.add(v);const vm=S({color:k?0x3e7fb8:0xe8742a,roughness:.7});
+  bb(-0.22,0,-0.2,0.22,0.1,0.2,vm,v);bb(-0.1,0.1,-0.08,0.1,0.12,0.08,M.black,v);bb(-0.2,0.06,-0.205,0.2,0.08,-0.2,M.black,v);bb(-0.2,0.06,0.2,0.2,0.08,0.205,M.black,v)}}
+// two blanket trolleys in the middle of the room
+function blanketCart(x,z,rot,cols){const g=grp('Blanket trolley · full of rugs, in the middle of the room',nowG);g.position.set(x,0,z);g.rotation.y=rot;
+ const fr=S({color:0x9da3a8,roughness:.3,metalness:.8}),Lc=0.95,Wc=0.5,Hc=1.25;
+ for(const sx of[-1,1])for(const sz of[-1,1]){mk(new THREE.CylinderGeometry(0.012,0.012,Hc-0.1,8),fr,sx*Wc/2,0.1+(Hc-0.1)/2,sz*Lc/2,g);mk(new THREE.CylinderGeometry(0.04,0.04,0.03,14),M.black,sx*Wc/2,0.04,sz*Lc/2,g).rotation.z=Math.PI/2}
+ for(const sx of[-1,1]){const b=mk(new THREE.CylinderGeometry(0.013,0.013,Lc,8),fr,sx*Wc/2,Hc,0,g);b.rotation.x=Math.PI/2;const b2=mk(new THREE.CylinderGeometry(0.012,0.012,Lc,8),fr,sx*Wc/2,0.12,0,g);b2.rotation.x=Math.PI/2}
+ cols.forEach((c,i)=>{const q=S({map:quilt(c)}),zz=-Lc/2+0.12+i*(Lc-0.24)/(cols.length-1),sx=i%2?1:-1,y0=0.35+(i%3)*0.05;
+  bb(sx*Wc/2-0.03,y0,zz-0.13,sx*Wc/2+0.03,Hc+0.02,zz+0.13,q,g);bb(-Wc/2,Hc-0.01,zz-0.13,Wc/2,Hc+0.05,zz+0.13,q,g)});return g}
+blanketCart(1.05,1.75,0.08,['#25324d','#8d2e29','#2a5c4f','#34363b','#5a3d63']);
+blanketCart(1.45,2.95,-0.12,['#2a5c4f','#25324d','#6b2a2a','#3a4552','#8d2e29']);
+// two crates of drinks next to the tall cabinet
+{const g=grp('Two crates of drinks next to the tall cabinet',nowG);
+ [[0,0xc4322a,0x3b1a12],[0.3,0x2f6fb0,0xcfe3f2]].forEach(([y,c,b])=>{bb(0.64,y,2.85,1.0,y+0.28,3.25,S({color:c,roughness:.5}),g);
+  for(let a=0;a<4;a++)for(let k=0;k<3;k++)mk(new THREE.CylinderGeometry(0.032,0.032,0.26,10),S({color:b,roughness:.15,transparent:b===0xcfe3f2,opacity:b===0xcfe3f2?.7:1}),0.69+a*0.087,y+0.15,2.92+k*0.12,g)})}
+function updateNow(){const on=area==='bld'&&bState==='now';nowG.visible=on;dOnly.visible=!on}
 applyVis(true);oApply('before',true);iApply('today',true);renderInfo();updateNow();
 document.getElementById('load').remove();
 requestAnimationFrame(loop);
