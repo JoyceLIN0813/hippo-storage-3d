@@ -43,7 +43,13 @@ h1{font-size:22px;line-height:1.1;margin:0 0 2px;font-weight:700}
 .sub2 button:hover{border-color:var(--ink)}
 .sub2 button[aria-pressed=true]{border:2px solid var(--ink)}
 .sub2 button:focus-visible{outline:2px solid var(--oak);outline-offset:2px}
-.nowrow{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--mute)}
+.sw{display:flex;align-items:center;gap:10px;margin-top:10px;cursor:pointer;font-size:15px;font-weight:600;min-height:40px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw .trk{flex:none;width:44px;height:26px;border-radius:999px;background:light-dark(#d8d1c5,#3a352f);position:relative;transition:background .2s}
+.sw .trk::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}
+.sw input:checked+.trk{background:var(--acc)}.sw input:checked+.trk::after{transform:translateX(18px)}
+.sw input:focus-visible+.trk{outline:2px solid var(--oak);outline-offset:2px}
+.sw small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
 .seg.small{flex:1}.seg.small button{min-height:34px;font-size:13px}
 .seg button:focus-visible,.views button:focus-visible,.chg li:focus-visible{outline:2px solid var(--oak);outline-offset:2px}
 .views{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
@@ -81,7 +87,7 @@ h3{font-size:13px;margin:0 0 6px;color:var(--mute);font-weight:600}
   <div class="hd"><h1>Hippo Storage</h1><button class="mini" data-card="ctl" aria-label="Minimise controls" title="Minimise">−</button></div>
   <div class="body">
   <div class="seg area" role="group" aria-label="Plan"><button id="pLow" aria-pressed="true">Low cost</button><button id="pMid" aria-pressed="false">Middle cost</button><button id="pIdeal" aria-pressed="false">Ideal</button></div>
-  <div class="nowrow" id="nowRow"><span>Show</span><div class="seg small" role="group" aria-label="Now or design"><button id="nNow" aria-pressed="false">Now</button><button id="nDes" aria-pressed="true">Design</button></div></div>
+  <label class="sw" id="nowRow"><input type="checkbox" id="nowT" role="switch"><span class="trk" aria-hidden="true"></span><span class="swl">Now <small id="nowHint">show today instead of the design</small></span></label>
   <div class="views" id="views" aria-label="Camera views"></div>
 
   </div>
@@ -988,11 +994,11 @@ function showGroup(g,on){if(on===g.visible&&!g.userData.leaving)return;
 function applyVis(instant){const ghostOn=true;
  modal.forEach(g=>{const m=g.userData.mode;const on=m===mode||(m==='midGhost'&&mode==='mid'&&ghostOn);if(instant){g.visible=on}else showGroup(g,on)});
  tags.forEach(t=>t.visible=true)}
+// bState: the Now switch, shared by low cost, middle cost and ideal
 let area='bld',plan='low',bState='design';const $=id=>document.getElementById(id);
 function syncModeButtons(){const p=area==='ideal'?'ideal':plan;
  $('pLow').setAttribute('aria-pressed',p==='low');$('pMid').setAttribute('aria-pressed',p==='mid');$('pIdeal').setAttribute('aria-pressed',p==='ideal');
- $('nDes').textContent=area==='ideal'?'Ideal':'Design';
- const now=area==='ideal'?iState==='today':bState==='now';$('nNow').setAttribute('aria-pressed',now);$('nDes').setAttribute('aria-pressed',!now)}
+ $('nowT').checked=bState==='now';$('nowHint').textContent=bState==='now'?'showing today':'show today instead of the '+(area==='ideal'?'ideal':'design')}
 // low / middle cost: the tackroom and the office together. Now = the office today, the tackroom as in low cost (no separate model of today yet)
 function applyPlan(){const m=bState==='now'?'low':plan;if(m!==mode){mode=m;applyVis(false)}const o=bState==='now'?'before':'after';if(o!==oState)oApply(o,false);syncModeButtons();renderInfo()}
 function setMode(m){mode=m;syncModeButtons();applyVis(false);renderInfo()}
@@ -1023,14 +1029,13 @@ camera.position.set(...VIEWS.bover.p);controls.target.set(...VIEWS.bover.t);
 /* ---------- UI wiring ---------- */
 $('pLow').onclick=()=>{plan='low';setArea('bld');applyPlan()};
 $('pMid').onclick=()=>{plan='mid';setArea('bld');applyPlan()};
-$('pIdeal').onclick=()=>setArea('ideal');
-$('nNow').onclick=()=>{if(area==='ideal')setIdeal('today');else{bState='now';applyPlan()}};
-$('nDes').onclick=()=>{if(area==='ideal')setIdeal('ideal');else{bState='design';applyPlan()}};
+$('pIdeal').onclick=()=>{setArea('ideal');setIdeal(bState==='now'?'today':'ideal');syncModeButtons()};
+$('nowT').onchange=e=>{bState=e.target.checked?'now':'design';if(area==='ideal'){setIdeal(bState==='now'?'today':'ideal');syncModeButtons()}else applyPlan()};
 ceiling.visible=false;
 syncModeButtons();
 document.querySelectorAll('.mini').forEach(b=>b.onclick=()=>{const c=document.getElementById(b.dataset.card);const m=c.classList.toggle('min');b.textContent=m?'+':'−';b.title=m?'Expand':'Minimise'});
 if(innerWidth<760){const b=document.querySelector('.mini[data-card=info]');b.click()}
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='1')$('nNow').click();if(e.key==='2')$('nDes').click()});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='n'||e.key==='N')$('nowT').click()});
 
 /* ---------- hover labels ---------- */
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),tip=document.getElementById('tip');let lastMove=0;
