@@ -124,8 +124,8 @@ const HORSES=[['Luna','#c39bff'],['Jim','#5ab4ff'],['Thor','#ff6b5e'],['Coco','#
 
 const INFO={
  low:{title:'Low cost',lead:'As few changes as possible: keep almost everything, add three small things. No building work.',items:[
-  ['keep','Small shelf in the left corner, above the washing machine. The repair man checked: still enough room for repairs. Short people cannot reach it easily, so only for things they rarely use',{p:[1.3,1.6,1.6],t:[0.3,1.75,0]}],
-  ['change','Things on the table move to the new shelf. Check how much the shelf can hold and the reach height, and find a new place for the shoes',{p:[1.6,1.6,2.3],t:[0.3,0.95,1.4]}],
+  ['keep','Small shelf in the left corner, above the washing machine. The repair man checked: still enough room for repairs. Short people cannot reach it easily, so only for things they rarely use',{p:[1.35,1.55,1.75],t:[0.5,1.5,0]},'own'],
+  ['change','Things on the table move to the new shelf. Check how much the shelf can hold and the reach height, and find a new place for the shoes',{p:[1.6,1.6,2.3],t:[0.3,0.95,1.4]},0],
   ['keep','Saddles move to the right corner, next to the washing machine',{p:[0.8,1.5,2.1],t:[2.3,1.4,0.85]}],
   ['adjust','Pegboard with hooks for ropes. Plan hooks for wide items and room for all equipment; check IKEA pegboards and hooks',{p:[1.3,1.45,2.0],t:[1.3,1.3,0]}],
   ['keep','A small trolley replaces the big trolley',{p:[0.4,1.5,4.4],t:[1.35,0.6,3.25]}],
@@ -140,10 +140,10 @@ const INFO={
 const OINFO={before:{title:'Office · before',lead:'Today: files in a tall shelf, large boxes and cardboard on the floor, and a desk by the window that nobody uses.'},
  after:{title:'Office · after',lead:'Same room and furniture: the unused desk becomes a shelf, files move under the desks, the floor is clear and the waiting area feels calmer.'},
  items:[
-  ['keep','Blue boxes removed: what is in them moves to the new six-cube shelf',{p:[-0.4,1.7,8.0],t:[0.0,0.5,9.6]}],
+  ['keep','Blue boxes removed: what is in them moves to the new six-cube shelf',{p:[-0.4,1.7,8.0],t:[0.0,0.5,9.6]},0],
   ['keep','The unused office table is upcycled into a six-cube shelf; its top is used as storage, like the table',{p:[0.6,2.2,7.4],t:[-0.6,0.5,9.5]}],
   ['keep','The small drawer cabinet next to the table moves to where the blue boxes stood',{p:[-0.6,1.6,8.0],t:[0.9,0.4,9.75]}],
-  ['adjust','Tall white shelf with files removed. First clear out what they do not use, then find a way to keep folders in the trolleys',{p:[0.2,1.6,8.2],t:[1.75,0.9,5.2]}],
+  ['adjust','Tall white shelf with files removed. First clear out what they do not use, then find a way to keep folders in the trolleys',{p:[0.2,1.6,8.2],t:[1.75,0.9,5.2]},0],
   ['adjust','A three-tier rolling cart under the desks, one per therapist. Measure the files and folders and pick a size that holds them and fits under the desks (70.5 cm high, 52 cm wide)',{p:[-0.4,1.6,9.4],t:[-2.7,0.4,7.3]}],
   ['new','Wall-hung cabinet high on the photo wall: closed storage that takes no floor space',{p:[0.4,1.9,8.2],t:[0.85,2.2,4.935]}]]};
 const IINFO={today:{title:'Ideal · today',lead:'How it works now: saddles, racks, a tall cabinet, the washing machine and the worktop share one small tackroom, and part of the space is used by the technical staff.'},
@@ -1009,7 +1009,7 @@ function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low cost':'Middle cost
  // hotspots: one per main change (not the things that stay); click to zoom in
  const H=$('hots');H.innerHTML='';HOTS.length=0;let n=0;
  d.items.forEach(it=>{if(it[0]==='kept'||it[3]===0)return;const b=document.createElement('button');b.className='hs';b.textContent=++n;b.title=it[1];b.setAttribute('aria-label','Zoom in: '+it[1]);
-  b.onclick=()=>{const T=new THREE.Vector3(...it[2].t),dv=camera.position.clone().sub(T);dv.y=0;if(dv.lengthSq()<1e-4)dv.set(-1,0,0);dv.normalize().multiplyScalar(1.5);const P=T.clone().add(dv);P.y=Math.max(T.y+2.3,2.85);fly(P.toArray(),it[2].t)};H.appendChild(b);HOTS.push({b,v:new THREE.Vector3(...it[2].t)})})}
+  b.onclick=()=>{if(it[3]==='own'){fly(it[2].p,it[2].t);return}const T=new THREE.Vector3(...it[2].t),dv=camera.position.clone().sub(T);dv.y=0;if(dv.lengthSq()<1e-4)dv.set(-1,0,0);dv.normalize().multiplyScalar(1.5);const P=T.clone().add(dv);P.y=Math.max(T.y+2.3,2.85);fly(P.toArray(),it[2].t)};H.appendChild(b);HOTS.push({b,v:new THREE.Vector3(...it[2].t)})})}
 const HOTS=[],_hv=new THREE.Vector3();
 function hotTick(){const w=innerWidth,h=innerHeight;for(const o of HOTS){_hv.copy(o.v).project(camera);const vis=_hv.z<1&&Math.abs(_hv.x)<1.05&&Math.abs(_hv.y)<1.05;o.b.style.display=vis?'':'none';if(vis){o.b.style.left=((_hv.x+1)/2*w)+'px';o.b.style.top=((1-_hv.y)/2*h)+'px'}}}
 
