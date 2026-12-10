@@ -40,9 +40,9 @@ h1{font-size:22px;line-height:1.1;margin:0 0 2px;font-weight:700}
 .tk.off{display:none}
 #hots{position:fixed;inset:0;pointer-events:none;z-index:1}
 #ctl,#info{z-index:4}
-.hs{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;padding:0;background:#fffdf8;color:#1d1a16;box-shadow:0 0 0 2px #c99a5b,0 2px 8px #0004;cursor:pointer;pointer-events:auto;font:700 13px/30px system-ui,sans-serif;text-align:center}
-.hs::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid #c99a5b;opacity:0;animation:hsp 2.4s ease-out infinite}
-.hs:hover,.hs:focus-visible{background:#c99a5b;outline:none}
+.hs{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;padding:0;background:rgba(255,253,248,.45);color:rgba(29,26,22,.8);box-shadow:0 0 0 2px rgba(201,154,91,.6),0 2px 8px #0002;backdrop-filter:blur(2px);opacity:.8;transition:opacity .15s,background .15s;cursor:pointer;pointer-events:auto;font:700 13px/30px system-ui,sans-serif;text-align:center}
+.hs::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(201,154,91,.5);opacity:0;animation:hsp 2.4s ease-out infinite}
+.hs:hover,.hs:focus-visible{background:#c99a5b;color:#1d1a16;opacity:1;outline:none}
 @keyframes hsp{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){.hs::after{animation:none}}
 .sub2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
@@ -147,14 +147,14 @@ const OINFO={before:{title:'Office · before',lead:'Today: files in a tall shelf
   ['moved','Unused desk and drawer cabinet at the end of the window desk upcycled into a six-cube shelf',{p:[0.6,2.2,7.4],t:[-0.6,0.5,9.5]}],
   ['moved','Two blue crates by the chest emptied: children\'s clothes, gloves, blankets and small things go into labelled bins',{p:[-0.4,1.7,8.0],t:[0.0,0.5,9.6]}],
   ['moved','Grey drawer cabinet kept: it moves to where the blue crates stood',{p:[-0.6,1.6,8.0],t:[0.9,0.4,9.75]}],
-  ['new','Low six-cube shelf, desk height, where the unused desk stood: one labelled bin per kind of thing',{p:[-0.6,1.8,8.0],t:[-1.46,0.5,9.85]}],
+  ['new','Low six-cube shelf, desk height, where the unused desk stood: one labelled bin per kind of thing',{p:[-0.6,1.8,8.0],t:[-1.46,0.5,9.85]},0],
   ['kept','Yellow wooden chest stays against the door wall, play equipment on its lid',{p:[0.6,1.8,7.6],t:[1.9,0.8,9.77]}],
   ['moved','Tall white shelf removed: its files go into three-tier rolling carts tucked under the desks',{p:[-0.4,1.6,9.4],t:[-2.7,0.4,7.3]}],
-  ['removed','The wall by the glass is free again where the tall shelf stood',{p:[0.2,1.6,8.2],t:[1.75,0.9,5.2]}],
-  ['removed','Loose papers and piles cleared from the desks',{p:[-0.6,1.9,9.6],t:[-2.6,0.8,7.6]}],
-  ['moved','Meeting table stays by the photo wall, with room for chairs all around',{p:[-0.8,2.1,8.6],t:[0.6,0.6,6.2]}],
+  ['removed','The wall by the glass is free again where the tall shelf stood',{p:[0.2,1.6,8.2],t:[1.75,0.9,5.2]},0],
+  ['removed','Loose papers and piles cleared from the desks',{p:[-0.6,1.9,9.6],t:[-2.6,0.8,7.6]},0],
+  ['moved','Meeting table stays by the photo wall, with room for chairs all around',{p:[-0.8,2.1,8.6],t:[0.6,0.6,6.2]},0],
   ['new','Wall-hung cabinet high on the photo wall: closed storage that takes no floor space',{p:[0.4,1.9,8.2],t:[0.85,2.2,4.935]}],
-  ['new','Plants and a Hippo Therapy poster for a calmer waiting area',{p:[-0.2,1.6,7.6],t:[1.75,1.5,4.935]}]]};
+  ['new','Plants and a Hippo Therapy poster for a calmer waiting area',{p:[-0.2,1.6,7.6],t:[1.75,1.5,4.935]},0]]};
 const IINFO={today:{title:'Ideal · today',lead:'How it works now: saddles, racks, a tall cabinet, the washing machine and the worktop share one small tackroom, and part of the space is used by the technical staff.'},
  ideal:{title:'Ideal · option A',lead:'Option A from the riding centre (Rijhal plan): stables, storage, tackroom, grooming spot, WC and a horse training room move into a column at the end of the riding hall. The old rooms become changing room, shower and WC, and space goes back to the technical staff.'},
  items:[
@@ -1013,11 +1013,11 @@ function setMode(m){mode=m;syncModeButtons();applyVis(false);renderInfo()}
 function setIdeal(st){if(st===iState)return;iApply(st,false);syncModeButtons();renderInfo()}
 function setOffice(st){if(st===oState)return;oApply(st,false);syncModeButtons();renderInfo()}
 function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low cost':'Middle cost';const d=area==='ideal'?{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items}:bState==='now'?{title:pn+' · now',lead:'The tackroom and office today. '+OINFO.before.lead+' The tackroom has no separate model of today yet; Low cost is the closest.',items:T.items.concat(OINFO.items)}:{title:pn+' · design',lead:T.lead+' Office: '+OINFO.after.lead,items:T.items.concat(OINFO.items)};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;
- const L=document.getElementById('iList');let k=0;L.innerHTML=d.items.map((it,i)=>`<li tabindex="0" data-i="${i}"><span class="tag t-${it[0]}">${it[0]}</span><span>${it[0]==='kept'?'':'<b>'+(++k)+'.</b> '}${it[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></li>`).join('');
+ const L=document.getElementById('iList');let k=0;L.innerHTML=d.items.map((it,i)=>`<li tabindex="0" data-i="${i}"><span class="tag t-${it[0]}">${it[0]}</span><span>${it[0]==='kept'||it[3]===0?'':'<b>'+(++k)+'.</b> '}${it[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></li>`).join('');
  L.querySelectorAll('li').forEach(li=>{const go=()=>{const f=d.items[+li.dataset.i][2];fly(f.p,f.t)};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
  // hotspots: one per main change (not the things that stay); click to zoom in
  const H=$('hots');H.innerHTML='';HOTS.length=0;let n=0;
- d.items.forEach(it=>{if(it[0]==='kept')return;const b=document.createElement('button');b.className='hs';b.textContent=++n;b.title=it[1];b.setAttribute('aria-label','Zoom in: '+it[1]);
+ d.items.forEach(it=>{if(it[0]==='kept'||it[3]===0)return;const b=document.createElement('button');b.className='hs';b.textContent=++n;b.title=it[1];b.setAttribute('aria-label','Zoom in: '+it[1]);
   b.onclick=()=>{const T=new THREE.Vector3(...it[2].t),dv=camera.position.clone().sub(T);dv.y=0;if(dv.lengthSq()<1e-4)dv.set(-1,0,0);dv.normalize().multiplyScalar(1.5);const P=T.clone().add(dv);P.y=Math.max(T.y+2.3,2.85);fly(P.toArray(),it[2].t)};H.appendChild(b);HOTS.push({b,v:new THREE.Vector3(...it[2].t)})})}
 const HOTS=[],_hv=new THREE.Vector3();
 function hotTick(){const w=innerWidth,h=innerHeight;for(const o of HOTS){_hv.copy(o.v).project(camera);const vis=_hv.z<1&&Math.abs(_hv.x)<1.05&&Math.abs(_hv.y)<1.05;o.b.style.display=vis?'':'none';if(vis){o.b.style.left=((_hv.x+1)/2*w)+'px';o.b.style.top=((1-_hv.y)/2*h)+'px'}}}
