@@ -43,7 +43,7 @@ button,input{font:inherit;color:inherit}
 #planBar .views{display:none}#ctl.min .hd{margin-bottom:0}
 .card.min{width:auto;padding:12px 12px 12px 16px}.card.min .hd{align-items:center}#ctl.min .hd{gap:16px}
 #info.min{padding:5px;border-radius:50%;width:auto;max-height:none;overflow:visible}#info.min h2{display:none}#info.min .hd{gap:0}
-.mini.ibtn{border-radius:50%;font:italic 700 18px/1 Georgia,serif;background:var(--card);color:var(--ink);border-color:var(--line)}.mini.ibtn:hover{border-color:#2f856a;color:#2f856a;background:rgba(47,133,106,.08)}.card.min .body{display:none}.card.min h1{margin:0}
+.mini.ibtn{border-radius:50%;font:italic 700 18px/1 Georgia,serif;background:var(--card);color:var(--ink);border:0}.mini.ibtn:hover{border-color:#2f856a;color:#2f856a;background:rgba(47,133,106,.08)}.card.min .body{display:none}.card.min h1{margin:0}
 h1{font-size:22px;line-height:1.1;margin:0 0 2px;font-weight:700}
 .sub{color:var(--mute);font-size:13px;margin:0 0 12px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:light-dark(#e6e0d6,#2c2823);border-radius:10px;padding:4px;gap:4px}
@@ -1078,7 +1078,7 @@ $('planR').onchange=e=>{planDrag=false;e.target.value=Math.round(+e.target.value
 ceiling.visible=false;
 syncModeButtons();
 document.querySelectorAll('.mini').forEach(b=>b.onclick=()=>{const c=document.getElementById(b.dataset.card),inf=b.dataset.card==='info';const m=c.classList.toggle('min');b.textContent=m?(inf?'i':'+'):'−';b.classList.toggle('ibtn',m&&inf);b.title=m?(inf?'Show the list of changes':'Expand'):'Minimise';b.setAttribute('aria-label',b.title)});
-if(innerWidth<760||innerHeight<500){const b=document.querySelector('.mini[data-card=info]');b.click()}
+{const b=document.querySelector('.mini[data-card=info]');b.click()}
 {const av=$('avatar'),tg=()=>document.body.classList.toggle('pills');av.onclick=tg;av.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}}}
 
 
