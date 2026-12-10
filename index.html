@@ -124,7 +124,7 @@ const HORSES=[['Luna','#c39bff'],['Jim','#5ab4ff'],['Thor','#ff6b5e'],['Coco','#
 
 const INFO={
  low:{title:'Low cost',lead:'As few changes as possible: keep almost everything, add three small things. No building work.',items:[
-  ['check','Small shelf in the left corner, above the washing machine. Check there is still room for repairs; short people cannot reach it easily, so only for things they rarely use',{p:[1.3,1.6,1.6],t:[0.3,1.75,0]}],
+  ['keep','Small shelf in the left corner, above the washing machine. The repair man checked: still enough room for repairs. Short people cannot reach it easily, so only for things they rarely use',{p:[1.3,1.6,1.6],t:[0.3,1.75,0]}],
   ['change','Things on the table move to the new shelf. Check how much the shelf can hold and the reach height, and find a new place for the shoes',{p:[1.6,1.6,2.3],t:[0.3,0.95,1.4]}],
   ['keep','Saddles move to the right corner, next to the washing machine',{p:[0.8,1.5,2.1],t:[2.3,1.4,0.85]}],
   ['adjust','Pegboard with hooks for ropes. Plan hooks for wide items and room for all equipment; check IKEA pegboards and hooks',{p:[1.3,1.45,2.0],t:[1.3,1.3,0]}],
@@ -1003,7 +1003,7 @@ function applyPlan(){const m=bState==='now'?'low':plan;if(m!==mode){mode=m;apply
 function setMode(m){mode=m;syncModeButtons();applyVis(false);renderInfo()}
 function setIdeal(st){if(st===iState)return;iApply(st,false);syncModeButtons();renderInfo()}
 function setOffice(st){if(st===oState)return;oApply(st,false);syncModeButtons();renderInfo()}
-function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low cost':'Middle cost';const d=area==='ideal'?{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items}:bState==='now'?{title:pn+' · now',lead:'The tackroom and office today. '+OINFO.before.lead+' The tackroom has no separate model of today yet; Low cost is the closest.',items:T.items.concat(OINFO.items)}:{title:pn+' · design',lead:T.lead+' Office: '+OINFO.after.lead+' Tags show the status from the team feedback.',items:T.items.concat(OINFO.items)};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;
+function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low cost':'Middle cost';const d=area==='ideal'?{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items}:bState==='now'?{title:pn+' · now',lead:'The tackroom and office today. '+OINFO.before.lead+' The tackroom has no separate model of today yet; Low cost is the closest.',items:T.items.concat(OINFO.items)}:{title:pn+' · design',lead:T.lead+' Office: '+OINFO.after.lead+' Tags show the status from the team feedback. All changes were checked with the repair man: all OK.',items:T.items.concat(OINFO.items)};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;
  const L=document.getElementById('iList');let k=0;L.innerHTML=d.items.map((it,i)=>`<li tabindex="0" data-i="${i}"><span class="tag t-${it[0]}">${it[0]}</span><span>${it[0]==='kept'||it[3]===0?'':'<b>'+(++k)+'.</b> '}${it[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></li>`).join('');
  L.querySelectorAll('li').forEach(li=>{const go=()=>{const f=d.items[+li.dataset.i][2];fly(f.p,f.t)};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
  // hotspots: one per main change (not the things that stay); click to zoom in
