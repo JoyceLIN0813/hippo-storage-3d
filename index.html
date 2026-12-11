@@ -152,6 +152,13 @@ h3{font-size:13px;margin:0 0 6px;color:var(--mute);font-weight:600}
  #planBar .ticks button:nth-child(1){top:calc(100% - 16px)}#planBar .ticks button:nth-child(2){top:calc(16px + (100% - 32px)*2/3)}#planBar .ticks button:nth-child(3){top:calc(16px + (100% - 32px)/3)}#planBar .ticks button:nth-child(4){top:16px}
  #pThumb{left:50%;width:76px;height:32px;border-radius:18px}
 }
+
+/* glass look shared with the slider: info icon and hotspots */
+#info.min{background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.75);box-shadow:0 4px 18px rgba(30,70,50,.07),inset 0 1px 0 rgba(255,255,255,.85);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);padding:4px}
+#info.min .mini.ibtn{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 6px rgba(47,133,106,.10),inset 0 1px 1px #fff;color:#2f856a;backdrop-filter:blur(6px) saturate(1.8);-webkit-backdrop-filter:blur(6px) saturate(1.8)}
+#info.min .mini.ibtn:hover{background:#2f856a;color:#fff;border-color:rgba(255,255,255,.95)}
+.hs{background:rgba(255,255,255,.5);color:#2f856a;font-weight:800;box-shadow:0 0 0 1.5px rgba(47,133,106,.55),0 1px 6px rgba(47,133,106,.14),inset 0 1px 1px #fff;border:1px solid rgba(255,255,255,.9);line-height:28px;backdrop-filter:blur(6px) saturate(1.8);-webkit-backdrop-filter:blur(6px) saturate(1.8);opacity:.92}
+.hs:hover,.hs:focus-visible{background:#2f856a;color:#fff}
 </style>
 <div id="stage"></div>
 <div id="load">Loading the building…</div>
