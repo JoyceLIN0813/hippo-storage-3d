@@ -1139,7 +1139,7 @@ const NSAD=[];{const g=grp('Saddles on a rack in the middle of the back wall',no
    c.fillStyle=col;c.fillRect(0,0,cw,44);c.fillRect(0,ch-20,cw,20);c.fillStyle='#fff';c.font='bold 19px sans-serif';c.textAlign='center';c.fillText(brand,cw/2,29);
    c.fillStyle=col;c.font='bold 15px sans-serif';c.fillText('HORSE FEED',cw/2,86);c.font='bold 22px sans-serif';c.fillText('20 kg',cw/2,120)});
   const side=S({color:0xe6dfcd,roughness:.9}),front=S({map:t,roughness:.85});
-  const q=new THREE.Group();q.position.set(x,y,z);q.rotation.set(-Math.PI/2,0,ry+Math.PI);sk.add(q);mk(geo,[side,side,side,side,front,front],0,0,0,q);
+  const q=new THREE.Group();q.position.set(x,y,z);q.rotation.set(-Math.PI/2,0,ry);sk.add(q);mk(geo,[side,side,side,side,front,front],0,0,0,q);
   for(const s of[-1,1])bb(-w/2,s*h/2-0.012,-0.008,w/2,s*h/2+0.012,0.008,S({color:0xd8cfb8,roughness:.9}),q)};
  feedBag(1.97,0.21,0.29,0.05,'#3f7a3a','MUESLI');feedBag(1.96,0.41,0.28,-0.08,'#b0552e','PELLETS');feedBag(1.98,0.61,0.29,0.1,'#3f7a3a','MUESLI')}
 // on the table: seat wedges, thigh pads, riding support vests
