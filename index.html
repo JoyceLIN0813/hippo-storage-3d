@@ -1109,7 +1109,7 @@ const VLIST={bld:[['bover','Overview'],['over','Tackroom'],['oover','Office'],['
 let fl=null;
 function fly(p,t){fl={p0:camera.position.clone(),t0:controls.target.clone(),p1:new THREE.Vector3(...p),t1:new THREE.Vector3(...t),s:performance.now()}}
 function renderViews(){const v=document.getElementById('views');v.innerHTML=VLIST[area].map(([k,t])=>`<button data-v="${k}">${t}</button>`).join('');
- v.querySelectorAll('button').forEach(b=>b.onclick=()=>{const w=VIEWS[b.dataset.v];fly(w.p,w.t);})}
+ v.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.v,w=(k==='oover'&&area==='bld'&&bState!=='now'&&plan==='mid')?{p:[1.35,3.3,6.45],t:[-1.35,0.82,9.4]}:VIEWS[k];fly(w.p,w.t);})}
 function setArea(a){if(a===area)return;area=a;if(typeof updateNow==='function')updateNow();
  idealG.visible=a==='ideal';sun.visible=a==='ideal';if(a!=='ideal'&&iState!=='today')iApply('today',true);
  document.querySelectorAll('.tk').forEach(l=>l.classList.toggle('off',a!=='bld'));syncModeButtons();renderViews();renderInfo();const w=VIEWS[{bld:'bover',ideal:'iover'}[a]];fly(w.p,w.t)}
