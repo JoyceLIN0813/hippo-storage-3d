@@ -1116,9 +1116,6 @@ function rackNow(z0,i){const g=grp(`Rolling tack rack ${i+1} · today there are 
  for(const z of[z0,z0+w-0.018]){const s=mk(sideGeo,M.oakDS,W-0.01,0.1,z,g);s.scale.x=-1}
  bb(W-0.56,0.1,z0,W-0.01,0.12,z0+w,M.oak,g);bb(W-0.03,0.1,z0,W-0.012,2.0,z0+w,M.oakV,g);
  for(const dx of[0.08,0.48])for(const dz of[0.06,w-0.06]){mk(new THREE.CylinderGeometry(0.035,0.035,0.03,16),M.grey,W-dx,0.045,z0+dz,g).rotation.x=Math.PI/2;bb(W-dx-0.02,0.06,z0+dz-0.02,W-dx+0.02,0.1,z0+dz+0.02,M.grey,g)}
- // plastic boxes with clothes on top of each rack
- const bx=grp('Boxes with clothes on top of the rack',g);bb(W-0.5,2.0,z0+0.02,W-0.01,2.02,z0+w-0.02,M.oak,bx);
- [[0.03,0x3e7fb8],[0.31,0xdde6ee]].forEach(([dz,c])=>{bb(W-0.46,2.02,z0+dz,W-0.06,2.24,z0+dz+0.26,S({color:c,transparent:c===0xdde6ee,opacity:c===0xdde6ee?.6:1,roughness:.3}),bx);bb(W-0.42,2.04,z0+dz+0.03,W-0.1,2.18,z0+dz+0.23,S({map:quilt(['#8d2e29','#2a5c4f','#5a3d63','#c4a37a'][(i+dz*10|0)%4])}),bx)});
  return g}
 [1.15,1.75,2.35,2.95].forEach((z,i)=>rackNow(z,i));
 [[0.2,'Luna','girth'],[0.5,'Jim','grab'],[0.8,'Thor','girth'],[1.1,'Coco','grab'],[1.4,'Silke','girth'],[1.75,'Jim','girth'],[2.05,'Thor','grab']].forEach(([dz,h,k])=>{const s=tackSet(nowG,h,k);s.position.set(W-0.03,1.62,1.15+dz)});
@@ -1134,8 +1131,13 @@ for(let i=0;i<4;i++){const q=S({map:quilt(['#25324d','#34363b','#2a5c4f','#8d2e2
 {const g=grp('Rack on the back wall · bridles and feed',nowG);
  bb(1.62,0.9,0.003,2.32,2.05,0.025,M.oakV,g);
  [[1.75,'Silke'],[1.97,'Luna'],[2.19,'Coco']].forEach(([x,h])=>{const t=tackSet(g,h,'halter');t.position.set(x,1.78,0.025);t.rotation.y=Math.PI/2});
- for(const [x,c,lab] of[[1.78,0x6b7c4a,'Feed'],[2.16,0x9a6a3a,'Feed']]){mk(new THREE.CylinderGeometry(0.17,0.16,0.62,24),S({color:c,roughness:.6}),x,0.31,0.24,g);mk(new THREE.CylinderGeometry(0.18,0.18,0.04,24),S({color:0x2b2b2b,roughness:.5}),x,0.64,0.24,g)}
- bb(1.62,0.66,0.06,2.32,0.69,0.4,M.oak,g)}
+ // feed in sacks, one by one: two standing against the wall, one lying on top
+ const sk=grp('Feed · sacks',g),woven=S({map:tex(64,64,(x,w,h)=>{x.fillStyle='#d9cba6';x.fillRect(0,0,w,h);x.fillStyle='rgba(120,95,55,.18)';for(let i=0;i<w;i+=4){x.fillRect(i,0,1,h);x.fillRect(0,i,w,1)}}),roughness:.95});
+ const sack=(x,y,z,ry,lie,lc)=>{const q=new THREE.Group();q.position.set(x,y,z);q.rotation.y=ry;if(lie)q.rotation.z=Math.PI/2;sk.add(q);
+  const b=mk(new THREE.SphereGeometry(0.5,18,12),woven,0,0.27,0,q);b.scale.set(0.36,0.56,0.24);
+  bb(-0.07,0.5,-0.05,0.07,0.6,0.05,woven,q);bb(-0.075,0.49,-0.055,0.075,0.51,0.055,S({color:0x8a6a3a}),q);
+  bb(-0.11,0.16,0.115,0.11,0.36,0.118,S({color:lc,roughness:.7}),q);return q};
+ sack(1.8,0,0.17,0,false,0x4f7a3a);sack(2.17,0,0.17,0,false,0xb0552e);sack(2.25,0.73,0.2,0,true,0x4f7a3a)}
 // on the table: seat wedges, thigh pads, riding support vests
 {const g=grp('On the table · seat wedges, thigh pads, riding support vests',nowG);
  [[0.45,0.2,'#2f5f8c'],[0.8,0.2,'#c4322a'],[0.45,0.45,'#2a5c4f']].forEach(([z,dx,c],k)=>{const w=mk(new THREE.CylinderGeometry(0.11,0.11,0.3,3),S({color:new THREE.Color(c),roughness:.5}),0.33,1.0+(k>1?0.16:0),z,g);w.rotation.set(0,0,Math.PI/2)});
@@ -1152,10 +1154,6 @@ function blanketCart(x,z,rot,cols){const g=grp('Blanket trolley · full of rugs,
   g.userData.bl.push({zz,m:[bb(sx*Wc/2-0.03,y0,zz-0.13,sx*Wc/2+0.03,Hc+0.02,zz+0.13,q,g),bb(-Wc/2,Hc-0.01,zz-0.13,Wc/2,Hc+0.05,zz+0.13,q,g)]})});return g}
 blanketCart(1.05,1.75,0.08,['#25324d','#8d2e29','#2a5c4f','#34363b','#5a3d63']);
 blanketCart(1.45,2.95,-0.12,['#2a5c4f','#25324d','#6b2a2a','#3a4552','#8d2e29']);
-// two crates of drinks next to the tall cabinet
-{const g=grp('Two crates of drinks next to the tall cabinet',nowG);
- [[0,0xc4322a,0x3b1a12],[0.3,0x2f6fb0,0xcfe3f2]].forEach(([y,c,b])=>{bb(0.64,y,2.85,1.0,y+0.28,3.25,S({color:c,roughness:.5}),g);
-  for(let a=0;a<4;a++)for(let k=0;k<3;k++)mk(new THREE.CylinderGeometry(0.032,0.032,0.26,10),S({color:b,roughness:.15,transparent:b===0xcfe3f2,opacity:b===0xcfe3f2?.7:1}),0.69+a*0.087,y+0.15,2.92+k*0.12,g)})}
 // Now <-> Low/Middle: four rugs fly from the two trolleys onto the rail under the pegboard, then the trolleys roll away (and back)
 let blA=null,wasNow=true;const blPick=i=>[CARTS[i>>1],CARTS[i>>1].userData.bl[i&1]];
 function blReset(){blA=null;railBl.forEach(bg=>{bg.position.copy(bg.userData.E);bg.rotation.set(0,0,0)});CARTS.forEach(c=>{c.scale.setScalar(1);c.userData.bl.forEach(b=>b.m.forEach(m=>m.visible=true))})}
