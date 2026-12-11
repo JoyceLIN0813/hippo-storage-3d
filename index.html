@@ -389,7 +389,7 @@ function saddle(parent,y,dark){const g=new THREE.Group();g.position.set(W-0.32,y
  bb(-0.27,-0.02,-0.2,0.27,0.0,0.2,S({map:quilt(dark?'#2c2e33':'#4b4f57')}),g);return g}
 const sad=grp('Saddles on the tack wall · rarely used, moved off the back corner');
 bb(W-0.04,0.95,SZ-0.04,W-0.004,2.12,SZ+0.04,M.black,sad);
-[2.0,1.72,1.44,1.16].forEach((y,i)=>{bb(W-0.55,y-0.03,SZ-0.02,W-0.04,y-0.005,SZ+0.02,M.black,sad);saddle(sad,y,i%2)});
+const SADS=[];[2.0,1.72,1.44,1.16].forEach((y,i)=>{bb(W-0.55,y-0.03,SZ-0.02,W-0.04,y-0.005,SZ+0.02,M.black,sad);const sd=saddle(sad,y,i%2);sd.userData.E=sd.position.clone();SADS.push(sd)});
 bb(W-0.55,0.75,SZ-0.2,W-0.08,1.05,SZ+0.2,S({map:quilt('#3a4552')}),sad);
 
 /* ---------- tack set: bridle, stirrups, girth, grab handle on one hook ---------- */
@@ -1106,7 +1106,7 @@ function loop(now){requestAnimationFrame(loop);
  for(let i=anims.length-1;i>=0;i--){const a=anims[i];const k=reduce?1:Math.min(1,(now-a.t0)/380);const s=a.from+(a.to-a.from)*ease(k);a.g.scale.set(1,s,1);
   if(k>=1){anims.splice(i,1);if(a.hide){a.g.visible=false;a.g.userData.leaving=false}a.g.scale.set(1,1,1)}}
  if(fl){const k=reduce?1:Math.min(1,(now-fl.s)/900),e=ease(k);camera.position.lerpVectors(fl.p0,fl.p1,e);controls.target.lerpVectors(fl.t0,fl.t1,e);if(k>=1)fl=null}
- oTick(now);iTick(now);blTick(now);controls.update();wallTick();hotTick();renderer.render(scene,camera)}
+ oTick(now);iTick(now);trTick(now);controls.update();wallTick();hotTick();renderer.render(scene,camera)}
 /* ---------- tackroom NOW: as it is today, modelled in the same style ---------- */
 // design-only things (new shelf, pegboard, blanket rail, saddles on the tack wall, small trolley, 3 racks) hide in Now
 const dOnly=new THREE.Group();dOnly.userData.label='';scene.add(dOnly);[nshelf,peg,rail,sad,trol,low].forEach(o=>dOnly.attach(o));
@@ -1120,16 +1120,19 @@ function rackNow(z0,i){const g=grp(`Rolling tack rack ${i+1} · today there are 
  const bx=grp('Boxes with clothes on top of the rack',g);bb(W-0.5,2.0,z0+0.02,W-0.01,2.02,z0+w-0.02,M.oak,bx);
  [[0.03,0x3e7fb8],[0.31,0xdde6ee]].forEach(([dz,c])=>{bb(W-0.46,2.02,z0+dz,W-0.06,2.24,z0+dz+0.26,S({color:c,transparent:c===0xdde6ee,opacity:c===0xdde6ee?.6:1,roughness:.3}),bx);bb(W-0.42,2.04,z0+dz+0.03,W-0.1,2.18,z0+dz+0.23,S({map:quilt(['#8d2e29','#2a5c4f','#5a3d63','#c4a37a'][(i+dz*10|0)%4])}),bx)});
  return g}
-[1.15,1.75,2.35,2.95].forEach((z,i)=>rackNow(z,i));
-[[0.2,'Luna','girth'],[0.5,'Jim','grab'],[0.8,'Thor','girth'],[1.1,'Coco','grab'],[1.4,'Silke','girth'],[1.75,'Jim','girth'],[2.05,'Thor','grab']].forEach(([dz,h,k])=>{const s=tackSet(nowG,h,k);s.position.set(W-0.03,1.62,1.15+dz)});
-for(let i=0;i<4;i++){const q=S({map:quilt(['#25324d','#34363b','#2a5c4f','#8d2e29'][i])});bb(W-0.5,0.14,1.2+i*0.6,W-0.06,0.5,1.7+i*0.6,q,nowG)}
+const NR=[1.15,1.75,2.35,2.95].map((z,i)=>rackNow(z,i));
+[[0.2,'Luna','girth'],[0.5,'Jim','grab'],[0.8,'Thor','girth'],[1.1,'Coco','grab'],[1.4,'Silke','girth'],[1.75,'Jim','girth'],[2.05,'Thor','grab']].forEach(([dz,h,k])=>{const s=tackSet(1.15+dz>2.95?NR[3]:nowG,h,k);s.position.set(W-0.03,1.62,1.15+dz)});
+for(let i=0;i<4;i++){const q=S({map:quilt(['#25324d','#34363b','#2a5c4f','#8d2e29'][i])});bb(W-0.5,0.14,1.2+i*0.6,W-0.06,0.5,1.7+i*0.6,q,i===3?NR[3]:nowG)}
+// rack 4 is the one that goes in low cost: it lives outside nowG so it can roll out of the room
+const rack4=NR[3];scene.attach(rack4);rack4.visible=false;
 // small boxes next to the racks (back-corner side)
 {const g=grp('Small boxes next to the racks',nowG);[[0,0.3,0x9fb7c9],[0.3,0.25,0xc4a37a],[0.55,0.22,0x3e7fb8]].forEach(([y,h,c],k)=>bb(W-0.42,y,0.72+(k%2)*0.04,W-0.04,y+h,1.1,S({color:c,roughness:.6}),g));bb(W-0.38,0.77,0.8,W-0.1,0.95,1.05,M.card,g)}
 // saddles in the middle of the back wall
-{const g=grp('Saddles on a rack in the middle of the back wall',nowG);const sx=1.2;
- bb(sx-0.05,0.95,0.004,sx+0.05,2.12,0.04,M.black,g);
- [1.95,1.62,1.29].forEach((y,i)=>{bb(sx-0.02,y-0.03,0.04,sx+0.02,y-0.005,0.55,M.black,g);const s=saddle(g,y,i%2);s.position.set(sx,y,0.32);s.rotation.y=Math.PI/2});
- bb(sx-0.22,0.7,0.06,sx+0.22,1.0,0.5,S({map:quilt('#3a4552')}),g)}
+const nowSadS=grp('Saddles on a rack in the middle of the back wall',nowG),nowSadR=grp('Saddle rack in the middle of the back wall',scene);nowSadR.visible=false;const NSY=[1.95,1.62,1.29];
+{const g=nowSadS,sx=1.2;
+ bb(sx-0.05,0.95,0.004,sx+0.05,2.12,0.04,M.black,nowSadR);
+ NSY.forEach((y,i)=>{bb(sx-0.02,y-0.03,0.04,sx+0.02,y-0.005,0.55,M.black,nowSadR);const s=saddle(g,y,i%2);s.position.set(sx,y,0.32);s.rotation.y=Math.PI/2});
+ bb(sx-0.22,0.7,0.06,sx+0.22,1.0,0.5,S({map:quilt('#3a4552')}),nowSadR)}
 // rack with bridles and feed on the same wall
 {const g=grp('Rack on the back wall · bridles and feed',nowG);
  bb(1.62,0.9,0.003,2.32,2.05,0.025,M.oakV,g);
@@ -1157,19 +1160,46 @@ blanketCart(1.45,2.95,-0.12,['#2a5c4f','#25324d','#6b2a2a','#3a4552','#8d2e29'])
  [[0,0xc4322a,0x3b1a12],[0.3,0x2f6fb0,0xcfe3f2]].forEach(([y,c,b])=>{bb(0.64,y,2.85,1.0,y+0.28,3.25,S({color:c,roughness:.5}),g);
   for(let a=0;a<4;a++)for(let k=0;k<3;k++)mk(new THREE.CylinderGeometry(0.032,0.032,0.26,10),S({color:b,roughness:.15,transparent:b===0xcfe3f2,opacity:b===0xcfe3f2?.7:1}),0.69+a*0.087,y+0.15,2.92+k*0.12,g)})}
 // Now <-> Low/Middle: four rugs fly from the two trolleys onto the rail under the pegboard, then the trolleys roll away (and back)
-let blA=null,wasNow=true;const blPick=i=>[CARTS[i>>1],CARTS[i>>1].userData.bl[i&1]];
-function blReset(){blA=null;railBl.forEach(bg=>{bg.position.copy(bg.userData.E);bg.rotation.set(0,0,0)});CARTS.forEach(c=>{c.scale.setScalar(1);c.userData.bl.forEach(b=>b.m.forEach(m=>m.visible=true))})}
-function blStart(dir){blReset();if(reduce){cartsG.visible=dir<0;railBlG.visible=dir>0;return}
- blA={dir,t0:performance.now(),S:railBl.map((bg,i)=>{const [c,b]=blPick(i);const w=c.localToWorld(new THREE.Vector3(0,1.28,b.zz));return{p:w,r:c.rotation.y+Math.PI/2}})};
- cartsG.visible=true;railBlG.visible=true;for(let i=0;i<4;i++)blPick(i)[1].m.forEach(m=>m.visible=false);blTick(blA.t0)}
-function blTick(now){if(!blA)return;const el=(now-blA.t0)/1000,D=0.9,G=0.16,T1=3*G+D;
- railBl.forEach((bg,i)=>{const j=blA.dir>0?i:3-i;let u=Math.min(1,Math.max(0,(el-j*G)/D));const k=blA.dir>0?u:1-u,e=ease(k),S0=blA.S[i];
-  bg.position.lerpVectors(S0.p,bg.userData.E,e);bg.position.y+=Math.sin(Math.PI*e)*0.45;bg.rotation.y=S0.r*(1-e);bg.rotation.x=Math.sin(Math.PI*e)*0.35});
- if(blA.dir>0){const v=Math.min(1,Math.max(0,(el-T1)/0.45)),s=1-ease(v);CARTS.forEach(c=>c.scale.set(1,Math.max(s,0.001),1));
-  if(v>=1){blReset();cartsG.visible=false;railBlG.visible=true}}
- else if(el>=T1){blReset();railBlG.visible=false;cartsG.visible=true}}
-function updateNow(){const on=area==='bld'&&bState==='now';nowG.visible=on;dOnly.visible=!on;
- if(area!=='bld'){blReset();cartsG.visible=false;railBlG.visible=false}else if(on!==wasNow)blStart(on?-1:1);else if(!blA){cartsG.visible=on;railBlG.visible=!on}
+/* ---------- Now <-> Low / Middle: one timeline (tau 0 = Now, tau TT = design) ----------
+   pegboard is fitted, saddles move to the right corner, four rugs fly from the trolleys to the rail,
+   rack 4 and the two trolleys roll out through the door to the changing room and fade, the small trolley rolls in */
+const TT=4.0,DX=-1.3,DZ=(C0+C1)/2;let TR=null,TAU=0,wasNow=true;
+const c01=v=>v<0?0:v>1?1:v,seg=(t,a,b)=>c01((t-a)/(b-a));
+function prepFade(g){g.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.userData.op0=o.material.transparent?o.material.opacity:1;o.material.transparent=true}})}
+function setFade(g,a){g.visible=a>0.01;g.traverse(o=>{if(o.isMesh)o.material.opacity=o.userData.op0*a})}
+[rack4,nowSadR,trol,...CARTS].forEach(prepFade);
+CARTS.forEach(c=>c.userData.R={x:c.position.x,z:c.position.z,r:c.rotation.y});
+const blPick=i=>[CARTS[i>>1],CARTS[i>>1].userData.bl[i&1]];
+CARTS.forEach(c=>c.updateMatrixWorld(true));
+const BLS=railBl.map((bg,i)=>{const [c,b]=blPick(i);return{p:c.localToWorld(new THREE.Vector3(0,1.28,b.zz)),r:c.rotation.y+Math.PI/2}});
+const pegKids=peg.children.slice(2);pegKids.forEach(m=>m.userData.s0=m.scale.clone());
+const sadKids=sad.children.filter(o=>!SADS.includes(o));sadKids.forEach(m=>m.userData.s0=m.scale.clone());
+const TROL={x:trol.position.x,z:trol.position.z,r:trol.rotation.y};
+function pop(m,e){const q=Math.max(e,0.001);m.scale.set(m.userData.s0.x*q,m.userData.s0.y*q,m.userData.s0.z*q)}
+function trApply(t){TAU=t;const bld=area==='bld';
+ dOnly.visible=t>0||!bld;nowSadS.visible=bld&&t<=0;
+ // pegboard: boards slide onto the wall, then hooks and ropes pop in
+ const pe=ease(seg(t,0,0.6));peg.position.set(0,(1-pe)*0.25,(1-pe)*0.6);pegKids.forEach((m,j)=>pop(m,ease(seg(t,0.55+j*0.015,0.8+j*0.015))));
+ // saddles: from the rack in the middle of the back wall to the corner on the tack wall
+ sadKids.forEach(m=>pop(m,ease(seg(t,0,0.35))));
+ SADS.forEach((sd,i)=>{const e=ease(seg(t,0.1+i*0.12,0.85+i*0.12)),S0=new THREE.Vector3(1.2,i<3?NSY[i]:1.0,0.32);sd.position.lerpVectors(S0,sd.userData.E,e);sd.position.y+=Math.sin(Math.PI*e)*0.25;sd.rotation.y=Math.PI/2*(1-e)});
+ setFade(nowSadR,bld?1-seg(t,1.0,1.4):0);
+ // rugs: from the trolleys to the rail under the pegboard
+ railBlG.visible=bld&&t>0;
+ railBl.forEach((bg,i)=>{const e=ease(seg(t,0.3+i*0.16,1.2+i*0.16)),S0=BLS[i];bg.position.lerpVectors(S0.p,bg.userData.E,e);bg.position.y+=Math.sin(Math.PI*e)*0.45;bg.rotation.y=S0.r*(1-e);bg.rotation.x=Math.sin(Math.PI*e)*0.35});
+ for(let i=0;i<4;i++)blPick(i)[1].m.forEach(m=>m.visible=t<=0);
+ // rack 4 rolls to the door and out
+ {const a=ease(seg(t,0.2,0.8)),b=seg(t,0.8,2.2);rack4.position.set(ease(b)*(DX-(W-0.28)),0,a*(DZ-3.25));setFade(rack4,bld?1-seg(b,0.5,1):0)}
+ // the two trolleys: turn towards the door, roll out, fade
+ [[1,1.7],[0,2.5]].forEach(([ci,t0])=>{const c=CARTS[ci],R=c.userData.R,a=ease(seg(t,t0,t0+0.5)),b=seg(t,t0+0.5,t0+1.4);
+  c.position.set(R.x+(DX-R.x)*ease(b),0,R.z+(DZ-R.z)*a);c.rotation.y=R.r+(Math.PI/2-R.r)*a;setFade(c,bld?1-seg(b,0.5,1):0)});
+ // the new small trolley rolls in from the same door
+ {const a=seg(t,2.9,3.6),b=ease(seg(t,3.6,TT));trol.position.set(DX+(TROL.x-DX)*ease(a),0,DZ+(TROL.z-DZ)*b);trol.rotation.y=TROL.r*b;setFade(trol,bld?seg(a,0,0.45):1)}}
+function trTick(now){if(!TR)return;const t=c01((TR.tau0+TR.dir*(now-TR.t0)/1000)/TT)*TT;trApply(t);if(t<=0||t>=TT)TR=null}
+function updateNow(){const on=area==='bld'&&bState==='now';nowG.visible=on;
+ if(area!=='bld'){TR=null;trApply(TT);wasNow=false;return}
+ if(on!==wasNow&&!reduce)TR={dir:on?-1:1,tau0:TAU,t0:performance.now()};
+ if(TR)trTick(performance.now());else trApply(on?0:TT);
  wasNow=on}
 applyVis(true);oApply('before',true);iApply('today',true);renderInfo();updateNow();
 document.getElementById('load').remove();
