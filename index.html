@@ -69,7 +69,7 @@ h1{font-size:22px;line-height:1.1;margin:0 0 2px;font-weight:700}
 #ctl,#info{z-index:4}
 .hs{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;padding:0;background:rgba(255,253,248,.45);color:rgba(29,26,22,.8);box-shadow:0 0 0 2px rgba(47,133,106,.75),0 2px 8px #0002;backdrop-filter:blur(2px);opacity:.8;transition:opacity .15s,background .15s;cursor:pointer;pointer-events:auto;font:700 13px/30px system-ui,sans-serif;text-align:center}
 .pnum{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px rgba(47,133,106,.75);background:rgba(255,253,248,.6);color:#1d1a16;font:700 12px/22px system-ui,sans-serif;text-align:center;margin:1px 10px 0 2px}
-#iList li[data-h]{cursor:pointer}#iList li[data-h]:hover .pnum{background:#2f856a;color:#fff}
+#iList li[data-h],#iList li[data-n]{cursor:pointer}.pdot{flex:none;width:8px;height:8px;border-radius:50%;background:#2f856a;margin:8px 12px 0 6px}#iList li[data-h]:hover .pnum{background:#2f856a;color:#fff}
 .hs::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(47,133,106,.5);opacity:0;animation:hsp 2.4s ease-out infinite}
 .hs:hover,.hs:focus-visible{background:#2f856a;color:#fff;opacity:1;outline:none}
 @keyframes hsp{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.4);opacity:0}}
@@ -179,6 +179,16 @@ const INFO={
   ['open','Feed storage: find an indoor place, so mice cannot get to it',{p:[-3.6,5.0,6.6],t:[1.27,0.6,2.2]},0]]}
 };
 
+// Now: what does not work today (click a point to fly there)
+const NOWP=[
+ ['Tackroom: there is not enough space for everything they need to keep.',{p:[3.35,5.6,5.6],t:[0.85,0.3,1.35]}],
+ ['The blankets hang on two big trolleys. Full of blankets they are too heavy, and the trolleys are too big, so nobody pushes them: they are only used to hang blankets on.',{p:[1.3,3.3,4.6],t:[1.25,0.7,2.3]}],
+ ['The trolleys take up the floor of a small room: it is hard to walk through and to reach things, and people walk back and forth many times.',{p:[1.27,1.7,4.6],t:[1.27,0.9,1.0]}],
+ ['Too many things lie on the worktop, because there is no other place for them.',{p:[1.6,1.6,2.3],t:[0.3,0.95,1.4]}],
+ ['The washing machine is not in a good place, and the saddles block its door.',{p:[1.5,1.7,2.2],t:[0.7,0.8,0.2]}],
+ ['Office: the room is tight too. Things they need but do not use often are kept in blue boxes, and things they rarely use in the big yellow wooden chest, all inside the office.',{p:[-0.2,2.1,7.4],t:[0.9,0.5,9.7]}],
+ ['On top of that, a white bookshelf holds the files.',{p:[0.2,1.6,8.2],t:[1.75,0.9,5.2]}],
+ ['There is no toilet in these rooms.',{p:[-7.5,8.5,-2.5],t:[-0.2,0.3,4.9]}]];
 const OINFO={before:{title:'Office · before',lead:'Today: files in a tall shelf, large boxes and cardboard on the floor, and a desk by the window that nobody uses.'},
  after:{title:'Office · after',lead:'Same room and furniture: the unused desk becomes a shelf, files move under the desks, the floor is clear and the waiting area feels calmer.'},
  items:[
@@ -1050,7 +1060,7 @@ function setMode(m){mode=m;syncModeButtons();applyVis(false);renderInfo()}
 function setIdeal(st){if(st===iState)return;iApply(st,false);syncModeButtons();renderInfo()}
 function setOffice(st){if(st===oState)return;oApply(st,false);syncModeButtons();renderInfo()}
 function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low':'Middle';const d=area==='ideal'?{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items}:bState==='now'?{title:'Now',lead:'',items:T.items.concat(OINFO.items)}:{title:pn,lead:T.lead+' Office: '+OINFO.after.lead+' Tags show the status from the team feedback. All changes were checked with the repair man: all OK.',items:T.items.concat(OINFO.items)};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;document.getElementById('iLead').style.display=d.lead?'':'none';
- const L=document.getElementById('iList');let k=0;if(area==='ideal'&&IINFO[iState].pts){document.getElementById('iLead').style.display='none';L.innerHTML=IINFO[iState].pts.map(([n,t])=>`<li tabindex="0" data-h="${n}"><span class="pnum">${n}</span><span>${t}</span></li>`).join('');L.querySelectorAll('li[data-h]').forEach(li=>{const go=()=>{const b=document.querySelectorAll('#hots .hs')[+li.dataset.h-1];if(b)b.click()};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}else L.innerHTML=d.items.map((it,i)=>`<li tabindex="0" data-i="${i}"><span class="tag t-${it[0]}">${it[0]}</span><span>${it[0]==='kept'||it[3]===0||bState==='now'?'':'<b>'+(++k)+'.</b> '}${it[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></li>`).join('');
+ const L=document.getElementById('iList');let k=0;if(area==='bld'&&bState==='now'){document.getElementById('iTitle').textContent='Now · what does not work';document.getElementById('iLead').style.display='none';L.innerHTML=NOWP.map(([t],i)=>`<li tabindex="0" data-n="${i}"><span class="pdot"></span><span>${t}</span></li>`).join('');L.querySelectorAll('li[data-n]').forEach(li=>{const go=()=>{const f=NOWP[+li.dataset.n][1];fly(f.p,f.t)};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}else if(area==='ideal'&&IINFO[iState].pts){document.getElementById('iLead').style.display='none';L.innerHTML=IINFO[iState].pts.map(([n,t])=>`<li tabindex="0" data-h="${n}"><span class="pnum">${n}</span><span>${t}</span></li>`).join('');L.querySelectorAll('li[data-h]').forEach(li=>{const go=()=>{const b=document.querySelectorAll('#hots .hs')[+li.dataset.h-1];if(b)b.click()};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}else L.innerHTML=d.items.map((it,i)=>`<li tabindex="0" data-i="${i}"><span class="tag t-${it[0]}">${it[0]}</span><span>${it[0]==='kept'||it[3]===0||bState==='now'?'':'<b>'+(++k)+'.</b> '}${it[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></li>`).join('');
  L.querySelectorAll('li[data-i]').forEach(li=>{const go=()=>{const q=d.items[+li.dataset.i],f=(plan==='mid'&&q[4])||q[2];fly(f.p,f.t)};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
  // hotspots: one per main change (not the things that stay); click to zoom in
  const H=$('hots');H.innerHTML='';HOTS.length=0;let n=0;if(bState==='now')return;
