@@ -142,15 +142,15 @@ h3{font-size:13px;margin:0 0 6px;color:var(--mute);font-weight:600}
 #pThumb span{font:800 15px/1 "Instrument Sans",system-ui,sans-serif;color:#2f856a;letter-spacing:.01em}
 #planBar.drag #pThumb{transition:box-shadow .2s;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 0 12px rgba(47,133,106,.16),inset 0 1px 1px #fff}
 @media (orientation:landscape) and (max-height:500px){
- #planBar{left:auto;right:10px;top:10px;bottom:10px;transform:none;width:auto;padding:4px}
- #planBar .plan{width:58px;height:100%}
+ #planBar{left:auto;right:10px;top:50%;bottom:auto;transform:translateY(-50%);width:auto;height:min(260px,calc(100vh - 20px));padding:4px;border-radius:22px}
+ #planBar .plan{width:76px;height:100%}
  #planBar .plan input{writing-mode:vertical-lr;direction:rtl}
- #planBar .plan input::-webkit-slider-runnable-track{width:58px;height:100%}
- #planBar .plan input::-webkit-slider-thumb{width:58px;height:30px}
- #planBar .plan input::-moz-range-thumb{width:58px;height:30px}
+ #planBar .plan input::-webkit-slider-runnable-track{width:76px;height:100%}
+ #planBar .plan input::-webkit-slider-thumb{width:76px;height:32px}
+ #planBar .plan input::-moz-range-thumb{width:76px;height:32px}
  #planBar .ticks button{left:50%!important}
- #planBar .ticks button:nth-child(1){top:calc(100% - 15px)}#planBar .ticks button:nth-child(2){top:calc(15px + (100% - 30px)*2/3)}#planBar .ticks button:nth-child(3){top:calc(15px + (100% - 30px)/3)}#planBar .ticks button:nth-child(4){top:15px}
- #pThumb{left:50%;width:58px;height:30px}#pThumb span{font-size:13px}
+ #planBar .ticks button:nth-child(1){top:calc(100% - 16px)}#planBar .ticks button:nth-child(2){top:calc(16px + (100% - 32px)*2/3)}#planBar .ticks button:nth-child(3){top:calc(16px + (100% - 32px)/3)}#planBar .ticks button:nth-child(4){top:16px}
+ #pThumb{left:50%;width:76px;height:32px;border-radius:18px}
 }
 </style>
 <div id="stage"></div>
@@ -1072,7 +1072,7 @@ function applyVis(instant){const ghostOn=true;
 // bState: the Now switch, shared by low cost, middle cost and ideal
 let area='bld',plan='low',bState='now';let scanG=null,scanLoading=false,planDrag=false;const $=id=>document.getElementById(id);
 const STOPN=['Now','Low','Middle','Ideal'],VERT=matchMedia('(orientation:landscape) and (max-height:500px)');
-function planThumb(v){const T=$('pThumb');if(!T)return;const f=v/3;if(VERT.matches){T.style.left='';T.style.top=`calc(15px + (100% - 30px)*${1-f})`}else{T.style.top='';T.style.left=`calc(38px + (100% - 76px)*${f})`}$('pThumbL').textContent=STOPN[Math.round(v)]}
+function planThumb(v){const T=$('pThumb');if(!T)return;const f=v/3;if(VERT.matches){T.style.left='';T.style.top=`calc(16px + (100% - 32px)*${1-f})`}else{T.style.top='';T.style.left=`calc(38px + (100% - 76px)*${f})`}$('pThumbL').textContent=STOPN[Math.round(v)]}
 VERT.addEventListener('change',()=>planThumb(+$('planR').value));
 function syncModeButtons(){const p=area==='ideal'?'ideal':plan;
  const st=area==='ideal'?3:bState==='now'?0:plan==='low'?1:2;if(!planDrag){$('planR').value=st;planThumb(st)}['pNow','pLow','pMid','pIdeal'].forEach((id,i)=>$(id).setAttribute('aria-pressed',i===st))}
