@@ -54,12 +54,12 @@ h1{font-size:22px;line-height:1.1;margin:0 0 2px;font-weight:700}
 .tk.off{display:none}
 .plan{padding:0}
 .plan input{width:100%;margin:6px 0 2px;height:28px;accent-color:#2f856a;cursor:grab;-webkit-appearance:none;appearance:none;background:transparent}
-.plan input::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:light-dark(#e2dbcf,#3a352f)}
-.plan input::-moz-range-track{height:8px;border-radius:99px;background:light-dark(#e2dbcf,#3a352f)}
-.plan input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#2f856a;border:3px solid #fff;box-shadow:0 2px 6px rgba(47,133,106,.45);transition:box-shadow .15s}
-.plan input:active::-webkit-slider-thumb{box-shadow:0 0 0 8px rgba(47,133,106,.22),0 2px 6px rgba(47,133,106,.45)}
+.plan input::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:rgba(255,255,255,.55)}
+.plan input::-moz-range-track{height:8px;border-radius:99px;background:rgba(255,255,255,.55)}
+.plan input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle,#2f856a 48%,#4f9f84 66%,#cfe6dc 100%);border:2px solid rgba(255,255,255,.85);box-shadow:0 0 0 4px rgba(255,255,255,.35),0 0 10px 2px rgba(47,133,106,.3);transition:box-shadow .15s}
+.plan input:active::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(255,255,255,.35),0 0 0 9px rgba(47,133,106,.18),0 0 14px 3px rgba(47,133,106,.35)}
 .plan input{-webkit-tap-highlight-color:transparent}
-.plan input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#2f856a;border:3px solid #fff;box-shadow:0 2px 6px rgba(47,133,106,.45)}
+.plan input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#2f856a 48%,#4f9f84 66%,#cfe6dc 100%);border:2px solid rgba(255,255,255,.85);box-shadow:0 0 0 4px rgba(255,255,255,.35),0 0 10px 2px rgba(47,133,106,.3)}
 .plan input:focus-visible{outline:2px solid #2f856a;outline-offset:3px;border-radius:99px}
 .ticks{position:relative;height:32px}
 .ticks button{border:0;background:transparent;color:var(--mute);font-weight:600;font-size:14px;min-height:32px;cursor:pointer;padding:0}
@@ -187,7 +187,7 @@ const OINFO={before:{title:'Office · before',lead:'Today: files in a tall shelf
   ['adjust','A three-tier rolling cart under the desks, one per therapist. Measure the files and folders and pick a size that holds them and fits under the desks (70.5 cm high, 52 cm wide)',{p:[-0.85,0.95,7.3],t:[-2.6,0.6,7.3]},'own',{p:[-0.15,1.5,8.2],t:[-2.6,0.85,7.05]}],
   ['new','Wall-hung cabinet high on the photo wall: closed storage that takes no floor space',{p:[0.7,3.9,9.2],t:[0.7,1.3,5.0]},'own']]};
 const IINFO={today:{title:'Ideal · today',lead:'How it works now: saddles, racks, a tall cabinet, the washing machine and the worktop share one small tackroom, and part of the space is used by the technical staff.'},
- ideal:{title:'Ideal · option A',lead:'Option A from the riding centre (Rijhal plan): stables, storage, tackroom, grooming spot, WC and a horse training room move into a column at the end of the riding hall. The old rooms become changing room, shower and WC, and space goes back to the technical staff.'},
+ ideal:{title:'Ideal · plan A',pts:['We chose plan A.','New windows in the riding hall: less need to switch on the lights, and fresh air.','A toilet and a shower indoors.','The washing machine moves elsewhere, which frees space: the old tackroom becomes the changing room.','The horse training room stays.','A WC is added, and the stables are indoors, so nobody has to go out in the rain.','In the tackroom every horse gets its own station for its things.'],lead:'Option A from the riding centre (Rijhal plan): stables, storage, tackroom, grooming spot, WC and a horse training room move into a column at the end of the riding hall. The old rooms become changing room, shower and WC, and space goes back to the technical staff.'},
  items:[
   ['removed','Racks, cabinet, saddles, worktop and shelving leave the old tackroom',{p:[0.8,1.7,3.9],t:[1.6,0.8,1.6]}],
   ['moved','The old tackroom becomes the changing room (kleedruimte): benches, coat hooks, lockers and a sink',{p:[2.3,1.7,4.4],t:[0.6,1.0,0.8]},0],
@@ -1048,8 +1048,8 @@ function setMode(m){mode=m;syncModeButtons();applyVis(false);renderInfo()}
 function setIdeal(st){if(st===iState)return;iApply(st,false);syncModeButtons();renderInfo()}
 function setOffice(st){if(st===oState)return;oApply(st,false);syncModeButtons();renderInfo()}
 function renderInfo(){const T=INFO[plan],pn=plan==='low'?'Low':'Middle';const d=area==='ideal'?{title:IINFO[iState].title,lead:IINFO[iState].lead,items:IINFO.items}:bState==='now'?{title:'Now',lead:'',items:T.items.concat(OINFO.items)}:{title:pn,lead:T.lead+' Office: '+OINFO.after.lead+' Tags show the status from the team feedback. All changes were checked with the repair man: all OK.',items:T.items.concat(OINFO.items)};document.getElementById('iTitle').textContent=d.title;document.getElementById('iLead').textContent=d.lead;document.getElementById('iLead').style.display=d.lead?'':'none';
- const L=document.getElementById('iList');let k=0;L.innerHTML=d.items.map((it,i)=>`<li tabindex="0" data-i="${i}"><span class="tag t-${it[0]}">${it[0]}</span><span>${it[0]==='kept'||it[3]===0||bState==='now'?'':'<b>'+(++k)+'.</b> '}${it[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></li>`).join('');
- L.querySelectorAll('li').forEach(li=>{const go=()=>{const q=d.items[+li.dataset.i],f=(plan==='mid'&&q[4])||q[2];fly(f.p,f.t)};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+ const L=document.getElementById('iList');let k=0;if(area==='ideal'&&IINFO[iState].pts){document.getElementById('iLead').style.display='none';L.innerHTML=IINFO[iState].pts.map(t=>`<li><span>${t}</span></li>`).join('')}else L.innerHTML=d.items.map((it,i)=>`<li tabindex="0" data-i="${i}"><span class="tag t-${it[0]}">${it[0]}</span><span>${it[0]==='kept'||it[3]===0||bState==='now'?'':'<b>'+(++k)+'.</b> '}${it[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></li>`).join('');
+ L.querySelectorAll('li[data-i]').forEach(li=>{const go=()=>{const q=d.items[+li.dataset.i],f=(plan==='mid'&&q[4])||q[2];fly(f.p,f.t)};li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
  // hotspots: one per main change (not the things that stay); click to zoom in
  const H=$('hots');H.innerHTML='';HOTS.length=0;let n=0;if(bState==='now')return;
  d.items.forEach(it=>{if(it[0]==='kept'||it[3]===0)return;const b=document.createElement('button');b.className='hs';b.textContent=++n;b.title=it[1];b.setAttribute('aria-label','Zoom in: '+it[1]);
