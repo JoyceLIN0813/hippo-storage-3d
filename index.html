@@ -123,34 +123,34 @@ h3{font-size:13px;margin:0 0 6px;color:var(--mute);font-weight:600}
 }
 
 /* plan slider: a glass pill; the chosen stop sits in a glass capsule with its name, the other stops are soft white dots */
-#planBar{padding:6px;border-radius:99px;width:min(400px,calc(100vw - 24px));background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 28px rgba(30,70,50,.14),inset 0 1px 0 rgba(255,255,255,.8);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
-#planBar .plan{position:relative;height:44px}
+#planBar{padding:4px;border-radius:99px;width:min(360px,calc(100vw - 24px));background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.75);box-shadow:0 4px 18px rgba(30,70,50,.07),inset 0 1px 0 rgba(255,255,255,.85);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
+#planBar .plan{position:relative;height:32px}
 #planBar .plan input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:3;cursor:pointer}
-#planBar .plan input::-webkit-slider-runnable-track{height:44px;background:transparent}
-#planBar .plan input::-webkit-slider-thumb{width:96px;height:44px;margin-top:0;border-radius:99px;box-shadow:none;background:transparent;border:0}
-#planBar .plan input::-moz-range-thumb{width:96px;height:44px;border:0;background:transparent}
-#planBar .plan input::-moz-range-track{height:44px;background:transparent}
+#planBar .plan input::-webkit-slider-runnable-track{height:32px;background:transparent}
+#planBar .plan input::-webkit-slider-thumb{width:76px;height:32px;margin-top:0;border-radius:99px;box-shadow:none;background:transparent;border:0}
+#planBar .plan input::-moz-range-thumb{width:76px;height:32px;border:0;background:transparent}
+#planBar .plan input::-moz-range-track{height:32px;background:transparent}
 #planBar .ticks{position:absolute;inset:0;height:auto;pointer-events:none}
-#planBar .ticks button{position:absolute;top:50%;width:12px;height:12px;min-height:0;padding:0;margin:0;border-radius:50%;font-size:0;color:transparent;background:rgba(255,255,255,.75);box-shadow:0 1px 3px rgba(30,70,50,.18),inset 0 0 0 1px rgba(255,255,255,.9);transform:translate(-50%,-50%);transition:opacity .2s,transform .2s}
-#planBar .ticks button:nth-child(1){left:48px}#planBar .ticks button:nth-child(2){left:calc(48px + (100% - 96px)/3)}#planBar .ticks button:nth-child(3){left:calc(48px + (100% - 96px)*2/3)}#planBar .ticks button:nth-child(4){left:calc(100% - 48px)}
+#planBar .ticks button{position:absolute;top:50%;width:9px;height:9px;min-height:0;padding:0;margin:0;border-radius:50%;font-size:0;color:transparent;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95);transform:translate(-50%,-50%);transition:opacity .2s,transform .2s}
+#planBar .ticks button:nth-child(1){left:38px}#planBar .ticks button:nth-child(2){left:calc(38px + (100% - 76px)/3)}#planBar .ticks button:nth-child(3){left:calc(38px + (100% - 76px)*2/3)}#planBar .ticks button:nth-child(4){left:calc(100% - 38px)}
 #planBar .ticks button[aria-pressed=true]{opacity:0}
-#planBar:hover .ticks button{transform:translate(-50%,-50%) scale(1.2)}
-#pThumb{position:absolute;top:50%;left:48px;width:96px;height:44px;transform:translate(-50%,-50%);border-radius:99px;z-index:2;pointer-events:none;display:flex;align-items:center;justify-content:center;
- background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.5));border:1px solid rgba(255,255,255,.95);
- box-shadow:0 4px 14px rgba(30,70,50,.18),0 0 14px 2px rgba(47,133,106,.16),inset 0 1px 1px rgba(255,255,255,1),inset 0 -2px 4px rgba(47,133,106,.12);
- backdrop-filter:blur(6px) saturate(1.8);-webkit-backdrop-filter:blur(6px) saturate(1.8);transition:left .38s cubic-bezier(.3,1.3,.5,1),top .38s cubic-bezier(.3,1.3,.5,1)}
-#pThumb span{font:700 14px/1 "Instrument Sans",system-ui,sans-serif;color:#2f856a;letter-spacing:.01em}
-#planBar.drag #pThumb{transition:none;box-shadow:0 6px 18px rgba(30,70,50,.22),0 0 18px 4px rgba(47,133,106,.24),inset 0 1px 1px #fff,inset 0 -2px 4px rgba(47,133,106,.14)}
+#planBar:hover .ticks button{transform:translate(-50%,-50%) scale(1.25)}
+#pThumb{position:absolute;top:50%;left:38px;width:76px;height:32px;transform:translate(-50%,-50%);border-radius:99px;z-index:2;pointer-events:none;display:flex;align-items:center;justify-content:center;
+ background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);
+ box-shadow:0 1px 6px rgba(47,133,106,.10),inset 0 1px 1px #fff;
+ backdrop-filter:blur(6px) saturate(1.8);-webkit-backdrop-filter:blur(6px) saturate(1.8);transition:left .38s cubic-bezier(.3,1.3,.5,1),top .38s cubic-bezier(.3,1.3,.5,1),box-shadow .2s}
+#pThumb span{font:800 15px/1 "Instrument Sans",system-ui,sans-serif;color:#2f856a;letter-spacing:.01em}
+#planBar.drag #pThumb{transition:box-shadow .2s;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 0 12px rgba(47,133,106,.16),inset 0 1px 1px #fff}
 @media (orientation:landscape) and (max-height:500px){
- #planBar{left:auto;right:10px;top:10px;bottom:10px;transform:none;width:auto;padding:5px}
- #planBar .plan{width:68px;height:100%}
+ #planBar{left:auto;right:10px;top:10px;bottom:10px;transform:none;width:auto;padding:4px}
+ #planBar .plan{width:58px;height:100%}
  #planBar .plan input{writing-mode:vertical-lr;direction:rtl}
- #planBar .plan input::-webkit-slider-runnable-track{width:68px;height:100%}
- #planBar .plan input::-webkit-slider-thumb{width:68px;height:40px}
- #planBar .plan input::-moz-range-thumb{width:68px;height:40px}
+ #planBar .plan input::-webkit-slider-runnable-track{width:58px;height:100%}
+ #planBar .plan input::-webkit-slider-thumb{width:58px;height:30px}
+ #planBar .plan input::-moz-range-thumb{width:58px;height:30px}
  #planBar .ticks button{left:50%!important}
- #planBar .ticks button:nth-child(1){top:calc(100% - 20px)}#planBar .ticks button:nth-child(2){top:calc(20px + (100% - 40px)*2/3)}#planBar .ticks button:nth-child(3){top:calc(20px + (100% - 40px)/3)}#planBar .ticks button:nth-child(4){top:20px}
- #pThumb{left:50%;width:68px;height:40px}#pThumb span{font-size:12px}
+ #planBar .ticks button:nth-child(1){top:calc(100% - 15px)}#planBar .ticks button:nth-child(2){top:calc(15px + (100% - 30px)*2/3)}#planBar .ticks button:nth-child(3){top:calc(15px + (100% - 30px)/3)}#planBar .ticks button:nth-child(4){top:15px}
+ #pThumb{left:50%;width:58px;height:30px}#pThumb span{font-size:13px}
 }
 </style>
 <div id="stage"></div>
@@ -1072,7 +1072,7 @@ function applyVis(instant){const ghostOn=true;
 // bState: the Now switch, shared by low cost, middle cost and ideal
 let area='bld',plan='low',bState='now';let scanG=null,scanLoading=false,planDrag=false;const $=id=>document.getElementById(id);
 const STOPN=['Now','Low','Middle','Ideal'],VERT=matchMedia('(orientation:landscape) and (max-height:500px)');
-function planThumb(v){const T=$('pThumb');if(!T)return;const f=v/3;if(VERT.matches){T.style.left='';T.style.top=`calc(20px + (100% - 40px)*${1-f})`}else{T.style.top='';T.style.left=`calc(48px + (100% - 96px)*${f})`}$('pThumbL').textContent=STOPN[Math.round(v)]}
+function planThumb(v){const T=$('pThumb');if(!T)return;const f=v/3;if(VERT.matches){T.style.left='';T.style.top=`calc(15px + (100% - 30px)*${1-f})`}else{T.style.top='';T.style.left=`calc(38px + (100% - 76px)*${f})`}$('pThumbL').textContent=STOPN[Math.round(v)]}
 VERT.addEventListener('change',()=>planThumb(+$('planR').value));
 function syncModeButtons(){const p=area==='ideal'?'ideal':plan;
  const st=area==='ideal'?3:bState==='now'?0:plan==='low'?1:2;if(!planDrag){$('planR').value=st;planThumb(st)}['pNow','pLow','pMid','pIdeal'].forEach((id,i)=>$(id).setAttribute('aria-pressed',i===st))}
